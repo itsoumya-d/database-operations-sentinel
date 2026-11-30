@@ -18,6 +18,15 @@ from .mssql import MSSQLTelemetryParser
 from .evaluator import FailoverEvaluator
 from .fencing import FencingToken, FencingLeaseCoordinator
 from .reporter import format_health_report_json, format_health_report_markdown
+from .cmdb_ipam import (
+    AssetEnvironment,
+    AssetStatus,
+    CMDBDatabaseAsset,
+    DNSMapping,
+    IPAMAllocation,
+    InfrastructureReconciler,
+    ReconciliationFinding,
+)
 
 __version__ = "0.1.0"
 __all__ = [
@@ -35,4 +44,11 @@ __all__ = [
     "FencingLeaseCoordinator",
     "format_health_report_json",
     "format_health_report_markdown",
+    "AssetEnvironment",
+    "AssetStatus",
+    "CMDBDatabaseAsset",
+    "DNSMapping",
+    "IPAMAllocation",
+    "InfrastructureReconciler",
+    "ReconciliationFinding",
 ]

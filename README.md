@@ -125,6 +125,47 @@ assert coordinator.validate_token(token) is True
 ### Operational Invariants
 - Tokens are immutable and tied to the active term. Lease validation requires both term matching and unexpired epoch duration.
 
+## CMDB Asset Governance, IPAM Reconciliation, and DNS Endpoint Management
+
+The `sentinel.cmdb_ipam` module reconciles database infrastructure assets, IPAM allocations, and DNS routing records to prevent address collisions and orphaned endpoints.
+
+### Capabilities
+- **Bi-Directional Reconciliation**: Audits CMDB database records against IPAM subnet allocations and DNS A-records.
+- **Drift & Collision Detection**: Flags duplicate IP assignments (`IP_COLLISION`), unregistered IPAM allocations, and DNS routing mismatches.
+- **Orphaned Route Pruning**: Identifies active DNS records mapped to decommissioned assets (`ORPHANED_DNS`).
+- **Automated Endpoint Provisioning**: Allocates sequential IPAM leases and DNS records across cluster nodes.
+
+### Example Usage
+
+```python
+from sentinel.cmdb_ipam import (
+    InfrastructureReconciler,
+    CMDBDatabaseAsset,
+    AssetEnvironment,
+    AssetStatus,
+    IPAMAllocation,
+    DNSMapping,
+)
+
+reconciler = InfrastructureReconciler(cluster_name="prod-db-cluster")
+
+# Provision cluster endpoints automatically
+nodes = [("pg-node-01", "pg-prim", "postgresql"), ("pg-node-02", "pg-rep", "postgresql")]
+provisioned = reconciler.provision_cluster_endpoints(
+    nodes,
+    base_subnet_cidr="10.10.0.0/24",
+    gateway_ip="10.10.0.1",
+    domain_suffix="db.internal",
+)
+
+# Reconcile infrastructure state
+findings = reconciler.reconcile_infrastructure()
+assert len(findings) == 0
+```
+
+### Limits
+- DNS and IPAM entries are modeled logically in-memory; live synchronization with Route53, Infoblox, or NetBox requires external adapters.
+
 ## License
 
 MIT License. Copyright (c) 2026 Soumya Debnath.
