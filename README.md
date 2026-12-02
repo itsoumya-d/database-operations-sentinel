@@ -166,6 +166,39 @@ assert len(findings) == 0
 ### Limits
 - DNS and IPAM entries are modeled logically in-memory; live synchronization with Route53, Infoblox, or NetBox requires external adapters.
 
-## License
+## Verify & Repair Loop
 
+`sentinel.verify_repair` scores serialized `ClusterHealthReport` JSON payloads (`0–100`) using `sentinel/rubric.json` (pass threshold: `80`), deterministically repairs mechanical formatting or clamping defects across at most `3` rounds, emits a JSONL audit ledger, and surfaces human-only semantic issues under `reported_issues` without guessing.
+
+| Rubric Check | Weight | Repairable | Scope |
+|:---|:---:|:---:|:---|
+| `timestamp_utc_iso` | 15 | Mechanical | Trim and normalize ISO-8601 UTC timestamps |
+| `engine_canonical_enum` | 15 | Mechanical | Normalize `postgresql`, `sql_server`, `azure_sql` casing |
+| `primary_fields_present` | 15 | Mechanical | Default omitted booleans and coerce string flags |
+| `replicas_metrics_in_range` | 20 | Mechanical | Clamp utilization/log `[0, 100]` and lag `>= 0` |
+| `cluster_identity_present` | 15 | Human-only | Non-empty `cluster_id` and `governance.rationale` |
+| `governance_target_consistency` | 20 | Human-only | `PROMOTE_REPLICA` target exists and is alive |
+
+### Before / After Example
+
+```python
+from sentinel import repair_output
+
+broken = {
+    "cluster_id": "pg-prod-01",
+    "engine": "POSTGRESQL",
+    "timestamp_iso": "2026-12-01T10:00:00",
+    "primary": {"node_id": "pg-prim-1", "is_alive": "false"},
+    "governance": {"recommendation": "NONE_STEADY_STATE", "recommended_target_node_id": None, "rationale": "Steady state."},
+    "replicas_evaluated": [{"node_id": "pg-rep-1", "role": "REPLICA", "is_alive": True, "sync_state": "SYNCHRONIZED", "replication_lag_seconds": -0.5, "connection_utilization_pct": 120.0, "transaction_log_used_pct": 10.0}],
+}
+
+result = repair_output(broken)
+# result.score_before == 35 -> result.score_after == 100 (passed=True, rounds=1)
+```
+
+### Limits
+- Non-mechanical faults (empty `cluster_id`, missing `governance.rationale`, or dead `PROMOTE_REPLICA` target) are never invented and remain flagged in `reported_issues`.
+
+## License
 MIT License. Copyright (c) 2026 Soumya Debnath.

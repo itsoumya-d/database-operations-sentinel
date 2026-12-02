@@ -27,6 +27,16 @@ from .cmdb_ipam import (
     InfrastructureReconciler,
     ReconciliationFinding,
 )
+from .verify_repair import (
+    CheckResult,
+    OutputRepairLoop,
+    OutputVerifier,
+    RepairResult,
+    VerificationResult,
+    load_rubric,
+    repair_output,
+    verify_output,
+)
 
 __version__ = "0.1.0"
 __all__ = [
@@ -51,4 +61,12 @@ __all__ = [
     "IPAMAllocation",
     "InfrastructureReconciler",
     "ReconciliationFinding",
+    "CheckResult",
+    "OutputRepairLoop",
+    "OutputVerifier",
+    "RepairResult",
+    "VerificationResult",
+    "load_rubric",
+    "repair_output",
+    "verify_output",
 ]
