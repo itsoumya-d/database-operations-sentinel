@@ -1,0 +1,42 @@
+{
+  "pass_threshold": 80,
+  "max_rounds": 3,
+  "checks": [
+    {
+      "id": "timestamp_utc_iso",
+      "weight": 15,
+      "mechanical": true,
+      "description": "timestamp_iso present in normalized ISO-8601 UTC format"
+    },
+    {
+      "id": "engine_canonical_enum",
+      "weight": 15,
+      "mechanical": true,
+      "description": "engine is one of postgresql, sql_server, azure_sql"
+    },
+    {
+      "id": "primary_fields_present",
+      "weight": 15,
+      "mechanical": true,
+      "description": "primary block contains boolean is_alive and is_saturated flags"
+    },
+    {
+      "id": "replicas_metrics_in_range",
+      "weight": 20,
+      "mechanical": true,
+      "description": "replica lag >= 0 and utilization/log percentages within [0, 100]"
+    },
+    {
+      "id": "cluster_identity_present",
+      "weight": 15,
+      "mechanical": false,
+      "description": "cluster_id and governance.rationale are non-empty human-verifiable strings"
+    },
+    {
+      "id": "governance_target_consistency",
+      "weight": 20,
+      "mechanical": false,
+      "description": "PROMOTE_REPLICA target node exists and is alive in replicas_evaluated"
+    }
+  ]
+}
