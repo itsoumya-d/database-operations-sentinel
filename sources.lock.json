@@ -1,0 +1,33 @@
+{
+  "checked_on": "2026-12-03",
+  "sources": [
+    {
+      "id": "nz-ipp5-storage-security-and-breach-notify",
+      "country": "nz",
+      "title": "Privacy Act 2020 - Principle 5: Storage and security of information",
+      "source_url": "https://www.privacy.org.nz/privacy-principles/5/",
+      "checked_on": "2026-12-03"
+    },
+    {
+      "id": "nz-ipp9-retention-limit",
+      "country": "nz",
+      "title": "Privacy Act 2020 - Principle 9: Retention of personal information",
+      "source_url": "https://www.privacy.org.nz/privacy-principles/9/",
+      "checked_on": "2026-12-03"
+    },
+    {
+      "id": "nz-ipp12-cross-border-disclosure",
+      "country": "nz",
+      "title": "Privacy Act 2020 - Principle 12: Disclosure outside New Zealand",
+      "source_url": "https://www.privacy.org.nz/privacy-principles/12/",
+      "checked_on": "2026-12-03"
+    },
+    {
+      "id": "nz-ird-tax-record-keeping",
+      "country": "nz",
+      "title": "Inland Revenue NZ - Record keeping",
+      "source_url": "https://www.ird.govt.nz/managing-my-tax/record-keeping",
+      "checked_on": "2026-12-03"
+    }
+  ]
+}

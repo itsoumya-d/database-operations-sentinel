@@ -1,0 +1,60 @@
+{
+  "country": "nz",
+  "country_name": "New Zealand",
+  "checked_on": "2026-12-03",
+  "operational_defaults": {
+    "max_replication_lag_seconds": 5.0,
+    "max_connection_utilization_pct": 85.0,
+    "max_transaction_log_used_pct": 90.0,
+    "min_healthy_replicas": 1,
+    "max_deadlocks_per_minute": 5,
+    "require_strict_quorum": true
+  },
+  "rules": [
+    {
+      "id": "nz-ipp5-storage-security-and-breach-notify",
+      "what_it_decides": "Personal data databases must maintain reasonable security safeguards (encryption at rest, TLS in transit, audit logging) and support serious privacy breach notification within 72 hours.",
+      "values": {
+        "require_encryption_at_rest": true,
+        "require_tls_in_transit": true,
+        "require_audit_logging": true,
+        "max_breach_notify_hours": 72
+      },
+      "source_url": "https://www.privacy.org.nz/privacy-principles/5/",
+      "checked_on": "2026-12-03"
+    },
+    {
+      "id": "nz-ipp9-retention-limit",
+      "what_it_decides": "Personal information must not be kept longer than required for lawful purposes.",
+      "values": {
+        "enforce_retention_expiry": true
+      },
+      "source_url": "https://www.privacy.org.nz/privacy-principles/9/",
+      "checked_on": "2026-12-03"
+    },
+    {
+      "id": "nz-ipp12-cross-border-disclosure",
+      "what_it_decides": "Cross-border disclosure of personal data outside New Zealand requires the recipient to be subject to the NZ Privacy Act, covered by comparable safeguards, or authorised via express informed consent.",
+      "values": {
+        "allowed_legal_bases": [
+          "subject_to_nz_act",
+          "comparable_safeguards",
+          "express_individual_consent"
+        ]
+      },
+      "source_url": "https://www.privacy.org.nz/privacy-principles/12/",
+      "checked_on": "2026-12-03"
+    },
+    {
+      "id": "nz-ird-tax-record-keeping",
+      "what_it_decides": "Tax and financial records (including electronic records) must be retained for at least 7 tax years in English or Te Reo Maori unless approved, with Inland Revenue approval for off-shore or overseas cloud storage.",
+      "values": {
+        "min_tax_retention_years": 7,
+        "allowed_languages": ["en", "mi"],
+        "offshore_tax_record_approval_required": true
+      },
+      "source_url": "https://www.ird.govt.nz/managing-my-tax/record-keeping",
+      "checked_on": "2026-12-03"
+    }
+  ]
+}
