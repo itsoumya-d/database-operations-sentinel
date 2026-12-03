@@ -5,6 +5,14 @@ failover policy governance for PostgreSQL and SQL Server / Azure SQL.
 """
 
 from .config import FailoverPolicy
+from .country_pack import (
+    CountryComplianceReport,
+    CountryPackError,
+    CountryRuleResult,
+    evaluate_country_compliance,
+    list_countries,
+    load_country_pack,
+)
 from .engine import (
     DatabaseEngineType,
     NodeRole,
@@ -69,4 +77,10 @@ __all__ = [
     "load_rubric",
     "repair_output",
     "verify_output",
+    "CountryComplianceReport",
+    "CountryPackError",
+    "CountryRuleResult",
+    "evaluate_country_compliance",
+    "list_countries",
+    "load_country_pack",
 ]

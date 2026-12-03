@@ -1,0 +1,173 @@
+"""Country pack loader and statutory compliance evaluator for database governance."""
+
+from __future__ import annotations
+
+import json
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Any, Callable, Dict, List, Optional
+
+PACKS_ROOT = Path(__file__).resolve().parent.parent / "packs"
+
+
+class CountryPackError(ValueError):
+    """Raised when a requested country pack is missing, empty, or malformed."""
+
+
+@dataclass(frozen=True)
+class CountryRuleResult:
+    """Evaluation outcome for a single statutory or operational clause."""
+
+    rule_id: str
+    passed: bool
+    source_url: str
+    detail: str
+
+
+@dataclass(frozen=True)
+class CountryComplianceReport:
+    """Aggregated compliance check results for a selected country pack."""
+
+    country: str
+    country_name: str
+    checked_on: str
+    passed: bool
+    controls_passed: int
+    controls_total: int
+    clause_results: List[CountryRuleResult]
+
+
+def list_countries(packs_root: Optional[Path] = None) -> List[str]:
+    """Return sorted country codes with valid packs/<country>/rules.json files."""
+    root = Path(packs_root) if packs_root is not None else PACKS_ROOT
+    if not root.is_dir():
+        return []
+    return sorted(p.parent.name for p in root.glob("*/rules.json") if p.is_file())
+
+
+def load_country_pack(
+    country: str = "default",
+    packs_root: Optional[Path] = None,
+) -> Dict[str, Any]:
+    """Load rules JSON for the explicitly requested country; error loudly if unknown."""
+    if not isinstance(country, str) or not country.strip():
+        raise CountryPackError("Country code must be non-empty")
+    code = country.strip().lower()
+    root = Path(packs_root) if packs_root is not None else PACKS_ROOT
+    pack_file = root / code / "rules.json"
+    if not pack_file.is_file():
+        available = list_countries(root)
+        raise CountryPackError(
+            f"Unknown country pack '{code}'. Available packs: {', '.join(available) or 'none'}"
+        )
+    data = json.loads(pack_file.read_text(encoding="utf-8"))
+    if not isinstance(data, dict) or not isinstance(data.get("rules"), list):
+        raise CountryPackError(f"Malformed rules.json for country pack '{code}'")
+    return data
+
+
+def _eval_ipp5(values: Dict[str, Any], state: Dict[str, Any]) -> tuple[bool, str]:
+    reasons: List[str] = []
+    if values.get("require_encryption_at_rest") and not state.get("encryption_at_rest", False):
+        reasons.append("encryption_at_rest is disabled")
+    if values.get("require_tls_in_transit") and not state.get("tls_in_transit", False):
+        reasons.append("tls_in_transit is disabled")
+    if values.get("require_audit_logging") and not state.get("audit_logging", False):
+        reasons.append("audit_logging is disabled")
+    max_hours = values.get("max_breach_notify_hours")
+    sla_hours = state.get("breach_notify_sla_hours")
+    if max_hours is not None and (sla_hours is None or sla_hours > max_hours):
+        reasons.append(f"breach_notify_sla_hours ({sla_hours}) exceeds {max_hours}h")
+    return (not reasons, "Safeguards and 72h breach readiness met" if not reasons else "; ".join(reasons))
+
+
+def _eval_ipp9(values: Dict[str, Any], state: Dict[str, Any]) -> tuple[bool, str]:
+    if values.get("enforce_retention_expiry") and state.get("personal_data_retention_expired", False):
+        return False, "Personal data held past lawful retention expiry (IPP 9)"
+    return True, "No expired personal data retained"
+
+
+def _eval_ipp12(values: Dict[str, Any], state: Dict[str, Any]) -> tuple[bool, str]:
+    if not state.get("cross_border_disclosure", False):
+        return True, "No cross-border disclosure active"
+    basis = str(state.get("cross_border_basis") or "").strip().lower()
+    allowed = set(values.get("allowed_legal_bases") or [])
+    if basis in allowed:
+        return True, f"Cross-border basis verified: {basis}"
+    return False, f"Cross-border disclosure lacks IPP 12 basis (got '{basis or 'none'}')"
+
+
+def _eval_ird_records(values: Dict[str, Any], state: Dict[str, Any]) -> tuple[bool, str]:
+    reasons: List[str] = []
+    min_years = int(values.get("min_tax_retention_years", 7))
+    years = state.get("tax_records_retention_years", 0)
+    if years < min_years:
+        reasons.append(f"tax_records_retention_years ({years}) < {min_years}")
+    lang = str(state.get("tax_record_language") or "").strip().lower()
+    allowed_langs = {x.lower() for x in values.get("allowed_languages", ["en", "mi"])}
+    if lang not in allowed_langs:
+        reasons.append(f"tax_record_language '{lang}' not in {sorted(allowed_langs)}")
+    storage = str(state.get("tax_storage_location") or "nz").strip().lower()
+    if storage != "nz" and values.get("offshore_tax_record_approval_required") and not state.get("offshore_ird_approved", False):
+        reasons.append("offshore/cloud tax record storage lacks IRD approval")
+    return (not reasons, "IRD 7-year record keeping requirements met" if not reasons else "; ".join(reasons))
+
+
+def _eval_default_lag(values: Dict[str, Any], state: Dict[str, Any]) -> tuple[bool, str]:
+    limit = float(values.get("max_replication_lag_seconds", 5.0))
+    lag = float(state.get("replication_lag_seconds", 0.0))
+    ok = lag <= limit
+    return ok, f"replication_lag_seconds={lag} <= {limit}" if ok else f"lag {lag}s > {limit}s"
+
+
+def _eval_default_pool(values: Dict[str, Any], state: Dict[str, Any]) -> tuple[bool, str]:
+    max_conn = float(values.get("max_connection_utilization_pct", 85.0))
+    max_log = float(values.get("max_transaction_log_used_pct", 90.0))
+    conn = float(state.get("connection_utilization_pct", 0.0))
+    log_pct = float(state.get("transaction_log_used_pct", 0.0))
+    ok = conn <= max_conn and log_pct <= max_log
+    return ok, "Pool and log thresholds within bounds" if ok else f"conn={conn}% or log={log_pct}% exceeds bounds"
+
+
+_EVALUATORS: Dict[str, Callable[[Dict[str, Any], Dict[str, Any]], tuple[bool, str]]] = {
+    "nz-ipp5-storage-security-and-breach-notify": _eval_ipp5,
+    "nz-ipp9-retention-limit": _eval_ipp9,
+    "nz-ipp12-cross-border-disclosure": _eval_ipp12,
+    "nz-ird-tax-record-keeping": _eval_ird_records,
+    "default-ha-replication-lag-sla": _eval_default_lag,
+    "default-ha-pool-and-log-bounds": _eval_default_pool,
+}
+
+
+def evaluate_country_compliance(
+    country: str,
+    state: Dict[str, Any],
+    packs_root: Optional[Path] = None,
+) -> CountryComplianceReport:
+    """Evaluate telemetry/governance state against every clause in the selected country pack."""
+    pack = load_country_pack(country, packs_root=packs_root)
+    results: List[CountryRuleResult] = []
+    for rule in pack["rules"]:
+        rid = rule["id"]
+        fn = _EVALUATORS.get(rid)
+        if fn is None:
+            raise CountryPackError(f"No evaluator registered for rule '{rid}'")
+        ok, detail = fn(rule.get("values") or {}, state)
+        results.append(
+            CountryRuleResult(
+                rule_id=rid,
+                passed=ok,
+                source_url=rule["source_url"],
+                detail=detail,
+            )
+        )
+    passed_count = sum(1 for r in results if r.passed)
+    return CountryComplianceReport(
+        country=pack["country"],
+        country_name=pack["country_name"],
+        checked_on=pack["checked_on"],
+        passed=(passed_count == len(results)),
+        controls_passed=passed_count,
+        controls_total=len(results),
+        clause_results=results,
+    )

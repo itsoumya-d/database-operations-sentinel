@@ -1,0 +1,37 @@
+{
+  "country": "default",
+  "country_name": "Default (Baseline Operational)",
+  "checked_on": "2026-12-03",
+  "operational_defaults": {
+    "max_replication_lag_seconds": 5.0,
+    "max_connection_utilization_pct": 85.0,
+    "max_transaction_log_used_pct": 90.0,
+    "min_healthy_replicas": 1,
+    "max_deadlocks_per_minute": 5,
+    "require_strict_quorum": true
+  },
+  "rules": [
+    {
+      "id": "default-ha-replication-lag-sla",
+      "what_it_decides": "Maximum acceptable standby replication lag seconds before promotion is blocked.",
+      "values": {
+        "max_replication_lag_seconds": 5.0
+      },
+      "source_url": "internal://sentinel/config/FailoverPolicy",
+      "checked_on": "2026-12-03"
+    },
+    {
+      "id": "default-ha-pool-and-log-bounds",
+      "what_it_decides": "Primary connection utilization and transaction log ceiling before failover escalation.",
+      "values": {
+        "max_connection_utilization_pct": 85.0,
+        "max_transaction_log_used_pct": 90.0,
+        "min_healthy_replicas": 1,
+        "max_deadlocks_per_minute": 5,
+        "require_strict_quorum": true
+      },
+      "source_url": "internal://sentinel/config/FailoverPolicy",
+      "checked_on": "2026-12-03"
+    }
+  ]
+}
