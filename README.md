@@ -209,14 +209,20 @@ Operational defaults and jurisdiction-specific database governance rules live as
 | `default` | `packs/default/rules.json` | Operational HA lag, pool, log bounds | 2026-12-03 |
 | `nz` (New Zealand) | `packs/nz/rules.json` | Privacy Act 2020 IPP 5 (72h breach notice), IPP 9, IPP 12, IRD 7-year record keeping | 2026-12-03 |
 | `gb` (United Kingdom) | `packs/gb/rules.json` | UK GDPR Security Principle (f), 72h ICO breach notice, Storage limitation, Restricted transfers, HMRC 6-year accounting records | 2026-12-06 |
+| `de` (Germany) | `packs/de/rules.json` | EU GDPR Art. 32/33/5/45-46 (security, 72h breach notice, storage limitation, third-country transfers), BDSG § 38 (20-staff / DPIA DPO rule), AO § 147 (10y/8y/6y retention & EU storage) | 2026-12-06 |
 
 Measured with `pytest -v tests/test_country_pack_gb.py`:
 - Before (`packs/gb/rules.json` absent): `0 / 5` UK controls verified (`CountryPackError: Unknown country pack 'gb'`).
 - After: `5 / 5` tests passing verifying all `5 / 5` UK statutory/operational clauses against official `ico.org.uk` and `gov.uk` sources (`0.07s`).
 
+Measured with `pytest -v tests/test_country_pack_de.py`:
+- Before (`packs/de/rules.json` absent): `0 / 6` DE controls verified (`CountryPackError: Unknown country pack 'de'`; `6 failed in 0.09s`).
+- After: `6 / 6` tests passing verifying all `6 / 6` German statutory/operational clauses against official `eur-lex.europa.eu` and `gesetze-im-internet.de` sources (`0.05s`).
+
 ### Not covered yet
 - NZISM Chapter 6 (event monitoring details) and Chapter 21 (data management controls), plus sector codes such as the Health Information Privacy Code 2020.
 - UK Privacy and Electronic Communications Regulations (PECR) cookie/telemetry consent rules, DPA 2018 Part 3 law-enforcement rules, and FCA/PRA sector retention rules.
+- Germany: GoBD procedural documentation audits (BMF administrative circular), BSI IT-Grundschutz C5/SYS database hardening controls, and sectoral KWG/VAG financial 10-year booking-voucher overrides.
 
 Not legal or tax advice - check the official source.
 

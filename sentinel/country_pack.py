@@ -169,6 +169,40 @@ def _eval_gb_accounting_records(values: Dict[str, Any], state: Dict[str, Any]) -
     return (not reasons, "HMRC 6-year accounting record keeping verified" if not reasons else "; ".join(reasons))
 
 
+def _eval_de_dpo(values: Dict[str, Any], state: Dict[str, Any]) -> tuple[bool, str]:
+    """Verify BDSG § 38(1) DPO appointment rule (>= 20 automated staff, Art. 35 DPIA, or commercial transfer)."""
+    threshold = int(values.get("dpo_staff_threshold", 20))
+    staff = int(state.get("automated_processing_staff", 0))
+    dpia = bool(state.get("dpia_required", False))
+    commercial = bool(state.get("commercial_data_transfer", False))
+    must_appoint = (staff >= threshold) or dpia or commercial
+    if must_appoint and not state.get("dpo_appointed", False):
+        return (
+            False,
+            f"BDSG § 38(1) requires an appointed DPO (staff={staff}, dpia={dpia}, commercial={commercial})",
+        )
+    return True, f"BDSG § 38(1) DPO requirement satisfied (staff={staff}, appointed={bool(state.get('dpo_appointed', False))})"
+
+
+def _eval_de_tax_records(values: Dict[str, Any], state: Dict[str, Any]) -> tuple[bool, str]:
+    """Verify AO § 147(3) retention tiers (10y/8y/6y) and AO § 146(2a)-(2b) tax storage residency."""
+    reasons: List[str] = []
+    checks = [
+        ("books_retention_years", int(values.get("min_books_retention_years", 10))),
+        ("booking_vouchers_retention_years", int(values.get("min_booking_vouchers_retention_years", 8))),
+        ("business_letters_retention_years", int(values.get("min_business_letters_retention_years", 6))),
+    ]
+    for key, minimum in checks:
+        actual = int(state.get(key, 0))
+        if actual < minimum:
+            reasons.append(f"{key} ({actual}) < {minimum}")
+    location = str(state.get("tax_storage_location") or "de").strip().lower()
+    allowed_locs = {x.lower() for x in (values.get("allowed_tax_locations") or ["de", "eu", "eea"])}
+    if location not in allowed_locs and not state.get("finanzbehoerde_approved", False):
+        reasons.append(f"non-EU/EEA tax storage location '{location}' lacks Finanzbehoerde approval")
+    return (not reasons, "AO §§ 146-147 German tax record keeping verified" if not reasons else "; ".join(reasons))
+
+
 _EVALUATORS: Dict[str, Callable[[Dict[str, Any], Dict[str, Any]], tuple[bool, str]]] = {
     "nz-ipp5-storage-security-and-breach-notify": _eval_ipp5,
     "nz-ipp9-retention-limit": _eval_ipp9,
@@ -179,6 +213,12 @@ _EVALUATORS: Dict[str, Callable[[Dict[str, Any], Dict[str, Any]], tuple[bool, st
     "gb-ukgdpr-storage-limitation": _eval_ipp9,
     "gb-ukgdpr-restricted-transfers": _eval_gb_transfers,
     "gb-hmrc-company-accounting-records": _eval_gb_accounting_records,
+    "de-gdpr-art32-security-controls": _eval_gb_security,
+    "de-gdpr-art33-breach-72h": _eval_gb_breach_72h,
+    "de-gdpr-art5-storage-limitation": _eval_ipp9,
+    "de-gdpr-ch5-third-country-transfers": _eval_gb_transfers,
+    "de-bdsg-38-dpo-threshold": _eval_de_dpo,
+    "de-ao-147-tax-record-keeping": _eval_de_tax_records,
     "default-ha-replication-lag-sla": _eval_default_lag,
     "default-ha-pool-and-log-bounds": _eval_default_pool,
 }
