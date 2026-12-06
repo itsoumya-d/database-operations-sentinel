@@ -1,0 +1,68 @@
+{
+  "country": "gb",
+  "country_name": "United Kingdom",
+  "checked_on": "2026-12-06",
+  "operational_defaults": {
+    "max_replication_lag_seconds": 5.0,
+    "max_connection_utilization_pct": 85.0,
+    "max_transaction_log_used_pct": 90.0,
+    "min_healthy_replicas": 1,
+    "max_deadlocks_per_minute": 5,
+    "require_strict_quorum": true
+  },
+  "rules": [
+    {
+      "id": "gb-ukgdpr-security-controls",
+      "what_it_decides": "UK GDPR Principle (f) security measures ensuring confidentiality, integrity, and availability via encryption at rest, TLS in transit, and audit logging.",
+      "values": {
+        "require_encryption_at_rest": true,
+        "require_tls_in_transit": true,
+        "require_audit_logging": true
+      },
+      "source_url": "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/security/a-guide-to-data-security/",
+      "checked_on": "2026-12-06"
+    },
+    {
+      "id": "gb-ukgdpr-breach-72h",
+      "what_it_decides": "Notifiable personal data breaches under UK GDPR / DPA 2018 must be reported to the ICO within 72 hours.",
+      "values": {
+        "max_breach_notify_hours": 72
+      },
+      "source_url": "https://ico.org.uk/for-organisations/report-a-breach/personal-data-breach/",
+      "checked_on": "2026-12-06"
+    },
+    {
+      "id": "gb-ukgdpr-storage-limitation",
+      "what_it_decides": "UK GDPR Principle (e) storage limitation: personal data must not be retained longer than needed unless archived/anonymized under documented policy.",
+      "values": {
+        "enforce_retention_expiry": true
+      },
+      "source_url": "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/data-protection-principles/a-guide-to-the-data-protection-principles/storage-limitation/",
+      "checked_on": "2026-12-06"
+    },
+    {
+      "id": "gb-ukgdpr-restricted-transfers",
+      "what_it_decides": "Restricted transfers of personal data outside the UK must be covered by UK adequacy regulations, appropriate safeguards (IDTA/Addendum/BCR), or a UK GDPR exception.",
+      "values": {
+        "allowed_transfer_mechanisms": [
+          "uk_adequacy_regulations",
+          "idta_or_addendum",
+          "binding_corporate_rules",
+          "uk_gdpr_exception"
+        ]
+      },
+      "source_url": "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/international-transfers/a-brief-guide-to-international-transfers/",
+      "checked_on": "2026-12-06"
+    },
+    {
+      "id": "gb-hmrc-company-accounting-records",
+      "what_it_decides": "Limited company financial and accounting records must be retained for at least 6 years from the end of the company financial year, and Companies House must be notified if kept outside the registered office.",
+      "values": {
+        "min_accounting_retention_years": 6,
+        "require_companies_house_offsite_notice": true
+      },
+      "source_url": "https://www.gov.uk/running-a-limited-company/company-and-accounting-records",
+      "checked_on": "2026-12-06"
+    }
+  ]
+}
