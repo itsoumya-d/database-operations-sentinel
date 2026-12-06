@@ -4,6 +4,14 @@ Multi-engine database telemetry, replication lag monitoring, and automated
 failover policy governance for PostgreSQL and SQL Server / Azure SQL.
 """
 
+from .capacity_forecast import (
+    CapacityForecastError,
+    CapacityForecastReport,
+    ForecastPolicy,
+    TelemetrySample,
+    forecast_cluster_capacity,
+    load_forecast_samples,
+)
 from .config import FailoverPolicy
 from .country_pack import (
     CountryComplianceReport,
@@ -83,4 +91,10 @@ __all__ = [
     "evaluate_country_compliance",
     "list_countries",
     "load_country_pack",
+    "CapacityForecastError",
+    "CapacityForecastReport",
+    "ForecastPolicy",
+    "TelemetrySample",
+    "forecast_cluster_capacity",
+    "load_forecast_samples",
 ]

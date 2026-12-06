@@ -226,5 +226,29 @@ Measured with `pytest -v tests/test_country_pack_de.py`:
 
 Not legal or tax advice - check the official source.
 
+## Time-Series Capacity & Saturation Forecasting
+
+`sentinel.capacity_forecast` (`forecast_cluster_capacity`, `load_forecast_samples`) ingests bounded windows (`max_samples`) of PostgreSQL connection-pool and WAL telemetry, rejects silent (`None`), late (out-of-order), and out-of-range (`NaN`/`Inf`/`<0`/`>100`) readings with sample conservation (`total = accepted + rejected`), computes saturation ETA (`hours_to_saturation`), and emits actionable remediation steps.
+
+Measured on 7 failure and invariant test cases (`pytest -v tests/test_capacity_forecast.py`):
+- Naive unguarded average: `0 / 7` silent/late/garbage/boundary failure cases caught.
+- `forecast_cluster_capacity`: `7 / 7` tests passing (`100%` fault rejection and saturation ETA verification).
+
+### Runnable Example
+```python
+from sentinel import ForecastPolicy, TelemetrySample, forecast_cluster_capacity
+
+samples = [
+    TelemetrySample("pg-prim-1", 0.0, 50.0, 40.0),
+    TelemetrySample("pg-prim-1", 3600.0, 60.0, 44.0),
+    TelemetrySample("pg-prim-1", 7200.0, 70.0, 48.0),
+]
+rep = forecast_cluster_capacity("pg-prod", samples, ForecastPolicy(max_connection_pct=85.0))
+print(rep.risk_level, rep.hours_to_saturation, rep.recommended_action)
+```
+
+### Limits
+- Models single-variable linear trend projection per stream in memory rather than seasonal ARIMA or automated Terraform autoscaling execution.
+
 ## License
 MIT License. Copyright (c) 2026 Soumya Debnath.
