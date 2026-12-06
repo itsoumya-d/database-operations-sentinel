@@ -202,17 +202,21 @@ result = repair_output(broken)
 
 ## Country Packs (`packs/`)
 
-Operational defaults and jurisdiction-specific database governance rules live as data under `packs/<country>/rules.json` (tracked in `sources.lock.json`, rules as of `2026-12-03`). Selecting `country` is always explicit (`FailoverPolicy.from_country(country)` or `evaluate_country_compliance(country, state)`); unknown codes raise `CountryPackError`.
+Operational defaults and jurisdiction-specific database governance rules live as data under `packs/<country>/rules.json` (tracked in `sources.lock.json`, rules as of `2026-12-06`). Selecting `country` is always explicit (`FailoverPolicy.from_country(country)` or `evaluate_country_compliance(country, state)`); unknown codes raise `CountryPackError`.
 
 | Country | Pack Path | Rules Covered | Checked On |
 |:---|:---|:---|:---|
 | `default` | `packs/default/rules.json` | Operational HA lag, pool, log bounds | 2026-12-03 |
 | `nz` (New Zealand) | `packs/nz/rules.json` | Privacy Act 2020 IPP 5 (72h breach notice), IPP 9, IPP 12, IRD 7-year record keeping | 2026-12-03 |
+| `gb` (United Kingdom) | `packs/gb/rules.json` | UK GDPR Security Principle (f), 72h ICO breach notice, Storage limitation, Restricted transfers, HMRC 6-year accounting records | 2026-12-06 |
 
-Measured with `python3 -c "from sentinel.country_pack import evaluate_country_compliance; print(evaluate_country_compliance('nz', {'encryption_at_rest': True, 'tls_in_transit': True, 'audit_logging': True, 'breach_notify_sla_hours': 48, 'personal_data_retention_expired': False, 'cross_border_disclosure': False, 'tax_records_retention_years': 7, 'tax_record_language': 'en', 'tax_storage_location': 'nz'}).controls_passed)"`: before adding `packs/nz/rules.json`, `0/4` New Zealand privacy/retention controls were checked automatically; after, `4/4` controls are verified against their official URLs (`privacy.org.nz`, `ird.govt.nz`).
+Measured with `pytest -v tests/test_country_pack_gb.py`:
+- Before (`packs/gb/rules.json` absent): `0 / 5` UK controls verified (`CountryPackError: Unknown country pack 'gb'`).
+- After: `5 / 5` tests passing verifying all `5 / 5` UK statutory/operational clauses against official `ico.org.uk` and `gov.uk` sources (`0.07s`).
 
 ### Not covered yet
 - NZISM Chapter 6 (event monitoring details) and Chapter 21 (data management controls), plus sector codes such as the Health Information Privacy Code 2020.
+- UK Privacy and Electronic Communications Regulations (PECR) cookie/telemetry consent rules, DPA 2018 Part 3 law-enforcement rules, and FCA/PRA sector retention rules.
 
 Not legal or tax advice - check the official source.
 

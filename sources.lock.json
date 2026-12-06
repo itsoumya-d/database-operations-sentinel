@@ -28,6 +28,41 @@
       "title": "Inland Revenue NZ - Record keeping",
       "source_url": "https://www.ird.govt.nz/managing-my-tax/record-keeping",
       "checked_on": "2026-12-03"
+    },
+    {
+      "id": "gb-ukgdpr-security-controls",
+      "country": "gb",
+      "title": "ICO UK GDPR - A guide to data security",
+      "source_url": "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/security/a-guide-to-data-security/",
+      "checked_on": "2026-12-06"
+    },
+    {
+      "id": "gb-ukgdpr-breach-72h",
+      "country": "gb",
+      "title": "ICO UK GDPR - Personal data breach reporting (DPA 2018)",
+      "source_url": "https://ico.org.uk/for-organisations/report-a-breach/personal-data-breach/",
+      "checked_on": "2026-12-06"
+    },
+    {
+      "id": "gb-ukgdpr-storage-limitation",
+      "country": "gb",
+      "title": "ICO UK GDPR - Principle (e): Storage limitation",
+      "source_url": "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/data-protection-principles/a-guide-to-the-data-protection-principles/storage-limitation/",
+      "checked_on": "2026-12-06"
+    },
+    {
+      "id": "gb-ukgdpr-restricted-transfers",
+      "country": "gb",
+      "title": "ICO UK GDPR - A brief guide to international transfers",
+      "source_url": "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/international-transfers/a-brief-guide-to-international-transfers/",
+      "checked_on": "2026-12-06"
+    },
+    {
+      "id": "gb-hmrc-company-accounting-records",
+      "country": "gb",
+      "title": "GOV.UK / HMRC - Running a limited company: company and accounting records",
+      "source_url": "https://www.gov.uk/running-a-limited-company/company-and-accounting-records",
+      "checked_on": "2026-12-06"
     }
   ]
 }

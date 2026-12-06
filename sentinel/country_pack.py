@@ -129,11 +129,56 @@ def _eval_default_pool(values: Dict[str, Any], state: Dict[str, Any]) -> tuple[b
     return ok, "Pool and log thresholds within bounds" if ok else f"conn={conn}% or log={log_pct}% exceeds bounds"
 
 
+def _eval_gb_security(values: Dict[str, Any], state: Dict[str, Any]) -> tuple[bool, str]:
+    reasons: List[str] = []
+    if values.get("require_encryption_at_rest") and not state.get("encryption_at_rest", False):
+        reasons.append("encryption_at_rest is disabled")
+    if values.get("require_tls_in_transit") and not state.get("tls_in_transit", False):
+        reasons.append("tls_in_transit is disabled")
+    if values.get("require_audit_logging") and not state.get("audit_logging", False):
+        reasons.append("audit_logging is disabled")
+    return (not reasons, "UK GDPR security measures met" if not reasons else "; ".join(reasons))
+
+
+def _eval_gb_breach_72h(values: Dict[str, Any], state: Dict[str, Any]) -> tuple[bool, str]:
+    max_hours = int(values.get("max_breach_notify_hours", 72))
+    sla = state.get("breach_notify_sla_hours")
+    if sla is None or sla > max_hours:
+        return False, f"breach_notify_sla_hours ({sla}) exceeds {max_hours}h ICO SLA"
+    return True, f"ICO breach notification readiness verified (<= {max_hours}h)"
+
+
+def _eval_gb_transfers(values: Dict[str, Any], state: Dict[str, Any]) -> tuple[bool, str]:
+    if not state.get("restricted_transfer", False):
+        return True, "No restricted international transfer outside UK"
+    mech = str(state.get("transfer_mechanism") or "").strip().lower()
+    allowed = set(values.get("allowed_transfer_mechanisms") or [])
+    if mech in allowed:
+        return True, f"UK restricted transfer safeguard verified: {mech}"
+    return False, f"Restricted transfer lacks valid UK mechanism (got '{mech or 'none'}')"
+
+
+def _eval_gb_accounting_records(values: Dict[str, Any], state: Dict[str, Any]) -> tuple[bool, str]:
+    reasons: List[str] = []
+    min_years = int(values.get("min_accounting_retention_years", 6))
+    years = int(state.get("accounting_records_retention_years", 0))
+    if years < min_years:
+        reasons.append(f"accounting_records_retention_years ({years}) < {min_years}")
+    if state.get("accounting_records_offsite", False) and values.get("require_companies_house_offsite_notice") and not state.get("companies_house_notified", False):
+        reasons.append("offsite accounting records require Companies House notification")
+    return (not reasons, "HMRC 6-year accounting record keeping verified" if not reasons else "; ".join(reasons))
+
+
 _EVALUATORS: Dict[str, Callable[[Dict[str, Any], Dict[str, Any]], tuple[bool, str]]] = {
     "nz-ipp5-storage-security-and-breach-notify": _eval_ipp5,
     "nz-ipp9-retention-limit": _eval_ipp9,
     "nz-ipp12-cross-border-disclosure": _eval_ipp12,
     "nz-ird-tax-record-keeping": _eval_ird_records,
+    "gb-ukgdpr-security-controls": _eval_gb_security,
+    "gb-ukgdpr-breach-72h": _eval_gb_breach_72h,
+    "gb-ukgdpr-storage-limitation": _eval_ipp9,
+    "gb-ukgdpr-restricted-transfers": _eval_gb_transfers,
+    "gb-hmrc-company-accounting-records": _eval_gb_accounting_records,
     "default-ha-replication-lag-sla": _eval_default_lag,
     "default-ha-pool-and-log-bounds": _eval_default_pool,
 }
