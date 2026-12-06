@@ -1,0 +1,78 @@
+{
+  "country": "de",
+  "country_name": "Germany",
+  "checked_on": "2026-12-06",
+  "operational_defaults": {
+    "max_replication_lag_seconds": 2.0,
+    "max_connection_utilization_pct": 80.0,
+    "max_transaction_log_used_pct": 85.0,
+    "min_healthy_replicas": 1,
+    "max_deadlocks_per_minute": 3,
+    "require_strict_quorum": true
+  },
+  "rules": [
+    {
+      "id": "de-gdpr-art32-security-controls",
+      "what_it_decides": "Whether the controller/processor implements EU GDPR Art. 32 security measures (encryption, confidentiality/integrity/resilience, regular evaluation).",
+      "values": {
+        "require_encryption_at_rest": true,
+        "require_tls_in_transit": true,
+        "require_audit_logging": true
+      },
+      "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679",
+      "checked_on": "2026-12-06"
+    },
+    {
+      "id": "de-gdpr-art33-breach-72h",
+      "what_it_decides": "Whether personal data breach notification to the German supervisory authority is within the 72-hour EU GDPR Art. 33(1) SLA.",
+      "values": {
+        "max_breach_notify_hours": 72
+      },
+      "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679",
+      "checked_on": "2026-12-06"
+    },
+    {
+      "id": "de-gdpr-art5-storage-limitation",
+      "what_it_decides": "Whether personal data retention obeys EU GDPR Art. 5(1)(e) storage limitation without exceeding stated retention_days bounds.",
+      "values": {
+        "enforce_retention_limit": true
+      },
+      "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679",
+      "checked_on": "2026-12-06"
+    },
+    {
+      "id": "de-gdpr-ch5-third-country-transfers",
+      "what_it_decides": "Whether transfers outside the EU/EEA use an adequacy decision (Art. 45) or valid safeguards such as SCCs or BCRs (Art. 46).",
+      "values": {
+        "allowed_transfer_mechanisms": [
+          "adequacy_decision",
+          "standard_contractual_clauses",
+          "binding_corporate_rules"
+        ]
+      },
+      "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679",
+      "checked_on": "2026-12-06"
+    },
+    {
+      "id": "de-bdsg-38-dpo-threshold",
+      "what_it_decides": "Whether a Data Protection Officer (Datenschutzbeauftragter) is appointed when >= 20 staff perform automated personal data processing or Art. 35 DPIA / commercial transfer applies (BDSG § 38(1)).",
+      "values": {
+        "dpo_staff_threshold": 20
+      },
+      "source_url": "https://www.gesetze-im-internet.de/bdsg_2018/__38.html",
+      "checked_on": "2026-12-06"
+    },
+    {
+      "id": "de-ao-147-tax-record-keeping",
+      "what_it_decides": "Whether tax/accounting database records meet AO § 147(3) retention (10y books/accounts, 8y booking vouchers per BEG IV, 6y correspondence) and AO § 146(2a)-(2b) EU/EEA storage or Finanzbehoerde approval.",
+      "values": {
+        "min_books_retention_years": 10,
+        "min_booking_vouchers_retention_years": 8,
+        "min_business_letters_retention_years": 6,
+        "allowed_tax_locations": ["de", "eu", "eea"]
+      },
+      "source_url": "https://www.gesetze-im-internet.de/ao_1977/__147.html",
+      "checked_on": "2026-12-06"
+    }
+  ]
+}

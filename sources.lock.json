@@ -1,5 +1,5 @@
 {
-  "checked_on": "2026-12-03",
+  "checked_on": "2026-12-06",
   "sources": [
     {
       "id": "nz-ipp5-storage-security-and-breach-notify",
@@ -62,6 +62,48 @@
       "country": "gb",
       "title": "GOV.UK / HMRC - Running a limited company: company and accounting records",
       "source_url": "https://www.gov.uk/running-a-limited-company/company-and-accounting-records",
+      "checked_on": "2026-12-06"
+    },
+    {
+      "id": "de-gdpr-art32-security-controls",
+      "country": "de",
+      "title": "Regulation (EU) 2016/679 (GDPR) - Article 32: Security of processing",
+      "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679",
+      "checked_on": "2026-12-06"
+    },
+    {
+      "id": "de-gdpr-art33-breach-72h",
+      "country": "de",
+      "title": "Regulation (EU) 2016/679 (GDPR) - Article 33: 72-hour supervisory breach notification",
+      "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679",
+      "checked_on": "2026-12-06"
+    },
+    {
+      "id": "de-gdpr-art5-storage-limitation",
+      "country": "de",
+      "title": "Regulation (EU) 2016/679 (GDPR) - Article 5(1)(e): Storage limitation",
+      "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679",
+      "checked_on": "2026-12-06"
+    },
+    {
+      "id": "de-gdpr-ch5-third-country-transfers",
+      "country": "de",
+      "title": "Regulation (EU) 2016/679 (GDPR) - Articles 45 & 46: Transfers outside the EEA",
+      "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679",
+      "checked_on": "2026-12-06"
+    },
+    {
+      "id": "de-bdsg-38-dpo-threshold",
+      "country": "de",
+      "title": "BDSG § 38(1) - Data Protection Officer designation (20+ automated staff or Art. 35 DPIA)",
+      "source_url": "https://www.gesetze-im-internet.de/bdsg_2018/__38.html",
+      "checked_on": "2026-12-06"
+    },
+    {
+      "id": "de-ao-147-tax-record-keeping",
+      "country": "de",
+      "title": "Abgabenordnung (AO) § 147(3) & § 146 - Tax record retention (10y/8y/6y) and EU storage rules",
+      "source_url": "https://www.gesetze-im-internet.de/ao_1977/__147.html",
       "checked_on": "2026-12-06"
     }
   ]
