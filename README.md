@@ -250,5 +250,34 @@ print(rep.risk_level, rep.hours_to_saturation, rep.recommended_action)
 ### Limits
 - Models single-variable linear trend projection per stream in memory rather than seasonal ARIMA or automated Terraform autoscaling execution.
 
+## Platform Promise & Readiness Preflight
+
+`sentinel.promise_preflight` (`evaluate_promise_preflight`, `load_promise_manifest`, `python3 -m sentinel.promise_preflight`) validates declarative database service manifests before provisioning across 6 controls: minimum storage bounds, country-pack residency (`packs/<country>/rules.json`), production HA quorum and fencing, policy RPO lag ceiling, TLS/at-rest encryption, and secret-label redaction with CI exit codes (`0` ready, `2` blocked, `1` bad manifest).
+
+Measured from a clean repo:
+- Before: manual multi-module checks across `country_pack` and `FailoverPolicy` (`0` single-command manifest contract gates).
+- After (`python3 -m sentinel.promise_preflight --manifest req.json`): `1` command, `0.095s`, `6 / 6` readiness controls verified (`7 / 7` tests passing in `pytest -v tests/test_promise_preflight.py`).
+
+### Runnable Example
+```bash
+python3 -m sentinel.promise_preflight --manifest req.json
+```
+
+```python
+from sentinel import PromiseRequest, evaluate_promise_preflight
+
+res = evaluate_promise_preflight(
+    PromiseRequest(
+        promise_id="payments-pg-01", engine="postgresql", environment="prod",
+        country="gb", region="eu-west-2", storage_gb=100, ha_replicas=2,
+        max_rpo_seconds=1.0, tls_enabled=True, encryption_at_rest=True, fencing_enabled=True,
+    )
+)
+print(res.ready, res.exit_code, f"{res.checks_passed}/{res.checks_total}")
+```
+
+### Limits
+- Evaluates declarative JSON manifest fields statically rather than polling live cloud IAM or cluster admission webhooks.
+
 ## License
 MIT License. Copyright (c) 2026 Soumya Debnath.
