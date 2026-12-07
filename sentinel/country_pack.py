@@ -3,11 +3,17 @@
 from __future__ import annotations
 
 import json
-from dataclasses import dataclass
+import os
+import warnings
+from dataclasses import dataclass, field
+from datetime import date, datetime
 from pathlib import Path
 from typing import Any, Callable, Dict, List, Optional
 
+from .config import resolve_timezone
+
 PACKS_ROOT = Path(__file__).resolve().parent.parent / "packs"
+WATCH_ROOT = Path(__file__).resolve().parent.parent / "watch"
 
 
 class CountryPackError(ValueError):
@@ -35,6 +41,7 @@ class CountryComplianceReport:
     controls_passed: int
     controls_total: int
     clause_results: List[CountryRuleResult]
+    warnings: List[str] = field(default_factory=list)
 
 
 def list_countries(packs_root: Optional[Path] = None) -> List[str]:
@@ -224,13 +231,82 @@ _EVALUATORS: Dict[str, Callable[[Dict[str, Any], Dict[str, Any]], tuple[bool, st
 }
 
 
+def check_pack_freshness(
+    country: Optional[str] = None,
+    packs_root: Optional[Path] = None,
+    watch_root: Optional[Path] = None,
+    timezone: Optional[str] = None,
+) -> List[str]:
+    """Warn if packs/<country>/rules.json is older than the newest source change in watch/latest.json."""
+    selected_country = country if country is not None else os.environ.get("SENTINEL_COUNTRY", "default")
+    selected_tz = timezone if timezone is not None else os.environ.get("SENTINEL_TIMEZONE")
+    tz = resolve_timezone(selected_tz)
+    tz_label = selected_tz.strip() if selected_tz else str(tz)
+
+    pack = load_country_pack(selected_country, packs_root=packs_root)
+    wroot = Path(watch_root) if watch_root is not None else WATCH_ROOT
+    latest_file = wroot / "latest.json"
+    if not latest_file.is_file():
+        return []
+
+    latest = json.loads(latest_file.read_text(encoding="utf-8"))
+    if not isinstance(latest, dict):
+        return []
+
+    code = pack["country"].lower()
+    countries_map = latest.get("countries") or {}
+    country_rec = countries_map.get(code) if isinstance(countries_map, dict) else None
+    newest_str = ""
+    changed_sources: List[str] = []
+    if isinstance(country_rec, dict) and country_rec.get("newest_change_date"):
+        newest_str = str(country_rec["newest_change_date"])
+        changed_sources = [str(s) for s in (country_rec.get("changed_sources") or [])]
+
+    sources_map = latest.get("sources") or {}
+    if isinstance(sources_map, dict):
+        for sid, rec in sources_map.items():
+            if not isinstance(rec, dict):
+                continue
+            if str(rec.get("country") or "").lower() != code:
+                continue
+            changed_on = rec.get("changed_on")
+            if changed_on and str(changed_on) > newest_str:
+                newest_str = str(changed_on)
+            if changed_on and sid not in changed_sources and str(changed_on) == newest_str:
+                changed_sources.append(str(sid))
+
+    if not newest_str or not pack.get("checked_on"):
+        return []
+
+    pack_date = date.fromisoformat(str(pack["checked_on"]))
+    newest_date = date.fromisoformat(newest_str)
+    if newest_date > pack_date:
+        local_today = datetime.now(tz).date().isoformat()
+        src_hint = f" ({', '.join(sorted(set(changed_sources)))})" if changed_sources else ""
+        msg = (
+            f"Rules for country '{code}' (checked_on={pack_date.isoformat()}) are older than newest source change "
+            f"({newest_date.isoformat()}){src_hint} [tz={tz_label}, today={local_today}]"
+        )
+        warnings.warn(msg, UserWarning, stacklevel=2)
+        return [msg]
+    return []
+
+
 def evaluate_country_compliance(
     country: str,
     state: Dict[str, Any],
     packs_root: Optional[Path] = None,
+    watch_root: Optional[Path] = None,
+    timezone: Optional[str] = None,
 ) -> CountryComplianceReport:
     """Evaluate telemetry/governance state against every clause in the selected country pack."""
     pack = load_country_pack(country, packs_root=packs_root)
+    freshness_warnings = check_pack_freshness(
+        pack["country"],
+        packs_root=packs_root,
+        watch_root=watch_root,
+        timezone=timezone,
+    )
     results: List[CountryRuleResult] = []
     for rule in pack["rules"]:
         rid = rule["id"]
@@ -255,4 +331,5 @@ def evaluate_country_compliance(
         controls_passed=passed_count,
         controls_total=len(results),
         clause_results=results,
+        warnings=freshness_warnings,
     )
