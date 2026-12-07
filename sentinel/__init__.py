@@ -12,6 +12,15 @@ from .capacity_forecast import (
     forecast_cluster_capacity,
     load_forecast_samples,
 )
+from .promise_preflight import (
+    PreflightFinding,
+    PreflightResult,
+    PromisePreflightError,
+    PromiseRequest,
+    evaluate_promise_preflight,
+    load_promise_manifest,
+    validate_promise_request,
+)
 from .config import FailoverPolicy
 from .country_pack import (
     CountryComplianceReport,
@@ -97,4 +106,11 @@ __all__ = [
     "TelemetrySample",
     "forecast_cluster_capacity",
     "load_forecast_samples",
+    "PreflightFinding",
+    "PreflightResult",
+    "PromisePreflightError",
+    "PromiseRequest",
+    "evaluate_promise_preflight",
+    "load_promise_manifest",
+    "validate_promise_request",
 ]
