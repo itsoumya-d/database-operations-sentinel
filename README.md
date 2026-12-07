@@ -279,5 +279,16 @@ print(res.ready, res.exit_code, f"{res.checks_passed}/{res.checks_total}")
 ### Limits
 - Evaluates declarative JSON manifest fields statically rather than polling live cloud IAM or cluster admission webhooks.
 
+## How it stays current
+
+- **What is watched**: Every statutory `source_url` listed in `sources.lock.json` across `nz` (`privacy.org.nz`, `ird.govt.nz`), `gb` (`ico.org.uk`, `gov.uk`), and `de` (`eur-lex.europa.eu`, `gesetze-im-internet.de`).
+- **When it runs**: Daily at `02:15 UTC` via `.github/workflows/watch.yml` (`schedule` + `workflow_dispatch`), or locally via `python scripts/watch.py`. Transient HTTP/network errors are caught and listed in the job summary while exiting `0` so the daily watch never goes red.
+- **Runtime freshness check**: `RuntimeSettings` (`SENTINEL_COUNTRY`, `SENTINEL_TIMEZONE`, defaulting to the active system timezone) and `check_pack_freshness` / `evaluate_country_compliance` compare `packs/<country>/rules.json` (`checked_on`) against `watch/latest.json` and warn when rules trail a recorded upstream source change.
+- **Human approval**: The automation never edits `packs/*/rules.json` or evaluators automatically; when source hashes change, it records line diffs under `watch/<country>/<YYYY-MM-DD>.json` and opens a `Source changed: <what>` issue for human review.
+
+Measured with `pytest -v tests/test_watch.py`:
+- Before (`scripts/watch.py` and `RuntimeSettings` absent): `0 / 8` source-watch refusal and freshness tests passing (`ImportError`, `1 error in 0.09s`).
+- After: `8 / 8` offline tests passing (refusal/error-safety cases verified first, followed by single-line diff detection and stale-rule warning checks).
+
 ## License
 MIT License. Copyright (c) 2026 Soumya Debnath.

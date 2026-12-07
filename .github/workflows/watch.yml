@@ -1,0 +1,46 @@
+name: Daily Source Watch
+
+on:
+  schedule:
+    - cron: "15 2 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Check official sources
+        id: watch
+        run: python scripts/watch.py
+
+      - name: Commit watch updates when changed
+        run: |
+          if [ -n "$(git status --porcelain watch/)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add watch/
+            git commit -m "chore(watch): update source watch snapshots"
+            git push
+          fi
+
+      - name: Open review issue when source text changed
+        if: steps.watch.outputs.changed_count != '0'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          WHAT="${{ steps.watch.outputs.changed_countries || steps.watch.outputs.changed_ids }}"
+          gh issue create \
+            --title "Source changed: ${WHAT}" \
+            --body "Upstream statutory source text changed for: ${{ steps.watch.outputs.changed_ids }}. Review the diff under watch/ and update packs/<country>/rules.json only after human verification."
