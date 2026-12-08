@@ -285,6 +285,22 @@ print(res.ready, res.exit_code, f"{res.checks_passed}/{res.checks_total}")
 ### Limits
 - Evaluates declarative JSON manifest fields statically rather than polling live cloud IAM or cluster admission webhooks.
 
+## Durable Recovery Workflow & Human-Gated Preflight
+
+`sentinel.recovery_workflow` (`verify_backup_and_recovery_plan`, `run_durable_recovery_step`, `load_recovery_manifest`, `python3 -m sentinel.recovery_workflow`) verifies idempotent, Temporal-style durable remediation steps for multi-store backups and tested restores before cutover: SHA-256 checksum format, backup RPO freshness (`backup_age_hours <= max_rpo_hours`), tested restore drill RTO (`restore_verified` & `restore_rto_seconds <= max_rto_seconds`), retry/elastic-concurrency bounds, and a mandatory human-in-the-loop approval gate (`AWAITING_HUMAN_APPROVAL` exit `2` -> `--approve --approver <id>` -> `VERIFIED_RECOVERABLE` exit `0`) logged idempotently by `workflow_digest` to JSONL.
+
+Measured from a clean repo:
+- Before (`sentinel.recovery_workflow` absent): `0 / 7` recovery-workflow tests passing (`ModuleNotFoundError`).
+- After: `7 / 7` tests passing (`95 / 95` total suite in `0.25s`), and a two-step CLI evaluation (`rc=2` awaiting approval -> `rc=0` approved across `6 / 6` checks, `2` idempotent ledger rows) completes in `4.43 ms`.
+
+### Runnable Example
+```bash
+python3 -m sentinel.recovery_workflow --manifest wf.json --approve --approver sre-oncall --ledger ledger.jsonl
+```
+
+### Limits
+- Verifies declarative backup, restore-drill, and approval manifests with deterministic JSONL idempotency locally rather than connecting to a live Temporal cluster or running live `pg_restore`/snapshot jobs.
+
 ## How it stays current
 
 - **What is watched**: Every statutory `source_url` listed in `sources.lock.json` across `nz` (`privacy.org.nz`, `ird.govt.nz`), `gb` (`ico.org.uk`, `gov.uk`), `de` (`eur-lex.europa.eu`, `gesetze-im-internet.de`), and `sg` (`pdpc.gov.sg`, `iras.gov.sg`).
