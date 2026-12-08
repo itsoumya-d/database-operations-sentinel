@@ -202,7 +202,7 @@ result = repair_output(broken)
 
 ## Country Packs (`packs/`)
 
-Operational defaults and jurisdiction-specific database governance rules live as data under `packs/<country>/rules.json` (tracked in `sources.lock.json`, rules as of `2026-12-06`). Selecting `country` is always explicit (`FailoverPolicy.from_country(country)` or `evaluate_country_compliance(country, state)`); unknown codes raise `CountryPackError`.
+Operational defaults and jurisdiction-specific database governance rules live as data under `packs/<country>/rules.json` (tracked in `sources.lock.json`, rules as of `2026-12-08`). Selecting `country` is always explicit (`FailoverPolicy.from_country(country)` or `evaluate_country_compliance(country, state)`); unknown codes raise `CountryPackError`.
 
 | Country | Pack Path | Rules Covered | Checked On |
 |:---|:---|:---|:---|
@@ -210,6 +210,7 @@ Operational defaults and jurisdiction-specific database governance rules live as
 | `nz` (New Zealand) | `packs/nz/rules.json` | Privacy Act 2020 IPP 5 (72h breach notice), IPP 9, IPP 12, IRD 7-year record keeping | 2026-12-03 |
 | `gb` (United Kingdom) | `packs/gb/rules.json` | UK GDPR Security Principle (f), 72h ICO breach notice, Storage limitation, Restricted transfers, HMRC 6-year accounting records | 2026-12-06 |
 | `de` (Germany) | `packs/de/rules.json` | EU GDPR Art. 32/33/5/45-46 (security, 72h breach notice, storage limitation, third-country transfers), BDSG § 38 (20-staff / DPIA DPO rule), AO § 147 (10y/8y/6y retention & EU storage) | 2026-12-06 |
+| `sg` (Singapore) | `packs/sg/rules.json` | PDPA Protection, Data Breach Notification (3 calendar days / >= 500 individuals or significant harm), Retention Limitation, Transfer Limitation, and IRAS 5-year YA tax record keeping | 2026-12-08 |
 
 Measured with `pytest -v tests/test_country_pack_gb.py`:
 - Before (`packs/gb/rules.json` absent): `0 / 5` UK controls verified (`CountryPackError: Unknown country pack 'gb'`).
@@ -219,10 +220,15 @@ Measured with `pytest -v tests/test_country_pack_de.py`:
 - Before (`packs/de/rules.json` absent): `0 / 6` DE controls verified (`CountryPackError: Unknown country pack 'de'`; `6 failed in 0.09s`).
 - After: `6 / 6` tests passing verifying all `6 / 6` German statutory/operational clauses against official `eur-lex.europa.eu` and `gesetze-im-internet.de` sources (`0.05s`).
 
+Measured with `pytest -v tests/test_country_pack_sg.py`:
+- Before (`packs/sg/rules.json` absent): `0 / 12` Singapore eval cases passing (`13 failed, 1 passed in 0.12s`, `CountryPackError: Unknown country pack 'sg'`).
+- After: `12 / 12` fixed Singapore eval cases passing (`14 passed in 0.04s`) verifying PDPA and IRAS obligations against official `pdpc.gov.sg` and `iras.gov.sg` sources.
+
 ### Not covered yet
 - NZISM Chapter 6 (event monitoring details) and Chapter 21 (data management controls), plus sector codes such as the Health Information Privacy Code 2020.
 - UK Privacy and Electronic Communications Regulations (PECR) cookie/telemetry consent rules, DPA 2018 Part 3 law-enforcement rules, and FCA/PRA sector retention rules.
 - Germany: GoBD procedural documentation audits (BMF administrative circular), BSI IT-Grundschutz C5/SYS database hardening controls, and sectoral KWG/VAG financial 10-year booking-voucher overrides.
+- Singapore: MAS Notice 626/TRM Guidelines for financial institutions, Healthcare Services Act clinical retention rules, and ASEAN Model Contractual Clauses / DPO contact publication workflows.
 
 Not legal or tax advice - check the official source.
 
@@ -281,7 +287,7 @@ print(res.ready, res.exit_code, f"{res.checks_passed}/{res.checks_total}")
 
 ## How it stays current
 
-- **What is watched**: Every statutory `source_url` listed in `sources.lock.json` across `nz` (`privacy.org.nz`, `ird.govt.nz`), `gb` (`ico.org.uk`, `gov.uk`), and `de` (`eur-lex.europa.eu`, `gesetze-im-internet.de`).
+- **What is watched**: Every statutory `source_url` listed in `sources.lock.json` across `nz` (`privacy.org.nz`, `ird.govt.nz`), `gb` (`ico.org.uk`, `gov.uk`), `de` (`eur-lex.europa.eu`, `gesetze-im-internet.de`), and `sg` (`pdpc.gov.sg`, `iras.gov.sg`).
 - **When it runs**: Daily at `02:15 UTC` via `.github/workflows/watch.yml` (`schedule` + `workflow_dispatch`), or locally via `python scripts/watch.py`. Transient HTTP/network errors are caught and listed in the job summary while exiting `0` so the daily watch never goes red.
 - **Runtime freshness check**: `RuntimeSettings` (`SENTINEL_COUNTRY`, `SENTINEL_TIMEZONE`, defaulting to the active system timezone) and `check_pack_freshness` / `evaluate_country_compliance` compare `packs/<country>/rules.json` (`checked_on`) against `watch/latest.json` and warn when rules trail a recorded upstream source change.
 - **Human approval**: The automation never edits `packs/*/rules.json` or evaluators automatically; when source hashes change, it records line diffs under `watch/<country>/<YYYY-MM-DD>.json` and opens a `Source changed: <what>` issue for human review.

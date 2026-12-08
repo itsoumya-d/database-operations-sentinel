@@ -1,5 +1,5 @@
 {
-  "checked_on": "2026-12-06",
+  "checked_on": "2026-12-08",
   "sources": [
     {
       "id": "nz-ipp5-storage-security-and-breach-notify",
@@ -105,6 +105,41 @@
       "title": "Abgabenordnung (AO) § 147(3) & § 146 - Tax record retention (10y/8y/6y) and EU storage rules",
       "source_url": "https://www.gesetze-im-internet.de/ao_1977/__147.html",
       "checked_on": "2026-12-06"
+    },
+    {
+      "id": "sg-pdpa-protection-obligation",
+      "country": "sg",
+      "title": "PDPC Singapore - Data Protection Obligations (Protection Obligation)",
+      "source_url": "https://www.pdpc.gov.sg/data-protection-obligations",
+      "checked_on": "2026-12-08"
+    },
+    {
+      "id": "sg-pdpa-breach-notification",
+      "country": "sg",
+      "title": "PDPC Singapore - Data Breach Notification Obligation (3 calendar days / >= 500 individuals)",
+      "source_url": "https://www.pdpc.gov.sg/organisations/e-services/report-your-organisations-data-breach",
+      "checked_on": "2026-12-08"
+    },
+    {
+      "id": "sg-pdpa-retention-limitation",
+      "country": "sg",
+      "title": "PDPC Singapore - Data Protection Obligations (Retention Limitation Obligation)",
+      "source_url": "https://www.pdpc.gov.sg/data-protection-obligations",
+      "checked_on": "2026-12-08"
+    },
+    {
+      "id": "sg-pdpa-transfer-limitation",
+      "country": "sg",
+      "title": "PDPC Singapore - Data Protection Obligations (Transfer Limitation Obligation)",
+      "source_url": "https://www.pdpc.gov.sg/data-protection-obligations",
+      "checked_on": "2026-12-08"
+    },
+    {
+      "id": "sg-iras-tax-record-keeping",
+      "country": "sg",
+      "title": "IRAS Singapore - Record Keeping Requirements (5-year YA retention & migration retrievability)",
+      "source_url": "https://www.iras.gov.sg/taxes/corporate-income-tax/basics-of-corporate-income-tax/record-keeping-requirements",
+      "checked_on": "2026-12-08"
     }
   ]
 }

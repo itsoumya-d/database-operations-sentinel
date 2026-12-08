@@ -88,10 +88,26 @@ def _eval_ipp5(values: Dict[str, Any], state: Dict[str, Any]) -> tuple[bool, str
     return (not reasons, "Safeguards and 72h breach readiness met" if not reasons else "; ".join(reasons))
 
 
-def _eval_ipp9(values: Dict[str, Any], state: Dict[str, Any]) -> tuple[bool, str]:
+def _eval_retention_limit(
+    values: Dict[str, Any],
+    state: Dict[str, Any],
+    fail_msg: str = "Personal data held past lawful retention expiry (IPP 9)",
+) -> tuple[bool, str]:
     if values.get("enforce_retention_expiry") and state.get("personal_data_retention_expired", False):
-        return False, "Personal data held past lawful retention expiry (IPP 9)"
+        return False, fail_msg
     return True, "No expired personal data retained"
+
+
+def _eval_ipp9(values: Dict[str, Any], state: Dict[str, Any]) -> tuple[bool, str]:
+    return _eval_retention_limit(values, state, "Personal data held past lawful retention expiry (IPP 9)")
+
+
+def _eval_sg_retention(values: Dict[str, Any], state: Dict[str, Any]) -> tuple[bool, str]:
+    return _eval_retention_limit(
+        values,
+        state,
+        "Personal data retained beyond business or legal necessity (PDPA Retention Limitation)",
+    )
 
 
 def _eval_ipp12(values: Dict[str, Any], state: Dict[str, Any]) -> tuple[bool, str]:
@@ -136,7 +152,11 @@ def _eval_default_pool(values: Dict[str, Any], state: Dict[str, Any]) -> tuple[b
     return ok, "Pool and log thresholds within bounds" if ok else f"conn={conn}% or log={log_pct}% exceeds bounds"
 
 
-def _eval_gb_security(values: Dict[str, Any], state: Dict[str, Any]) -> tuple[bool, str]:
+def _eval_security_controls(
+    values: Dict[str, Any],
+    state: Dict[str, Any],
+    ok_msg: str = "UK GDPR security measures met",
+) -> tuple[bool, str]:
     reasons: List[str] = []
     if values.get("require_encryption_at_rest") and not state.get("encryption_at_rest", False):
         reasons.append("encryption_at_rest is disabled")
@@ -144,7 +164,15 @@ def _eval_gb_security(values: Dict[str, Any], state: Dict[str, Any]) -> tuple[bo
         reasons.append("tls_in_transit is disabled")
     if values.get("require_audit_logging") and not state.get("audit_logging", False):
         reasons.append("audit_logging is disabled")
-    return (not reasons, "UK GDPR security measures met" if not reasons else "; ".join(reasons))
+    return (not reasons, ok_msg if not reasons else "; ".join(reasons))
+
+
+def _eval_gb_security(values: Dict[str, Any], state: Dict[str, Any]) -> tuple[bool, str]:
+    return _eval_security_controls(values, state, "UK GDPR security measures met")
+
+
+def _eval_sg_protection(values: Dict[str, Any], state: Dict[str, Any]) -> tuple[bool, str]:
+    return _eval_security_controls(values, state, "PDPA Protection Obligation security arrangements met")
 
 
 def _eval_gb_breach_72h(values: Dict[str, Any], state: Dict[str, Any]) -> tuple[bool, str]:
@@ -155,14 +183,43 @@ def _eval_gb_breach_72h(values: Dict[str, Any], state: Dict[str, Any]) -> tuple[
     return True, f"ICO breach notification readiness verified (<= {max_hours}h)"
 
 
-def _eval_gb_transfers(values: Dict[str, Any], state: Dict[str, Any]) -> tuple[bool, str]:
-    if not state.get("restricted_transfer", False):
-        return True, "No restricted international transfer outside UK"
+def _eval_transfer_mechanisms(
+    values: Dict[str, Any],
+    state: Dict[str, Any],
+    flag_key: str,
+    no_transfer_msg: str,
+    ok_prefix: str,
+    fail_prefix: str,
+) -> tuple[bool, str]:
+    if not state.get(flag_key, False):
+        return True, no_transfer_msg
     mech = str(state.get("transfer_mechanism") or "").strip().lower()
-    allowed = set(values.get("allowed_transfer_mechanisms") or [])
+    allowed = {str(x).strip().lower() for x in (values.get("allowed_transfer_mechanisms") or [])}
     if mech in allowed:
-        return True, f"UK restricted transfer safeguard verified: {mech}"
-    return False, f"Restricted transfer lacks valid UK mechanism (got '{mech or 'none'}')"
+        return True, f"{ok_prefix}: {mech}"
+    return False, f"{fail_prefix} (got '{mech or 'none'}')"
+
+
+def _eval_gb_transfers(values: Dict[str, Any], state: Dict[str, Any]) -> tuple[bool, str]:
+    return _eval_transfer_mechanisms(
+        values,
+        state,
+        flag_key="restricted_transfer",
+        no_transfer_msg="No restricted international transfer outside UK",
+        ok_prefix="UK restricted transfer safeguard verified",
+        fail_prefix="Restricted transfer lacks valid UK mechanism",
+    )
+
+
+def _eval_sg_transfers(values: Dict[str, Any], state: Dict[str, Any]) -> tuple[bool, str]:
+    return _eval_transfer_mechanisms(
+        values,
+        state,
+        flag_key="cross_border_disclosure",
+        no_transfer_msg="No cross-border transfer outside Singapore",
+        ok_prefix="PDPA Transfer Limitation safeguard verified",
+        fail_prefix="Cross-border transfer lacks PDPA comparable-protection mechanism",
+    )
 
 
 def _eval_gb_accounting_records(values: Dict[str, Any], state: Dict[str, Any]) -> tuple[bool, str]:
@@ -210,6 +267,48 @@ def _eval_de_tax_records(values: Dict[str, Any], state: Dict[str, Any]) -> tuple
     return (not reasons, "AO §§ 146-147 German tax record keeping verified" if not reasons else "; ".join(reasons))
 
 
+def _eval_sg_breach_notify(values: Dict[str, Any], state: Dict[str, Any]) -> tuple[bool, str]:
+    """Verify PDPA 3-calendar-day (72h) SLA and >= 500 / significant-harm notification mandate."""
+    reasons: List[str] = []
+    max_hours = int(values.get("max_breach_notify_hours", 72))
+    sla = state.get("breach_notify_sla_hours")
+    if sla is None or sla > max_hours:
+        reasons.append(f"breach_notify_sla_hours ({sla}) exceeds {max_hours}h (3 calendar days) PDPC SLA")
+    scale_threshold = int(values.get("significant_scale_threshold", 500))
+    affected = int(state.get("breach_affected_individuals", 0))
+    significant_harm = bool(values.get("significant_harm_trigger", True)) and bool(
+        state.get("breach_significant_harm", False)
+    )
+    notifiable = (affected >= scale_threshold) or significant_harm
+    if notifiable and not state.get("pdpc_notified", False):
+        reasons.append(
+            f"Notifiable PDPA breach (affected={affected}, significant_harm={significant_harm}) lacks PDPC notification"
+        )
+    return (
+        not reasons,
+        f"PDPA breach notification readiness verified (<= {max_hours}h)" if not reasons else "; ".join(reasons),
+    )
+
+
+def _eval_sg_tax_records(values: Dict[str, Any], state: Dict[str, Any]) -> tuple[bool, str]:
+    """Verify IRAS 5-year YA retention and post-migration transaction retrievability."""
+    reasons: List[str] = []
+    min_years = int(values.get("min_tax_retention_years", 5))
+    years = int(state.get("tax_records_retention_years", 0))
+    if years < min_years:
+        reasons.append(f"tax_records_retention_years ({years}) < {min_years}")
+    if (
+        values.get("require_migrated_records_retrievable", True)
+        and state.get("accounting_software_migrated", False)
+        and not state.get("prior_records_retrievable", False)
+    ):
+        reasons.append("migrated accounting software transactions must remain retrievable for >= 5 years")
+    return (
+        not reasons,
+        f"IRAS {min_years}-year tax record keeping verified" if not reasons else "; ".join(reasons),
+    )
+
+
 _EVALUATORS: Dict[str, Callable[[Dict[str, Any], Dict[str, Any]], tuple[bool, str]]] = {
     "nz-ipp5-storage-security-and-breach-notify": _eval_ipp5,
     "nz-ipp9-retention-limit": _eval_ipp9,
@@ -226,6 +325,11 @@ _EVALUATORS: Dict[str, Callable[[Dict[str, Any], Dict[str, Any]], tuple[bool, st
     "de-gdpr-ch5-third-country-transfers": _eval_gb_transfers,
     "de-bdsg-38-dpo-threshold": _eval_de_dpo,
     "de-ao-147-tax-record-keeping": _eval_de_tax_records,
+    "sg-pdpa-protection-obligation": _eval_sg_protection,
+    "sg-pdpa-breach-notification": _eval_sg_breach_notify,
+    "sg-pdpa-retention-limitation": _eval_sg_retention,
+    "sg-pdpa-transfer-limitation": _eval_sg_transfers,
+    "sg-iras-tax-record-keeping": _eval_sg_tax_records,
     "default-ha-replication-lag-sla": _eval_default_lag,
     "default-ha-pool-and-log-bounds": _eval_default_pool,
 }
