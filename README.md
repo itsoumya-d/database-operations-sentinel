@@ -312,5 +312,10 @@ Measured with `pytest -v tests/test_watch.py`:
 - Before (`scripts/watch.py` and `RuntimeSettings` absent): `0 / 8` source-watch refusal and freshness tests passing (`ImportError`, `1 error in 0.09s`).
 - After: `8 / 8` offline tests passing (refusal/error-safety cases verified first, followed by single-line diff detection and stale-rule warning checks).
 
+## Integration with surface-karya
+
+Together, `database-operations-sentinel` and `surface-karya` gate Generative UI database-governance cards on jurisdictional compliance (`gb`, `de`) and replication-lag failover checks via public Python API (`10 / 10` fixture cases matched, `100 / 100` UI verification score).
+Run from `surface-karya`: `python3 integrations/database-operations-sentinel/run_example.py --sentinel-dir /path/to/database-operations-sentinel`
+
 ## License
 MIT License. Copyright (c) 2026 Soumya Debnath.
