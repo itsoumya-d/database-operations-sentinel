@@ -1,0 +1,77 @@
+{
+  "country": "sg",
+  "country_name": "Singapore",
+  "checked_on": "2026-12-08",
+  "operational_defaults": {
+    "max_replication_lag_seconds": 5.0,
+    "max_connection_utilization_pct": 85.0,
+    "max_transaction_log_used_pct": 90.0,
+    "min_healthy_replicas": 1,
+    "max_deadlocks_per_minute": 5,
+    "require_strict_quorum": true
+  },
+  "rules": [
+    {
+      "id": "sg-pdpa-protection-obligation",
+      "legal_basis": "Personal Data Protection Act 2012 (PDPA) - Protection Obligation",
+      "what_it_decides": "Reasonable security arrangements to protect personal data in database storage and transit from unauthorised access, collection, use, disclosure, or disposal.",
+      "values": {
+        "require_encryption_at_rest": true,
+        "require_tls_in_transit": true,
+        "require_audit_logging": true
+      },
+      "source_url": "https://www.pdpc.gov.sg/data-protection-obligations",
+      "checked_on": "2026-12-08"
+    },
+    {
+      "id": "sg-pdpa-breach-notification",
+      "legal_basis": "Personal Data Protection Act 2012 (PDPA) - Data Breach Notification Obligation",
+      "what_it_decides": "Organisations must notify PDPC within 3 calendar days (72 hours) after assessment where a data breach is likely to cause significant harm or is of significant scale (>= 500 individuals).",
+      "values": {
+        "max_breach_notify_days": 3,
+        "max_breach_notify_hours": 72,
+        "significant_scale_threshold": 500,
+        "significant_harm_trigger": true
+      },
+      "source_url": "https://www.pdpc.gov.sg/organisations/e-services/report-your-organisations-data-breach",
+      "checked_on": "2026-12-08"
+    },
+    {
+      "id": "sg-pdpa-retention-limitation",
+      "legal_basis": "Personal Data Protection Act 2012 (PDPA) - Retention Limitation Obligation",
+      "what_it_decides": "Organisations must cease retaining documents containing personal data, or remove the means of association with individuals, once retention is no longer necessary for business or legal purposes.",
+      "values": {
+        "enforce_retention_expiry": true
+      },
+      "source_url": "https://www.pdpc.gov.sg/data-protection-obligations",
+      "checked_on": "2026-12-08"
+    },
+    {
+      "id": "sg-pdpa-transfer-limitation",
+      "legal_basis": "Personal Data Protection Act 2012 (PDPA) - Transfer Limitation Obligation",
+      "what_it_decides": "Personal data transferred outside Singapore must receive a standard of protection comparable to that under the PDPA via legally enforceable obligations or prescribed certifications.",
+      "values": {
+        "allowed_transfer_mechanisms": [
+          "comparable_protection_contract",
+          "bcr",
+          "apec_cbpr",
+          "apec_prp",
+          "prescribed_law_exemption"
+        ]
+      },
+      "source_url": "https://www.pdpc.gov.sg/data-protection-obligations",
+      "checked_on": "2026-12-08"
+    },
+    {
+      "id": "sg-iras-tax-record-keeping",
+      "legal_basis": "Income Tax Act 1947 & Goods and Services Tax Act 1993 (IRAS Record Keeping)",
+      "what_it_decides": "Companies must retain accounting records, source documents, schedules, and bank statements for at least 5 years from the relevant Year of Assessment, and keep historical data retrievable after accounting software migrations.",
+      "values": {
+        "min_tax_retention_years": 5,
+        "require_migrated_records_retrievable": true
+      },
+      "source_url": "https://www.iras.gov.sg/taxes/corporate-income-tax/basics-of-corporate-income-tax/record-keeping-requirements",
+      "checked_on": "2026-12-08"
+    }
+  ]
+}
