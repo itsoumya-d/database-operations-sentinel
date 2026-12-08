@@ -21,6 +21,16 @@ from .promise_preflight import (
     load_promise_manifest,
     validate_promise_request,
 )
+from .recovery_workflow import (
+    DataStoreRecoveryPlan,
+    DurableWorkflowSpec,
+    RecoveryCheckFinding,
+    RecoveryWorkflowError,
+    WorkflowRecoveryReport,
+    load_recovery_manifest,
+    run_durable_recovery_step,
+    verify_backup_and_recovery_plan,
+)
 from .config import FailoverPolicy, RuntimeSettings, resolve_timezone
 from .country_pack import (
     CountryComplianceReport,
@@ -117,4 +127,12 @@ __all__ = [
     "evaluate_promise_preflight",
     "load_promise_manifest",
     "validate_promise_request",
+    "DataStoreRecoveryPlan",
+    "DurableWorkflowSpec",
+    "RecoveryCheckFinding",
+    "RecoveryWorkflowError",
+    "WorkflowRecoveryReport",
+    "load_recovery_manifest",
+    "run_durable_recovery_step",
+    "verify_backup_and_recovery_plan",
 ]
