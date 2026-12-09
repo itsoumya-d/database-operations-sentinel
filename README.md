@@ -328,5 +328,10 @@ Run from `surface-karya`: `python3 integrations/database-operations-sentinel/run
 Together, `database-operations-sentinel` and `syncforge` gate offline-queued database change manifests across CRDT peers on EU/DE residency, RPO lag, HA fencing, and secret hygiene via `python3 -m sentinel.promise_preflight` (`5 / 5` manifests governed: `3` approved, `2` quarantined, `peerBConverged: true`).
 Run from `syncforge`: `node integrations/database-operations-sentinel/example.mjs --sentinel-dir /path/to/database-operations-sentinel`
 
+## Integration with cloud-workspace-preflight
+
+Together, `database-operations-sentinel` and [`cloud-workspace-preflight`](https://github.com/itsoumya-d/cloud-workspace-preflight) combine PostgreSQL HA/RPO/residency release promise gating (`python3 -m sentinel.promise_preflight`) with Terraform/Kubernetes/AWS infrastructure preflight checks (`audit_gitops_infra`) into one fail-closed release gate.
+Run from `cloud-workspace-preflight`: `python3 integrations/database-operations-sentinel/run_example.py --sentinel-dir /path/to/database-operations-sentinel` (`2 / 2` release fixtures matched in `126.73 ms`, `6 / 6` pytest tests passing).
+
 ## License
 MIT License. Copyright (c) 2026 Soumya Debnath.
