@@ -1,0 +1,74 @@
+{
+  "country": "in",
+  "country_name": "India",
+  "checked_on": "2026-12-09",
+  "operational_defaults": {
+    "max_replication_lag_seconds": 5.0,
+    "max_connection_utilization_pct": 85.0,
+    "max_transaction_log_used_pct": 90.0,
+    "min_healthy_replicas": 1,
+    "max_deadlocks_per_minute": 5,
+    "require_strict_quorum": true
+  },
+  "rules": [
+    {
+      "id": "in-dpdp-s8-5-security-safeguards",
+      "legal_basis": "Digital Personal Data Protection Act, 2023 (No. 22 of 2023) - Section 8(5)",
+      "what_it_decides": "A Data Fiduciary must protect personal data in its possession or control (including Data Processor processing) by taking reasonable security safeguards to prevent personal data breach.",
+      "values": {
+        "require_encryption_at_rest": true,
+        "require_tls_in_transit": true,
+        "require_audit_logging": true
+      },
+      "source_url": "https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf",
+      "checked_on": "2026-12-09"
+    },
+    {
+      "id": "in-certin-70b-incident-6h-and-logs-180d",
+      "legal_basis": "Information Technology Act, 2000 - Section 70B(6) / CERT-In Directions (28 April 2022, Clauses (i), (ii), (iv))",
+      "what_it_decides": "Entities must sync ICT clocks to NIC/NPL NTP servers, report cyber incidents to CERT-In within 6 hours of notice, and retain ICT system logs for a rolling 180 days within Indian jurisdiction.",
+      "values": {
+        "max_certin_notify_hours": 6,
+        "min_log_retention_days": 180,
+        "require_logs_in_india": true,
+        "require_nic_npl_ntp_sync": true
+      },
+      "source_url": "https://www.cert-in.org.in/Directions70B.jsp",
+      "checked_on": "2026-12-09"
+    },
+    {
+      "id": "in-dpdp-s8-7-erasure-retention-limit",
+      "legal_basis": "Digital Personal Data Protection Act, 2023 (No. 22 of 2023) - Section 8(7)(a)-(b)",
+      "what_it_decides": "Data Fiduciaries must erase personal data (and cause Data Processors to erase it) upon consent withdrawal or when the specified purpose is no longer served, unless retention is legally required.",
+      "values": {
+        "enforce_retention_expiry": true,
+        "cascade_erasure_to_processors": true
+      },
+      "source_url": "https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf",
+      "checked_on": "2026-12-09"
+    },
+    {
+      "id": "in-dpdp-s16-cross-border-transfer",
+      "legal_basis": "Digital Personal Data Protection Act, 2023 (No. 22 of 2023) - Section 16(1)-(2)",
+      "what_it_decides": "Personal data transfers outside India are prohibited to countries/territories notified as restricted by the Central Government and remain subject to stricter Indian sectoral localisation laws.",
+      "values": {
+        "enforce_restricted_jurisdiction_blocklist": true,
+        "respect_higher_sectoral_localization": true
+      },
+      "source_url": "https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf",
+      "checked_on": "2026-12-09"
+    },
+    {
+      "id": "in-rbi-payment-data-storage",
+      "legal_basis": "Reserve Bank of India Directive RBI/2017-18/153 (6 April 2018) & Payment Data Storage FAQs",
+      "what_it_decides": "Payment system providers must store full end-to-end transaction data only in India; foreign-leg data processed abroad must be deleted abroad and returned to India within 1 business day or 24 hours.",
+      "values": {
+        "india_only_payment_storage": true,
+        "max_foreign_processing_return_hours": 24,
+        "require_foreign_copy_deleted": true
+      },
+      "source_url": "https://www.rbi.org.in/commonman/English/scripts/FAQs.aspx?Id=2995",
+      "checked_on": "2026-12-09"
+    }
+  ]
+}
