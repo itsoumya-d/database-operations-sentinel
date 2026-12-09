@@ -1,0 +1,20 @@
+{
+  "country": "sg",
+  "date": "2026-12-09",
+  "changes": [
+    {
+      "id": "sg-iras-tax-record-keeping",
+      "url": "https://www.iras.gov.sg/taxes/corporate-income-tax/basics-of-corporate-income-tax/record-keeping-requirements",
+      "old_hash": "edd4d5a391184761b4689850b495e37240dc6e37d96042ec5ff6c4a8ea3fdea0",
+      "new_hash": "de8fcb33e52dce332ff4bc64f7fc9fc85e5da814b1830ceae6fa93afad5b3bf5",
+      "changed_lines": [
+        "-When to Charge Goods and Services Tax (GST)",
+        "+Charging GST: When to charge 9%, 0% or no GST",
+        "-Foreign Currency Transactions",
+        "+Foreign currency transactions and foreign exchange gains or losses",
+        "-Completing GST returns",
+        "+Completing GST returns (F5/F8)"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "country": "nz",
+  "date": "2026-12-09",
+  "changes": [
+    {
+      "id": "nz-ird-tax-record-keeping",
+      "url": "https://www.ird.govt.nz/managing-my-tax/record-keeping",
+      "old_hash": "9ca503194de2cd7e0d6731bd82f64d000439d0bf3f8f263d9519a2cd79961204",
+      "new_hash": "cf6042bf9bd81845fcd66c8111c71f40d5007855620671b99d9878769feacfa4",
+      "changed_lines": [
+        "-| Our phone lines and offices close down from 2pm Thursday 24 December 2026 until 9am Tuesday 5 January 2027. Find out more.",
+        "+| Our phone lines and offices close down from 2pm Thursday 24 December 2026 until Tuesday 5 January 2027. Find out more."
+      ]
+    }
+  ]
+}
