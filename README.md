@@ -323,5 +323,10 @@ Measured with `pytest -v tests/test_watch.py`:
 Together, `database-operations-sentinel` and `surface-karya` gate Generative UI database-governance cards on jurisdictional compliance (`gb`, `de`) and replication-lag failover checks via public Python API (`10 / 10` fixture cases matched, `100 / 100` UI verification score).
 Run from `surface-karya`: `python3 integrations/database-operations-sentinel/run_example.py --sentinel-dir /path/to/database-operations-sentinel`
 
+## Integration with syncforge
+
+Together, `database-operations-sentinel` and `syncforge` gate offline-queued database change manifests across CRDT peers on EU/DE residency, RPO lag, HA fencing, and secret hygiene via `python3 -m sentinel.promise_preflight` (`5 / 5` manifests governed: `3` approved, `2` quarantined, `peerBConverged: true`).
+Run from `syncforge`: `node integrations/database-operations-sentinel/example.mjs --sentinel-dir /path/to/database-operations-sentinel`
+
 ## License
 MIT License. Copyright (c) 2026 Soumya Debnath.
