@@ -1,5 +1,5 @@
 {
-  "checked_on": "2026-12-08",
+  "checked_on": "2026-12-09",
   "sources": [
     {
       "id": "nz-ipp5-storage-security-and-breach-notify",
@@ -140,6 +140,41 @@
       "title": "IRAS Singapore - Record Keeping Requirements (5-year YA retention & migration retrievability)",
       "source_url": "https://www.iras.gov.sg/taxes/corporate-income-tax/basics-of-corporate-income-tax/record-keeping-requirements",
       "checked_on": "2026-12-08"
+    },
+    {
+      "id": "in-dpdp-s8-5-security-safeguards",
+      "country": "in",
+      "title": "DPDP Act 2023 s.8(5) - Security safeguards",
+      "source_url": "https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf",
+      "checked_on": "2026-12-09"
+    },
+    {
+      "id": "in-certin-70b-incident-6h-and-logs-180d",
+      "country": "in",
+      "title": "IT Act s.70B(6) / CERT-In Directions (28 Apr 2022) - 6h reporting & 180d India logs",
+      "source_url": "https://www.cert-in.org.in/Directions70B.jsp",
+      "checked_on": "2026-12-09"
+    },
+    {
+      "id": "in-dpdp-s8-7-erasure-retention-limit",
+      "country": "in",
+      "title": "DPDP Act 2023 s.8(7) - Erasure upon withdrawal or purpose completion",
+      "source_url": "https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf",
+      "checked_on": "2026-12-09"
+    },
+    {
+      "id": "in-dpdp-s16-cross-border-transfer",
+      "country": "in",
+      "title": "DPDP Act 2023 s.16 - Restricted jurisdiction transfers & sectoral localisation",
+      "source_url": "https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf",
+      "checked_on": "2026-12-09"
+    },
+    {
+      "id": "in-rbi-payment-data-storage",
+      "country": "in",
+      "title": "RBI/2017-18/153 & FAQs - Payment system data storage in India & 24h return rule",
+      "source_url": "https://www.rbi.org.in/commonman/English/scripts/FAQs.aspx?Id=2995",
+      "checked_on": "2026-12-09"
     }
   ]
 }

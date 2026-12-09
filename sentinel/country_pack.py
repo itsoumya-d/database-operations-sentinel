@@ -309,6 +309,70 @@ def _eval_sg_tax_records(values: Dict[str, Any], state: Dict[str, Any]) -> tuple
     )
 
 
+def _eval_in_dpdp_safeguards(values: Dict[str, Any], state: Dict[str, Any]) -> tuple[bool, str]:
+    """Verify DPDP Act 2023 s.8(5) reasonable security safeguards."""
+    return _eval_security_controls(values, state, "DPDP s.8(5) reasonable security safeguards met")
+
+
+def _eval_in_certin_70b(values: Dict[str, Any], state: Dict[str, Any]) -> tuple[bool, str]:
+    """Verify CERT-In 2022 Directions: 6h reporting, 180d Indian log retention, and NIC/NPL NTP sync."""
+    reasons: List[str] = []
+    max_hours = int(values.get("max_certin_notify_hours", 6))
+    sla = state.get("certin_notify_sla_hours")
+    if sla is None or sla > max_hours:
+        reasons.append(f"certin_notify_sla_hours ({sla}) exceeds {max_hours}h CERT-In SLA")
+    min_days = int(values.get("min_log_retention_days", 180))
+    days = int(state.get("ict_log_retention_days", 0))
+    if days < min_days:
+        reasons.append(f"ict_log_retention_days ({days}) < {min_days}d")
+    if values.get("require_logs_in_india", True) and not state.get("logs_stored_in_india", False):
+        reasons.append("ICT logs must be maintained within Indian jurisdiction")
+    if values.get("require_nic_npl_ntp_sync", True) and not state.get("ntp_synced_to_nic_or_npl", False):
+        reasons.append("ICT clocks must synchronize to NIC/NPL-traceable NTP servers")
+    return (not reasons, "CERT-In 6h reporting and 180d log retention verified" if not reasons else "; ".join(reasons))
+
+
+def _eval_in_dpdp_retention(values: Dict[str, Any], state: Dict[str, Any]) -> tuple[bool, str]:
+    """Verify DPDP Act 2023 s.8(7) erasure on withdrawal/purpose cessation across Data Processors."""
+    ok, msg = _eval_retention_limit(
+        values,
+        state,
+        "Personal data retained after consent withdrawal or purpose end (DPDP s.8(7))",
+    )
+    reasons: List[str] = [] if ok else [msg]
+    if values.get("cascade_erasure_to_processors", True) and not state.get("processor_erasure_cascaded", False):
+        reasons.append("Data Processor erasure cascade is not enabled (DPDP s.8(7)(b))")
+    return (not reasons, "DPDP s.8(7) erasure controls met" if not reasons else "; ".join(reasons))
+
+
+def _eval_in_dpdp_transfer(values: Dict[str, Any], state: Dict[str, Any]) -> tuple[bool, str]:
+    """Verify DPDP Act 2023 s.16 Central Government restricted-jurisdiction blocklist."""
+    if not state.get("cross_border_disclosure", False):
+        return True, "No cross-border transfer outside India"
+    dest = str(state.get("destination_country") or "").strip().lower()
+    restricted = {str(x).strip().lower() for x in (state.get("restricted_countries") or [])}
+    if dest and dest in restricted:
+        return False, f"Cross-border transfer to Central Govt restricted destination '{dest}' blocked (DPDP s.16)"
+    return True, f"Cross-border transfer destination '{dest or 'unspecified'}' permitted under DPDP s.16"
+
+
+def _eval_in_rbi_payment_storage(values: Dict[str, Any], state: Dict[str, Any]) -> tuple[bool, str]:
+    """Verify RBI/2017-18/153 India-only payment data storage and 24h foreign-leg return rule."""
+    if not state.get("handles_payment_system_data", False):
+        return True, "System does not process RBI-regulated payment system data"
+    reasons: List[str] = []
+    if values.get("india_only_payment_storage", True) and not state.get("payment_data_stored_in_india", False):
+        reasons.append("Payment system data must be stored in a system only in India (RBI/2017-18/153)")
+    if state.get("foreign_leg_processed", False):
+        max_h = int(values.get("max_foreign_processing_return_hours", 24))
+        ret_h = int(state.get("foreign_return_hours", max_h + 1))
+        if ret_h > max_h:
+            reasons.append(f"foreign_return_hours ({ret_h}) exceeds {max_h}h RBI return limit")
+        if values.get("require_foreign_copy_deleted", True) and not state.get("foreign_copy_deleted", False):
+            reasons.append("Foreign-leg payment data must be deleted abroad after processing")
+    return (not reasons, "RBI payment data localisation requirements verified" if not reasons else "; ".join(reasons))
+
+
 _EVALUATORS: Dict[str, Callable[[Dict[str, Any], Dict[str, Any]], tuple[bool, str]]] = {
     "nz-ipp5-storage-security-and-breach-notify": _eval_ipp5,
     "nz-ipp9-retention-limit": _eval_ipp9,
@@ -330,6 +394,11 @@ _EVALUATORS: Dict[str, Callable[[Dict[str, Any], Dict[str, Any]], tuple[bool, st
     "sg-pdpa-retention-limitation": _eval_sg_retention,
     "sg-pdpa-transfer-limitation": _eval_sg_transfers,
     "sg-iras-tax-record-keeping": _eval_sg_tax_records,
+    "in-dpdp-s8-5-security-safeguards": _eval_in_dpdp_safeguards,
+    "in-certin-70b-incident-6h-and-logs-180d": _eval_in_certin_70b,
+    "in-dpdp-s8-7-erasure-retention-limit": _eval_in_dpdp_retention,
+    "in-dpdp-s16-cross-border-transfer": _eval_in_dpdp_transfer,
+    "in-rbi-payment-data-storage": _eval_in_rbi_payment_storage,
     "default-ha-replication-lag-sla": _eval_default_lag,
     "default-ha-pool-and-log-bounds": _eval_default_pool,
 }
