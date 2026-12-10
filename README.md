@@ -333,5 +333,20 @@ Run from `syncforge`: `node integrations/database-operations-sentinel/example.mj
 Together, `database-operations-sentinel` and [`cloud-workspace-preflight`](https://github.com/itsoumya-d/cloud-workspace-preflight) combine PostgreSQL HA/RPO/residency release promise gating (`python3 -m sentinel.promise_preflight`) with Terraform/Kubernetes/AWS infrastructure preflight checks (`audit_gitops_infra`) into one fail-closed release gate.
 Run from `cloud-workspace-preflight`: `python3 integrations/database-operations-sentinel/run_example.py --sentinel-dir /path/to/database-operations-sentinel` (`2 / 2` release fixtures matched in `126.73 ms`, `6 / 6` pytest tests passing).
 
+## First-Responder Telemetry Triage & On-Call Rotation
+
+`sentinel.oncall_responder` (`OnCallIncidentCoordinator`, `OnCallRotation`, `TelemetryReading`, `evaluate_responder_suite`) triages silent heartbeats, delayed or out-of-order streams, and non-finite/out-of-range readings inside a bounded incident queue (`max_queue_size`), dispatching actionable severity alerts (`SILENT_NODE`, `LATE_READING`, `GARBAGE_READING`, `SATURATION_BREACH`) via the primary/secondary rotation while wrapping pager failures cleanly (`OncallTriageError("NOTIFIER_FAILED", ...)`).
+
+```bash
+pytest -v tests/test_oncall_responder.py
+```
+
+Measured on the 12-case telemetry failure suite (`evaluate_responder_suite`):
+- Baseline (unguarded healthy-only path): **3 / 12** failure scenarios handled cleanly.
+- Guarded (`OnCallIncidentCoordinator`): **12 / 12** scenarios handled (`SILENT_NODE`, `LATE_READING`, `GARBAGE_READING`, `SATURATION_BREACH`) with `len(queue) <= max_queue_size` (`6 / 6` pytest cases passing).
+
+### Limits
+- Evaluates deterministic telemetry events, queue bounds, and callback dispatch in memory rather than dialing a live PagerDuty or Opsgenie API daemon.
+
 ## License
 MIT License. Copyright (c) 2026 Soumya Debnath.

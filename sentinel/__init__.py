@@ -63,6 +63,14 @@ from .cmdb_ipam import (
     InfrastructureReconciler,
     ReconciliationFinding,
 )
+from .oncall_responder import (
+    IncidentAlert,
+    OnCallIncidentCoordinator,
+    OnCallRotation,
+    OncallTriageError,
+    TelemetryReading,
+    evaluate_responder_suite,
+)
 from .verify_repair import (
     CheckResult,
     OutputRepairLoop,
@@ -135,4 +143,10 @@ __all__ = [
     "load_recovery_manifest",
     "run_durable_recovery_step",
     "verify_backup_and_recovery_plan",
+    "IncidentAlert",
+    "OnCallIncidentCoordinator",
+    "OnCallRotation",
+    "OncallTriageError",
+    "TelemetryReading",
+    "evaluate_responder_suite",
 ]
