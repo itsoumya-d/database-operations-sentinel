@@ -1,0 +1,33 @@
+{
+  "country": "nz",
+  "date": "2026-12-10",
+  "changes": [
+    {
+      "id": "nz-ipp5-storage-security-and-breach-notify",
+      "url": "https://www.privacy.org.nz/privacy-principles/5/",
+      "old_hash": "b0f27fe2b7fe5012ede2f1800e4e8f889c53a85e3cd68dcfff5ec2c3298d3e34",
+      "new_hash": "72c74dba05472eb527749e169206409421e988df422f36ada767af1fa9395f74",
+      "changed_lines": [
+        "+We are closed between 24 December and 11 January. Read more."
+      ]
+    },
+    {
+      "id": "nz-ipp9-retention-limit",
+      "url": "https://www.privacy.org.nz/privacy-principles/9/",
+      "old_hash": "fd4a3eee15d8489603d57b8ece72890b1c33572268d62ed131bf44e368df80f7",
+      "new_hash": "c4ea3fc8d12ba25c1452b63329bdf70149b7c38cb97bf2e9d9687f4e56b2f4c5",
+      "changed_lines": [
+        "+We are closed between 24 December and 11 January. Read more."
+      ]
+    },
+    {
+      "id": "nz-ipp12-cross-border-disclosure",
+      "url": "https://www.privacy.org.nz/privacy-principles/12/",
+      "old_hash": "fb052eb582a5bef4921b73f31462e6f4fd2c3bc6f2d540b9d75d8554354da9ef",
+      "new_hash": "3d08bd2cbe847f0eb3e88ef3a96e3fee9dc4b1dc213a47f680c238d9ba6e0243",
+      "changed_lines": [
+        "+We are closed between 24 December and 11 January. Read more."
+      ]
+    }
+  ]
+}

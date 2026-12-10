@@ -1,9 +1,12 @@
 {
-  "updated_on": "2026-12-09",
+  "updated_on": "2026-12-10",
   "countries": {
     "nz": {
-      "newest_change_date": "2026-12-09",
+      "newest_change_date": "2026-12-10",
       "changed_sources": [
+        "nz-ipp12-cross-border-disclosure",
+        "nz-ipp5-storage-security-and-breach-notify",
+        "nz-ipp9-retention-limit",
         "nz-ird-tax-record-keeping"
       ]
     },
@@ -12,15 +15,21 @@
       "changed_sources": [
         "sg-iras-tax-record-keeping"
       ]
+    },
+    "in": {
+      "newest_change_date": "2026-12-10",
+      "changed_sources": [
+        "in-certin-70b-incident-6h-and-logs-180d"
+      ]
     }
   },
   "sources": {
     "nz-ipp5-storage-security-and-breach-notify": {
       "country": "nz",
       "source_url": "https://www.privacy.org.nz/privacy-principles/5/",
-      "sha256": "b0f27fe2b7fe5012ede2f1800e4e8f889c53a85e3cd68dcfff5ec2c3298d3e34",
-      "checked_on": "2026-12-09",
-      "changed_on": null,
+      "sha256": "72c74dba05472eb527749e169206409421e988df422f36ada767af1fa9395f74",
+      "checked_on": "2026-12-10",
+      "changed_on": "2026-12-10",
       "text_lines": [
         "Office of the Privacy Commissioner | Principle 5 - Storage and security of information",
         "Our website uses cookies so we can analyse our site usage and give you the best experience. Click \"Accept\" if you\u2019re happy with this, or click \"More\" for information about cookies on our site, how to opt out, and how to disable cookies altogether.",
@@ -29,6 +38,7 @@
         "We respect your Do Not Track preference.",
         "Close \u00d7",
         "There is a very high demand for our services. We\u2019re working hard but experiencing significant delays. If your complaint requires investigation, it will likely take more than 12 months to assign an investigator although we will try to get to you sooner if we can. Thank you for your patience.",
+        "We are closed between 24 December and 11 January. Read more.",
         "2 = Site map",
         "3 = New on the website",
         "4 = About OPC",
@@ -203,9 +213,9 @@
     "nz-ipp9-retention-limit": {
       "country": "nz",
       "source_url": "https://www.privacy.org.nz/privacy-principles/9/",
-      "sha256": "fd4a3eee15d8489603d57b8ece72890b1c33572268d62ed131bf44e368df80f7",
-      "checked_on": "2026-12-09",
-      "changed_on": null,
+      "sha256": "c4ea3fc8d12ba25c1452b63329bdf70149b7c38cb97bf2e9d9687f4e56b2f4c5",
+      "checked_on": "2026-12-10",
+      "changed_on": "2026-12-10",
       "text_lines": [
         "Office of the Privacy Commissioner | Principle 9 - Retention of personal information",
         "Our website uses cookies so we can analyse our site usage and give you the best experience. Click \"Accept\" if you\u2019re happy with this, or click \"More\" for information about cookies on our site, how to opt out, and how to disable cookies altogether.",
@@ -214,6 +224,7 @@
         "We respect your Do Not Track preference.",
         "Close \u00d7",
         "There is a very high demand for our services. We\u2019re working hard but experiencing significant delays. If your complaint requires investigation, it will likely take more than 12 months to assign an investigator although we will try to get to you sooner if we can. Thank you for your patience.",
+        "We are closed between 24 December and 11 January. Read more.",
         "2 = Site map",
         "3 = New on the website",
         "4 = About OPC",
@@ -374,9 +385,9 @@
     "nz-ipp12-cross-border-disclosure": {
       "country": "nz",
       "source_url": "https://www.privacy.org.nz/privacy-principles/12/",
-      "sha256": "fb052eb582a5bef4921b73f31462e6f4fd2c3bc6f2d540b9d75d8554354da9ef",
-      "checked_on": "2026-12-09",
-      "changed_on": null,
+      "sha256": "3d08bd2cbe847f0eb3e88ef3a96e3fee9dc4b1dc213a47f680c238d9ba6e0243",
+      "checked_on": "2026-12-10",
+      "changed_on": "2026-12-10",
       "text_lines": [
         "Office of the Privacy Commissioner | Principle 12 - Disclosure outside New Zealand",
         "Our website uses cookies so we can analyse our site usage and give you the best experience. Click \"Accept\" if you\u2019re happy with this, or click \"More\" for information about cookies on our site, how to opt out, and how to disable cookies altogether.",
@@ -385,6 +396,7 @@
         "We respect your Do Not Track preference.",
         "Close \u00d7",
         "There is a very high demand for our services. We\u2019re working hard but experiencing significant delays. If your complaint requires investigation, it will likely take more than 12 months to assign an investigator although we will try to get to you sooner if we can. Thank you for your patience.",
+        "We are closed between 24 December and 11 January. Read more.",
         "2 = Site map",
         "3 = New on the website",
         "4 = About OPC",
@@ -562,7 +574,7 @@
       "country": "nz",
       "source_url": "https://www.ird.govt.nz/managing-my-tax/record-keeping",
       "sha256": "cf6042bf9bd81845fcd66c8111c71f40d5007855620671b99d9878769feacfa4",
-      "checked_on": "2026-12-09",
+      "checked_on": "2026-12-10",
       "changed_on": "2026-12-09",
       "text_lines": [
         "Record keeping",
@@ -700,7 +712,7 @@
       "country": "gb",
       "source_url": "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/security/a-guide-to-data-security/",
       "sha256": "a9083ae2bfaf402a32587794f3d99f8bccdfc3f425eb68307ac5f7cd1252ef48",
-      "checked_on": "2026-12-09",
+      "checked_on": "2026-12-10",
       "changed_on": null,
       "text_lines": [
         "A guide to data security | ICO",
@@ -969,7 +981,7 @@
       "country": "gb",
       "source_url": "https://ico.org.uk/for-organisations/report-a-breach/personal-data-breach/",
       "sha256": "88fe51775db12b2522eb933858a7e472bbe268e2f42c56563b81d2c2da2323c4",
-      "checked_on": "2026-12-09",
+      "checked_on": "2026-12-10",
       "changed_on": null,
       "text_lines": [
         "UK GDPR data breach reporting (DPA 2018) | ICO",
@@ -1089,7 +1101,7 @@
       "country": "gb",
       "source_url": "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/data-protection-principles/a-guide-to-the-data-protection-principles/storage-limitation/",
       "sha256": "10bcf1dd483e22e701279e1565c50749ce270e65274be5db285f4765d9f87b8c",
-      "checked_on": "2026-12-09",
+      "checked_on": "2026-12-10",
       "changed_on": null,
       "text_lines": [
         "Principle (e): Storage limitation | ICO",
@@ -1269,7 +1281,7 @@
       "country": "gb",
       "source_url": "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/international-transfers/a-brief-guide-to-international-transfers/",
       "sha256": "dd4b0f186adca06b139ea75f68c5db71917d3d7ed019cb932cd9b784c137a3d9",
-      "checked_on": "2026-12-09",
+      "checked_on": "2026-12-10",
       "changed_on": null,
       "text_lines": [
         "A brief guide to international transfers | ICO",
@@ -1446,7 +1458,7 @@
       "country": "gb",
       "source_url": "https://www.gov.uk/running-a-limited-company/company-and-accounting-records",
       "sha256": "9307232d0b366d2b21923022472c3f83e471bc6cbb62b1b9161fd5492063d71f",
-      "checked_on": "2026-12-09",
+      "checked_on": "2026-12-10",
       "changed_on": null,
       "text_lines": [
         "Running a limited company: your responsibilities: Company and accounting records - GOV.UK",
@@ -1631,7 +1643,7 @@
       "country": "de",
       "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX%3A32016R0679",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "checked_on": "2026-12-09",
+      "checked_on": "2026-12-10",
       "changed_on": null,
       "text_lines": []
     },
@@ -1639,7 +1651,7 @@
       "country": "de",
       "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX%3A32016R0679",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "checked_on": "2026-12-09",
+      "checked_on": "2026-12-10",
       "changed_on": null,
       "text_lines": []
     },
@@ -1647,7 +1659,7 @@
       "country": "de",
       "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX%3A32016R0679",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "checked_on": "2026-12-09",
+      "checked_on": "2026-12-10",
       "changed_on": null,
       "text_lines": []
     },
@@ -1655,7 +1667,7 @@
       "country": "de",
       "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX%3A32016R0679",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "checked_on": "2026-12-09",
+      "checked_on": "2026-12-10",
       "changed_on": null,
       "text_lines": []
     },
@@ -1663,7 +1675,7 @@
       "country": "sg",
       "source_url": "https://www.pdpc.gov.sg/data-protection-obligations",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "checked_on": "2026-12-09",
+      "checked_on": "2026-12-10",
       "changed_on": null,
       "text_lines": []
     },
@@ -1671,7 +1683,7 @@
       "country": "sg",
       "source_url": "https://www.pdpc.gov.sg/organisations/e-services/report-your-organisations-data-breach",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "checked_on": "2026-12-09",
+      "checked_on": "2026-12-10",
       "changed_on": null,
       "text_lines": []
     },
@@ -1679,7 +1691,7 @@
       "country": "sg",
       "source_url": "https://www.pdpc.gov.sg/data-protection-obligations",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "checked_on": "2026-12-09",
+      "checked_on": "2026-12-10",
       "changed_on": null,
       "text_lines": []
     },
@@ -1687,7 +1699,7 @@
       "country": "sg",
       "source_url": "https://www.pdpc.gov.sg/data-protection-obligations",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "checked_on": "2026-12-09",
+      "checked_on": "2026-12-10",
       "changed_on": null,
       "text_lines": []
     },
@@ -1695,7 +1707,7 @@
       "country": "sg",
       "source_url": "https://www.iras.gov.sg/taxes/corporate-income-tax/basics-of-corporate-income-tax/record-keeping-requirements",
       "sha256": "de8fcb33e52dce332ff4bc64f7fc9fc85e5da814b1830ceae6fa93afad5b3bf5",
-      "checked_on": "2026-12-09",
+      "checked_on": "2026-12-10",
       "changed_on": "2026-12-09",
       "text_lines": [
         "IRAS | Record Keeping Requirements",
@@ -2781,9 +2793,9 @@
     "in-certin-70b-incident-6h-and-logs-180d": {
       "country": "in",
       "source_url": "https://www.cert-in.org.in/Directions70B.jsp",
-      "sha256": "ca8e3deaa55411177dfbfab18cd35c53b85641de3fb3005015c7cc5b04f245c3",
-      "checked_on": "2026-12-09",
-      "changed_on": null,
+      "sha256": "4fd52b1f1382b45049f2d3e278a65c2966a73df5630f002f8154e21e7b88d9b8",
+      "checked_on": "2026-12-10",
+      "changed_on": "2026-12-10",
       "text_lines": [
         "Cert-In - Directions70B",
         "Accessibility Options |",
@@ -2848,14 +2860,14 @@
         "Website Policies |",
         "Terms of Use |",
         "Help",
-        "Last Updated On December 09, 2026"
+        "Last Updated On December 10, 2026"
       ]
     },
     "in-rbi-payment-data-storage": {
       "country": "in",
       "source_url": "https://www.rbi.org.in/commonman/English/scripts/FAQs.aspx?Id=2995",
       "sha256": "1e5d5f8824f9bc454c5c64f0965e6a3c846deba40c0abfc3dfbd99b8e24844fc",
-      "checked_on": "2026-12-09",
+      "checked_on": "2026-12-10",
       "changed_on": null,
       "text_lines": [
         "Reserve Bank of India",
