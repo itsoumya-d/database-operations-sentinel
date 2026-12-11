@@ -419,5 +419,21 @@ Measured with `python3 -m sentinel.graph_pov_controls --eval` across 6 BFSI PoV 
 ### Limits
 - Validates PoV query specs, schema index metadata, and injected `telemetry_probe` callbacks in memory rather than opening live Bolt/Cypher database connections directly.
 
+## Warehouse ELT Ingestion-to-Aggregation Quality Gate
+
+`run_elt_pipeline` (`sentinel/elt_quality_gate.py`) runs idempotent staging deduplication and integer minor-unit aggregation across ingestion (`staging_ingest`) and warehouse aggregation (`warehouse_mart`) with exact per-hop row conservation (`rows_in = rows_out + rows_rejected`).
+
+```python
+from sentinel import run_elt_pipeline
+
+report = run_elt_pipeline(rows, max_null_ratio=0.20)
+print(report.rows_in, "=", report.rows_out, "+", report.rows_rejected)
+```
+
+Measured with `python3 -m sentinel.elt_quality_gate --eval` on `N = 1,000` synthetic warehouse rows (`850` clean, `80` duplicate replays, `40` negative/float amounts, `30` missing tenants): unguarded baseline passes all `1,000` rows (`150` corrupted/duplicate rows leaked) -> guarded **`rows_in = 1000 = 850 out + 150 rejected`** (`0` corrupted rows leaked, idempotent on repeat runs), `6 / 6` tests in `tests/test_elt_quality_gate.py`.
+
+### Limits
+- Processes supplied event batches in memory and invokes injected `target_sink` callbacks rather than opening direct Snowflake or Airflow database connections inside unit tests.
+
 ## License
 MIT License. Copyright (c) 2026 Soumya Debnath.

@@ -37,6 +37,11 @@ from .graph_pov_controls import (
     evaluate_graph_pov_controls,
     evaluate_graph_pov_suite,
 )
+from .elt_quality_gate import (
+    EltGateError,
+    evaluate_elt_suite,
+    run_elt_pipeline,
+)
 from .recovery_workflow import (
     DataStoreRecoveryPlan,
     DurableWorkflowSpec,
@@ -177,4 +182,7 @@ __all__ = [
     "GraphControlError",
     "evaluate_graph_pov_controls",
     "evaluate_graph_pov_suite",
+    "EltGateError",
+    "evaluate_elt_suite",
+    "run_elt_pipeline",
 ]
