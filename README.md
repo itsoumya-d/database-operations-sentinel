@@ -348,5 +348,16 @@ Measured on the 12-case telemetry failure suite (`evaluate_responder_suite`):
 ### Limits
 - Evaluates deterministic telemetry events, queue bounds, and callback dispatch in memory rather than dialing a live PagerDuty or Opsgenie API daemon.
 
+## Multi-Service Solution SLA & Migration Gate
+
+`sentinel.service_sla_gate` (`evaluate_solution_release`, `evaluate_solution_sla_suite`) validates multi-service releases against per-service p99 latency ceilings, error-rate budgets, human-approved destructive database migrations, and raw-secret leak checks (`python3 -m sentinel.service_sla_gate`).
+
+Measured on the fixed 12-case release suite (`pytest -v tests/test_service_sla_gate.py`):
+- Baseline (unguarded pass-through): **5 / 12** (`0.4167`)
+- Guarded (`evaluate_solution_release`): **12 / 12** (`1.0000`) across `LATENCY_SLA_BREACH`, `ERROR_BUDGET_BREACH`, `UNAPPROVED_DESTRUCTIVE_MIGRATION`, and `RAW_SECRET_LEAK_DETECTED` (`7 / 7` pytest cases passing).
+
+### Release Gate Limits
+- Evaluates synchronous `probe_fetcher` snapshots in memory without connecting directly to live Kubernetes ingress controllers or database migration runners.
+
 ## License
 MIT License. Copyright (c) 2026 Soumya Debnath.
