@@ -9,6 +9,7 @@ class DatabaseEngineType(str, Enum):
     POSTGRESQL = "postgresql"
     SQL_SERVER = "sql_server"
     AZURE_SQL = "azure_sql"
+    MONGODB = "mongodb"
 
 
 class NodeRole(str, Enum):
