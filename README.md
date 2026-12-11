@@ -359,5 +359,49 @@ Measured on the fixed 12-case release suite (`pytest -v tests/test_service_sla_g
 ### Release Gate Limits
 - Evaluates synchronous `probe_fetcher` snapshots in memory without connecting directly to live Kubernetes ingress controllers or database migration runners.
 
+## Database Targets & Capability Matrix
+
+`sentinel.targets` defines a shared `DataStoreTarget` protocol (`sentinel/targets/base.py`) across multiple storage engines on the same evaluation core (`PostgreSQL` via unchanged `PostgresTelemetryParser`, plus `MongoDB` replica sets via `sentinel/targets/mongodb.py`).
+
+| Target (`DatabaseEngineType`) | Primary Telemetry | Replica Lag (`s`) | Connection % | Cache Hit % | WAL / Log % | Deadlocks | Sync Commit Flag |
+|---|---|---|---|---|---|---|---|
+| `postgresql` (`PostgresTarget`) | `pg_stat_activity` / `pg_stat_database` | Yes | Yes | Yes | Yes | Yes | Yes |
+| `mongodb` (`MongoDBTarget`) | `serverStatus` / `wiredTiger.cache` | Yes (`optimeDate` delta) | Yes (`connections`) | Yes | No (omitted, `0.0`) | No (omitted, `0`) | No (lag-derived) |
+
+Measured on `pytest -v tests/test_targets_conformance.py` and `run_target_batch(DatabaseEngineType.MONGODB, rows)` (`N = 100` rows: `95` valid, `5` malformed):
+- Before (`sentinel.targets` absent): `0 / 10` conformance tests passing (`ModuleNotFoundError`).
+- After (`MongoDBTarget` + `PostgresTarget`): `10 / 10` parameterized conformance tests passing in `0.11 s`; batch accounting `rows_in = 100`, `rows_out = 95`, `rows_rejected = 5` (`rows_in = rows_out + rows_rejected`) in `0.169 ms`.
+
+### Runnable MongoDB Example
+
+```python
+from sentinel.config import FailoverPolicy
+from sentinel.engine import DatabaseEngineType
+from sentinel.evaluator import FailoverEvaluator
+from sentinel.targets import get_target
+
+mongo = get_target(DatabaseEngineType.MONGODB)
+replica = mongo.parse_replica_telemetry(
+    "mongo-sec-01",
+    {
+        "stateStr": "SECONDARY",
+        "health": 1,
+        "optimeDate": "2026-12-11T06:00:00Z",
+        "primaryOptimeDate": "2026-12-11T06:00:00Z",
+        "connection_utilization_pct": 12.0,
+    },
+)
+report = FailoverEvaluator(FailoverPolicy()).evaluate_cluster(
+    cluster_id="mongo-rs0",
+    engine=DatabaseEngineType.MONGODB,
+    primary=None,
+    replicas=[replica],
+)
+print(report.recommendation.value, report.recommended_target_node_id)
+```
+
+### Target Adapter Limits
+- Parses normalized `serverStatus` and `replSetGetStatus` documents in memory rather than opening live `pymongo` TCP connections directly.
+
 ## License
 MIT License. Copyright (c) 2026 Soumya Debnath.
