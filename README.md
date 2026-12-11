@@ -403,5 +403,21 @@ print(report.recommendation.value, report.recommended_target_node_id)
 ### Target Adapter Limits
 - Parses normalized `serverStatus` and `replSetGetStatus` documents in memory rather than opening live `pymongo` TCP connections directly.
 
+## Graph Database Proof-of-Value Controls
+
+`evaluate_graph_pov_controls` (`sentinel/graph_pov_controls.py`) validates 8 BFSI graph database Proof-of-Value governance controls — least-privilege role, PII label masking, bounded traversal depth + `LIMIT`, indexed match keys (`p95 <= 120 ms`), replica lag `<= 5.0s` / quorum `>= 2`, immutable audit sink, cross-region cloud backup, and measured ROI latency vs baseline — writing a human-readable JSON evidence report with clause source, failure reason (`why`), and `remediation` for every check.
+
+```python
+from sentinel import evaluate_graph_pov_controls
+
+report = evaluate_graph_pov_controls(spec, evidence_out="pov_evidence.json")
+print(report.controls_passed, "/", report.controls_total)
+```
+
+Measured with `python3 -m sentinel.graph_pov_controls --eval` across 6 BFSI PoV specs (`48` total controls in scope): naive 2-check baseline **`12 / 48` controls checked (`2/8` per spec)** -> **`48 / 48` controls checked (`8/8` per spec)**, `6 / 6` tests in `tests/test_graph_pov_controls.py`.
+
+### Limits
+- Validates PoV query specs, schema index metadata, and injected `telemetry_probe` callbacks in memory rather than opening live Bolt/Cypher database connections directly.
+
 ## License
 MIT License. Copyright (c) 2026 Soumya Debnath.

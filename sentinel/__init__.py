@@ -32,6 +32,11 @@ from .service_sla_gate import (
     evaluate_solution_sla_suite,
     validate_service_target,
 )
+from .graph_pov_controls import (
+    GraphControlError,
+    evaluate_graph_pov_controls,
+    evaluate_graph_pov_suite,
+)
 from .recovery_workflow import (
     DataStoreRecoveryPlan,
     DurableWorkflowSpec,
@@ -169,4 +174,7 @@ __all__ = [
     "evaluate_solution_release",
     "evaluate_solution_sla_suite",
     "validate_service_target",
+    "GraphControlError",
+    "evaluate_graph_pov_controls",
+    "evaluate_graph_pov_suite",
 ]
