@@ -1,5 +1,5 @@
 {
-  "updated_on": "2026-12-10",
+  "updated_on": "2026-12-11",
   "countries": {
     "nz": {
       "newest_change_date": "2026-12-10",
@@ -17,7 +17,7 @@
       ]
     },
     "in": {
-      "newest_change_date": "2026-12-10",
+      "newest_change_date": "2026-12-11",
       "changed_sources": [
         "in-certin-70b-incident-6h-and-logs-180d"
       ]
@@ -28,7 +28,7 @@
       "country": "nz",
       "source_url": "https://www.privacy.org.nz/privacy-principles/5/",
       "sha256": "72c74dba05472eb527749e169206409421e988df422f36ada767af1fa9395f74",
-      "checked_on": "2026-12-10",
+      "checked_on": "2026-12-11",
       "changed_on": "2026-12-10",
       "text_lines": [
         "Office of the Privacy Commissioner | Principle 5 - Storage and security of information",
@@ -214,7 +214,7 @@
       "country": "nz",
       "source_url": "https://www.privacy.org.nz/privacy-principles/9/",
       "sha256": "c4ea3fc8d12ba25c1452b63329bdf70149b7c38cb97bf2e9d9687f4e56b2f4c5",
-      "checked_on": "2026-12-10",
+      "checked_on": "2026-12-11",
       "changed_on": "2026-12-10",
       "text_lines": [
         "Office of the Privacy Commissioner | Principle 9 - Retention of personal information",
@@ -386,7 +386,7 @@
       "country": "nz",
       "source_url": "https://www.privacy.org.nz/privacy-principles/12/",
       "sha256": "3d08bd2cbe847f0eb3e88ef3a96e3fee9dc4b1dc213a47f680c238d9ba6e0243",
-      "checked_on": "2026-12-10",
+      "checked_on": "2026-12-11",
       "changed_on": "2026-12-10",
       "text_lines": [
         "Office of the Privacy Commissioner | Principle 12 - Disclosure outside New Zealand",
@@ -712,7 +712,7 @@
       "country": "gb",
       "source_url": "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/security/a-guide-to-data-security/",
       "sha256": "a9083ae2bfaf402a32587794f3d99f8bccdfc3f425eb68307ac5f7cd1252ef48",
-      "checked_on": "2026-12-10",
+      "checked_on": "2026-12-11",
       "changed_on": null,
       "text_lines": [
         "A guide to data security | ICO",
@@ -981,7 +981,7 @@
       "country": "gb",
       "source_url": "https://ico.org.uk/for-organisations/report-a-breach/personal-data-breach/",
       "sha256": "88fe51775db12b2522eb933858a7e472bbe268e2f42c56563b81d2c2da2323c4",
-      "checked_on": "2026-12-10",
+      "checked_on": "2026-12-11",
       "changed_on": null,
       "text_lines": [
         "UK GDPR data breach reporting (DPA 2018) | ICO",
@@ -1101,7 +1101,7 @@
       "country": "gb",
       "source_url": "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/data-protection-principles/a-guide-to-the-data-protection-principles/storage-limitation/",
       "sha256": "10bcf1dd483e22e701279e1565c50749ce270e65274be5db285f4765d9f87b8c",
-      "checked_on": "2026-12-10",
+      "checked_on": "2026-12-11",
       "changed_on": null,
       "text_lines": [
         "Principle (e): Storage limitation | ICO",
@@ -1281,7 +1281,7 @@
       "country": "gb",
       "source_url": "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/international-transfers/a-brief-guide-to-international-transfers/",
       "sha256": "dd4b0f186adca06b139ea75f68c5db71917d3d7ed019cb932cd9b784c137a3d9",
-      "checked_on": "2026-12-10",
+      "checked_on": "2026-12-11",
       "changed_on": null,
       "text_lines": [
         "A brief guide to international transfers | ICO",
@@ -1458,7 +1458,7 @@
       "country": "gb",
       "source_url": "https://www.gov.uk/running-a-limited-company/company-and-accounting-records",
       "sha256": "9307232d0b366d2b21923022472c3f83e471bc6cbb62b1b9161fd5492063d71f",
-      "checked_on": "2026-12-10",
+      "checked_on": "2026-12-11",
       "changed_on": null,
       "text_lines": [
         "Running a limited company: your responsibilities: Company and accounting records - GOV.UK",
@@ -1643,7 +1643,7 @@
       "country": "de",
       "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX%3A32016R0679",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "checked_on": "2026-12-10",
+      "checked_on": "2026-12-11",
       "changed_on": null,
       "text_lines": []
     },
@@ -1651,7 +1651,7 @@
       "country": "de",
       "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX%3A32016R0679",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "checked_on": "2026-12-10",
+      "checked_on": "2026-12-11",
       "changed_on": null,
       "text_lines": []
     },
@@ -1659,7 +1659,7 @@
       "country": "de",
       "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX%3A32016R0679",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "checked_on": "2026-12-10",
+      "checked_on": "2026-12-11",
       "changed_on": null,
       "text_lines": []
     },
@@ -1667,7 +1667,7 @@
       "country": "de",
       "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX%3A32016R0679",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "checked_on": "2026-12-10",
+      "checked_on": "2026-12-11",
       "changed_on": null,
       "text_lines": []
     },
@@ -1675,7 +1675,7 @@
       "country": "sg",
       "source_url": "https://www.pdpc.gov.sg/data-protection-obligations",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "checked_on": "2026-12-10",
+      "checked_on": "2026-12-11",
       "changed_on": null,
       "text_lines": []
     },
@@ -1683,7 +1683,7 @@
       "country": "sg",
       "source_url": "https://www.pdpc.gov.sg/organisations/e-services/report-your-organisations-data-breach",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "checked_on": "2026-12-10",
+      "checked_on": "2026-12-11",
       "changed_on": null,
       "text_lines": []
     },
@@ -1691,7 +1691,7 @@
       "country": "sg",
       "source_url": "https://www.pdpc.gov.sg/data-protection-obligations",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "checked_on": "2026-12-10",
+      "checked_on": "2026-12-11",
       "changed_on": null,
       "text_lines": []
     },
@@ -1699,7 +1699,7 @@
       "country": "sg",
       "source_url": "https://www.pdpc.gov.sg/data-protection-obligations",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "checked_on": "2026-12-10",
+      "checked_on": "2026-12-11",
       "changed_on": null,
       "text_lines": []
     },
@@ -1707,7 +1707,7 @@
       "country": "sg",
       "source_url": "https://www.iras.gov.sg/taxes/corporate-income-tax/basics-of-corporate-income-tax/record-keeping-requirements",
       "sha256": "de8fcb33e52dce332ff4bc64f7fc9fc85e5da814b1830ceae6fa93afad5b3bf5",
-      "checked_on": "2026-12-10",
+      "checked_on": "2026-12-11",
       "changed_on": "2026-12-09",
       "text_lines": [
         "IRAS | Record Keeping Requirements",
@@ -2793,9 +2793,9 @@
     "in-certin-70b-incident-6h-and-logs-180d": {
       "country": "in",
       "source_url": "https://www.cert-in.org.in/Directions70B.jsp",
-      "sha256": "4fd52b1f1382b45049f2d3e278a65c2966a73df5630f002f8154e21e7b88d9b8",
-      "checked_on": "2026-12-10",
-      "changed_on": "2026-12-10",
+      "sha256": "0860e73953bbf44e4f71c62a8ea933fd034dad18c87ce992f3e6e04cc4f991a1",
+      "checked_on": "2026-12-11",
+      "changed_on": "2026-12-11",
       "text_lines": [
         "Cert-In - Directions70B",
         "Accessibility Options |",
@@ -2860,14 +2860,14 @@
         "Website Policies |",
         "Terms of Use |",
         "Help",
-        "Last Updated On December 10, 2026"
+        "Last Updated On December 11, 2026"
       ]
     },
     "in-rbi-payment-data-storage": {
       "country": "in",
       "source_url": "https://www.rbi.org.in/commonman/English/scripts/FAQs.aspx?Id=2995",
       "sha256": "1e5d5f8824f9bc454c5c64f0965e6a3c846deba40c0abfc3dfbd99b8e24844fc",
-      "checked_on": "2026-12-10",
+      "checked_on": "2026-12-11",
       "changed_on": null,
       "text_lines": [
         "Reserve Bank of India",
@@ -2943,6 +2943,84 @@
         "Top",
         "\u00a9 Reserve Bank of India. All Rights Reserved.",
         "Best viewed in 1024x768 resolution in IE 5 and above."
+      ]
+    },
+    "de-bdsg-38-dpo-threshold": {
+      "country": "de",
+      "source_url": "https://www.gesetze-im-internet.de/bdsg_2018/__38.html",
+      "sha256": "b83c4cbbe3455779b59e80761413130cfca59e23e5d75ffd976745bb7f742655",
+      "checked_on": "2026-12-11",
+      "changed_on": null,
+      "text_lines": [
+        "\u00a7 38 BDSG - Einzelnorm",
+        "zur\u00fcck",
+        "weiter",
+        "Nichtamtliches Inhaltsverzeichnis",
+        "Bundesdatenschutzgesetz (BDSG)",
+        "\u00a7 38 Datenschutzbeauftragte nicht\u00f6ffentlicher Stellen",
+        "(1) Erg\u00e4nzend zu Artikel 37 Absatz 1 Buchstabe b und c der Verordnung (EU) 2016/679 benennen der Verantwortliche und der Auftragsverarbeiter eine Datenschutzbeauftragte oder einen Datenschutzbeauftragten, soweit sie in der Regel mindestens 20 Personen st\u00e4ndig mit der automatisierten Verarbeitung personenbezogener Daten besch\u00e4ftigen. Nehmen der Verantwortliche oder der Auftragsverarbeiter Verarbeitungen vor, die einer Datenschutz-Folgenabsch\u00e4tzung nach Artikel 35 der Verordnung (EU) 2016/679 unterliegen, oder verarbeiten sie personenbezogene Daten gesch\u00e4ftsm\u00e4\u00dfig zum Zweck der \u00dcbermittlung, der anonymisierten \u00dcbermittlung oder f\u00fcr Zwecke der Markt- oder Meinungsforschung, haben sie unabh\u00e4ngig von der Anzahl der mit der Verarbeitung besch\u00e4ftigten Personen eine Datenschutzbeauftragte oder einen Datenschutzbeauftragten zu benennen.",
+        "(2) \u00a7 6 Absatz 4, 5 Satz 2 und Absatz 6 finden Anwendung, \u00a7 6 Absatz 4 jedoch nur, wenn die Benennung einer oder eines Datenschutzbeauftragten verpflichtend ist.",
+        "zum Seitenanfang",
+        "Impressum",
+        "Datenschutz",
+        "Barrierefreiheitserkl\u00e4rung",
+        "Feedback-Formular"
+      ]
+    },
+    "de-ao-147-tax-record-keeping": {
+      "country": "de",
+      "source_url": "https://www.gesetze-im-internet.de/ao_1977/__147.html",
+      "sha256": "f22f5b378ad66a8d7d1f3c139960a8940245c087e0ce0ac10310cc40ea0d7567",
+      "checked_on": "2026-12-11",
+      "changed_on": null,
+      "text_lines": [
+        "\u00a7 147 AO - Einzelnorm",
+        "zur\u00fcck",
+        "weiter",
+        "Nichtamtliches Inhaltsverzeichnis",
+        "Abgabenordnung (AO)",
+        "\u00a7 147 Ordnungsvorschriften f\u00fcr die Aufbewahrung von Unterlagen",
+        "(1) Die folgenden Unterlagen sind geordnet aufzubewahren: 1.",
+        "B\u00fccher und Aufzeichnungen, Inventare, Jahresabschl\u00fcsse, Lageberichte, die Er\u00f6ffnungsbilanz sowie die zu ihrem Verst\u00e4ndnis erforderlichen Arbeitsanweisungen und sonstigen Organisationsunterlagen,",
+        "2.",
+        "die empfangenen Handels- oder Gesch\u00e4ftsbriefe,",
+        "3.",
+        "Wiedergaben der abgesandten Handels- oder Gesch\u00e4ftsbriefe,",
+        "4.",
+        "Buchungsbelege,",
+        "4a.",
+        "Unterlagen nach Artikel 15 Absatz 1 und Artikel 163 des Zollkodex der Union,",
+        "5.",
+        "sonstige Unterlagen, soweit sie f\u00fcr die Besteuerung von Bedeutung sind.",
+        "(2) Mit Ausnahme der Jahresabschl\u00fcsse, der Er\u00f6ffnungsbilanz und der Unterlagen nach Absatz 1 Nummer 4a, sofern es sich bei letztgenannten Unterlagen um amtliche Urkunden oder handschriftlich zu unterschreibende nicht f\u00f6rmliche Pr\u00e4ferenznachweise handelt, k\u00f6nnen die in Absatz 1 aufgef\u00fchrten Unterlagen auch als Wiedergabe auf einem Bildtr\u00e4ger oder auf anderen Datentr\u00e4gern aufbewahrt werden, wenn dies den Grunds\u00e4tzen ordnungsm\u00e4\u00dfiger Buchf\u00fchrung entspricht und sichergestellt ist, dass die Wiedergabe oder die Daten 1.",
+        "mit den empfangenen Handels- oder Gesch\u00e4ftsbriefen und den Buchungsbelegen bildlich und mit den anderen Unterlagen inhaltlich \u00fcbereinstimmen, wenn sie lesbar gemacht werden,",
+        "2.",
+        "w\u00e4hrend der Dauer der Aufbewahrungsfrist jederzeit verf\u00fcgbar sind, unverz\u00fcglich lesbar gemacht und maschinell ausgewertet werden k\u00f6nnen.",
+        "(3) Die in Absatz 1 Nummer 1 und 4a aufgef\u00fchrten Unterlagen sind zehn Jahre, die in Absatz 1 Nummer 4 aufgef\u00fchrten Unterlagen acht Jahre und die sonstigen in Absatz 1 aufgef\u00fchrten Unterlagen sechs Jahre aufzubewahren, sofern nicht in anderen Steuergesetzen k\u00fcrzere Aufbewahrungsfristen zugelassen sind. K\u00fcrzere Aufbewahrungsfristen nach au\u00dfersteuerlichen Gesetzen lassen die in Satz 1 bestimmte Frist unber\u00fchrt. Bei empfangenen Lieferscheinen, die keine Buchungsbelege nach Absatz 1 Nummer 4 sind, endet die Aufbewahrungsfrist mit dem Erhalt der Rechnung. F\u00fcr abgesandte Lieferscheine, die keine Buchungsbelege nach Absatz 1 Nummer 4 sind, endet die Aufbewahrungsfrist mit dem Versand der Rechnung. Die Aufbewahrungsfrist l\u00e4uft jedoch nicht ab, soweit und solange die Unterlagen f\u00fcr Steuern von Bedeutung sind, f\u00fcr welche die Festsetzungsfrist noch nicht abgelaufen ist; \u00a7 169 Absatz 2 Satz 2 gilt nicht.",
+        "(4) Die Aufbewahrungsfrist beginnt mit dem Schluss des Kalenderjahrs, in dem die letzte Eintragung in das Buch gemacht, das Inventar, die Er\u00f6ffnungsbilanz, der Jahresabschluss oder der Lagebericht aufgestellt, der Handels- oder Gesch\u00e4ftsbrief empfangen oder abgesandt worden oder der Buchungsbeleg entstanden ist, ferner die Aufzeichnung vorgenommen worden ist oder die sonstigen Unterlagen entstanden sind.",
+        "(5) Wer aufzubewahrende Unterlagen in der Form einer Wiedergabe auf einem Bildtr\u00e4ger oder auf anderen Datentr\u00e4gern vorlegt, ist verpflichtet, auf seine Kosten diejenigen Hilfsmittel zur Verf\u00fcgung zu stellen, die erforderlich sind, um die Unterlagen lesbar zu machen; auf Verlangen der Finanzbeh\u00f6rde hat er auf seine Kosten die Unterlagen unverz\u00fcglich ganz oder teilweise auszudrucken oder ohne Hilfsmittel lesbare Reproduktionen beizubringen.",
+        "(6) Sind die Unterlagen nach Absatz 1 mit Hilfe eines Datenverarbeitungssystems erstellt worden, kann die Finanzbeh\u00f6rde im Rahmen einer Au\u00dfenpr\u00fcfung 1.",
+        "Einsicht in die gespeicherten Daten nehmen und das Datenverarbeitungssystem zur Pr\u00fcfung dieser Unterlagen nutzen,",
+        "2.",
+        "verlangen, dass die Daten nach ihren Vorgaben maschinell ausgewertet zur Verf\u00fcgung gestellt werden, oder",
+        "3.",
+        "verlangen, dass die Daten nach ihren Vorgaben in einem maschinell auswertbaren Format an sie \u00fcbertragen werden.",
+        "Teilt der Steuerpflichtige der Finanzbeh\u00f6rde mit, dass sich seine Daten nach Absatz 1 bei einem Dritten befinden, so hat der Dritte 1.",
+        "der Finanzbeh\u00f6rde Einsicht in die f\u00fcr den Steuerpflichtigen gespeicherten Daten zu gew\u00e4hren oder",
+        "2.",
+        "diese Daten nach den Vorgaben der Finanzbeh\u00f6rde maschinell auszuwerten oder",
+        "3.",
+        "ihr nach ihren Vorgaben die f\u00fcr den Steuerpflichtigen gespeicherten Daten in einem maschinell auswertbaren Format zu \u00fcbertragen.",
+        "Die Kosten tr\u00e4gt der Steuerpflichtige. In den F\u00e4llen des Satzes 2 hat der mit der Au\u00dfenpr\u00fcfung betraute Amtstr\u00e4ger den in \u00a7 3 Satz 1 und \u00a7 4c Absatz 2 des Steuerberatungsgesetzes bezeichneten Personen sein Erscheinen in angemessener Frist anzuk\u00fcndigen. Sofern noch nicht mit einer Au\u00dfenpr\u00fcfung begonnen wurde, ist es im Fall eines Wechsels des Datenverarbeitungssystems oder im Fall der Auslagerung von aufzeichnungs- und aufbewahrungspflichtigen Daten aus dem Produktivsystem in ein anderes Datenverarbeitungssystem ausreichend, wenn der Steuerpflichtige nach Ablauf des f\u00fcnften Kalenderjahres, das auf die Umstellung oder Auslagerung folgt, diese Daten ausschlie\u00dflich auf einem maschinell lesbaren und maschinell auswertbaren Datentr\u00e4ger vorh\u00e4lt.",
+        "(7) Die Verarbeitung und Aufbewahrung der nach Absatz 6 zur Verf\u00fcgung gestellten Daten ist auch auf mobilen Datenverarbeitungssystemen der Finanzbeh\u00f6rden unabh\u00e4ngig von deren Einsatzort zul\u00e4ssig. Die Finanzbeh\u00f6rde darf die nach Absatz 6 zur Verf\u00fcgung gestellten und gespeicherten Daten bis zur Unanfechtbarkeit der die Daten betreffenden Verwaltungsakte auch auf den mobilen Datenverarbeitungssystemen unabh\u00e4ngig von deren Einsatzort aufbewahren.",
+        "Fu\u00dfnote",
+        "(+++ \u00a7 147: Zur Anwendung vgl. Art. 97 \u00a7\u00a7 19a, 19b u. 37 EGAO +++)",
+        "(+++ \u00a7 147: Zur Geltung vgl. \u00a7 93c +++)",
+        "zum Seitenanfang",
+        "Impressum",
+        "Datenschutz",
+        "Barrierefreiheitserkl\u00e4rung",
+        "Feedback-Formular"
       ]
     }
   }
