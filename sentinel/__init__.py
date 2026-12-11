@@ -21,6 +21,17 @@ from .promise_preflight import (
     load_promise_manifest,
     validate_promise_request,
 )
+from .service_sla_gate import (
+    ReleaseGateReport,
+    ServiceHealthProbe,
+    ServiceSlaGateError,
+    ServiceTargetSpec,
+    ServiceVerdict,
+    SolutionSlaEvalSummary,
+    evaluate_solution_release,
+    evaluate_solution_sla_suite,
+    validate_service_target,
+)
 from .recovery_workflow import (
     DataStoreRecoveryPlan,
     DurableWorkflowSpec,
@@ -149,4 +160,13 @@ __all__ = [
     "OncallTriageError",
     "TelemetryReading",
     "evaluate_responder_suite",
+    "ReleaseGateReport",
+    "ServiceHealthProbe",
+    "ServiceSlaGateError",
+    "ServiceTargetSpec",
+    "ServiceVerdict",
+    "SolutionSlaEvalSummary",
+    "evaluate_solution_release",
+    "evaluate_solution_sla_suite",
+    "validate_service_target",
 ]
