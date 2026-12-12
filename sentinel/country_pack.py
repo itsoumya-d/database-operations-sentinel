@@ -373,6 +373,60 @@ def _eval_in_rbi_payment_storage(values: Dict[str, Any], state: Dict[str, Any]) 
     return (not reasons, "RBI payment data localisation requirements verified" if not reasons else "; ".join(reasons))
 
 
+def _eval_nl_breach_register(values: Dict[str, Any], state: Dict[str, Any]) -> tuple[bool, str]:
+    """Verify AP 72h data breach SLA and mandatory internal breach register entry."""
+    reasons: List[str] = []
+    max_hours = int(values.get("max_breach_notify_hours", 72))
+    sla = state.get("breach_notify_sla_hours")
+    if sla is None or sla > max_hours:
+        reasons.append(f"breach_notify_sla_hours ({sla}) exceeds {max_hours}h AP SLA")
+    if (
+        values.get("require_internal_breach_register", True)
+        and state.get("breach_occurred", False)
+        and not state.get("breach_register_logged", False)
+    ):
+        reasons.append("Data breach must be recorded in internal data breach register (AVG Art. 33(5))")
+    return (
+        not reasons,
+        f"AP breach notification (<= {max_hours}h) and register controls met" if not reasons else "; ".join(reasons),
+    )
+
+
+def _eval_nl_dpia(values: Dict[str, Any], state: Dict[str, Any]) -> tuple[bool, str]:
+    """Verify AP/AVG Art. 35 pre-processing DPIA (GEB) and Art. 36 prior consultation."""
+    if not state.get("high_risk_processing", False):
+        return True, "No high-risk processing requiring a DPIA under AVG Art. 35"
+    reasons: List[str] = []
+    if values.get("require_dpia_for_high_risk", True) and not state.get("dpia_completed", False):
+        reasons.append("High-risk processing requires a completed DPIA (GEB) before start")
+    if (
+        values.get("require_prior_consultation_on_residual_risk", True)
+        and state.get("dpia_residual_high_risk", False)
+        and not state.get("ap_prior_consultation_done", False)
+    ):
+        reasons.append("Unmitigated high risk after DPIA requires AP prior consultation")
+    return (not reasons, "AVG Art. 35/36 DPIA and AP consultation controls met" if not reasons else "; ".join(reasons))
+
+
+def _eval_nl_tax_records(values: Dict[str, Any], state: Dict[str, Any]) -> tuple[bool, str]:
+    """Verify Dutch RVO/Tax Administration 7y/10y retention and digital program accessibility."""
+    reasons: List[str] = []
+    special = bool(state.get("immovable_property_records", False) or state.get("eu_oss_union_scheme", False))
+    min_years = int(values.get("min_special_retention_years", 10) if special else values.get("min_tax_retention_years", 7))
+    years = int(state.get("tax_records_retention_years", 0))
+    if years < min_years:
+        reasons.append(f"tax_records_retention_years ({years}) < {min_years}")
+    if (
+        values.get("require_digital_files_and_programs_accessible", True)
+        and not state.get("digital_files_and_programs_accessible", False)
+    ):
+        reasons.append("Digital files and associated programs must remain accessible (printouts alone are non-compliant)")
+    return (
+        not reasons,
+        f"Netherlands tax retention ({min_years}y) and digital accessibility verified" if not reasons else "; ".join(reasons),
+    )
+
+
 _EVALUATORS: Dict[str, Callable[[Dict[str, Any], Dict[str, Any]], tuple[bool, str]]] = {
     "nz-ipp5-storage-security-and-breach-notify": _eval_ipp5,
     "nz-ipp9-retention-limit": _eval_ipp9,
@@ -389,6 +443,12 @@ _EVALUATORS: Dict[str, Callable[[Dict[str, Any], Dict[str, Any]], tuple[bool, st
     "de-gdpr-ch5-third-country-transfers": _eval_gb_transfers,
     "de-bdsg-38-dpo-threshold": _eval_de_dpo,
     "de-ao-147-tax-record-keeping": _eval_de_tax_records,
+    "nl-avg-art32-security-controls": _eval_gb_security,
+    "nl-avg-art33-breach-72h-register": _eval_nl_breach_register,
+    "nl-avg-art5-storage-limitation": _eval_ipp9,
+    "nl-avg-ch5-third-country-transfers": _eval_gb_transfers,
+    "nl-avg-art35-dpia-precheck": _eval_nl_dpia,
+    "nl-awr-tax-record-keeping": _eval_nl_tax_records,
     "sg-pdpa-protection-obligation": _eval_sg_protection,
     "sg-pdpa-breach-notification": _eval_sg_breach_notify,
     "sg-pdpa-retention-limitation": _eval_sg_retention,
