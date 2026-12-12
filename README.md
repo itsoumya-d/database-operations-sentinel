@@ -202,7 +202,7 @@ result = repair_output(broken)
 
 ## Country Packs (`packs/`)
 
-Operational defaults and jurisdiction-specific database governance rules live as data under `packs/<country>/rules.json` (tracked in `sources.lock.json`, rules as of `2026-12-09`). Selecting `country` is always explicit (`FailoverPolicy.from_country(country)` or `evaluate_country_compliance(country, state)`); unknown codes raise `CountryPackError`.
+Operational defaults and jurisdiction-specific database governance rules live as data under `packs/<country>/rules.json` (tracked in `sources.lock.json`, rules as of `2026-12-12`). Selecting `country` is always explicit (`FailoverPolicy.from_country(country)` or `evaluate_country_compliance(country, state)`); unknown codes raise `CountryPackError`.
 
 | Country | Pack Path | Rules Covered | Checked On |
 |:---|:---|:---|:---|
@@ -212,6 +212,7 @@ Operational defaults and jurisdiction-specific database governance rules live as
 | `de` (Germany) | `packs/de/rules.json` | EU GDPR Art. 32/33/5/45-46 (security, 72h breach notice, storage limitation, third-country transfers), BDSG § 38 (20-staff / DPIA DPO rule), AO § 147 (10y/8y/6y retention & EU storage) | 2026-12-06 |
 | `sg` (Singapore) | `packs/sg/rules.json` | PDPA Protection, Data Breach Notification (3 calendar days / >= 500 individuals or significant harm), Retention Limitation, Transfer Limitation, and IRAS 5-year YA tax record keeping | 2026-12-08 |
 | `in` (India) | `packs/in/rules.json` | DPDP Act 2023 s.8(5)/(7) & s.16 (security safeguards, processor erasure, restricted transfers), CERT-In 70B Directions (6h incident report, 180d India logs, NIC/NPL NTP sync), RBI payment data localisation & 24h return | 2026-12-09 |
+| `nl` (Netherlands) | `packs/nl/rules.json` | AVG/GDPR Art. 32/33/5/45-46 (security, 72h AP breach SLA + internal breach register, storage limitation, third-country transfers), AP DPIA (GEB) & prior consultation (Art. 35/36), RVO/Tax Administration business record retention (7y base, 10y immovable property / EU OSS Union scheme, digital files + programs accessible) | 2026-12-12 |
 
 Measured with `pytest -v tests/test_country_pack_gb.py`:
 - Before (`packs/gb/rules.json` absent): `0 / 5` UK controls verified (`CountryPackError: Unknown country pack 'gb'`).
@@ -229,12 +230,17 @@ Measured with `pytest -v tests/test_country_pack_in.py`:
 - Before (`packs/in/rules.json` absent): `0 / 12` India eval cases passing (`13 failed, 1 passed in 1.80s`, `CountryPackError: Unknown country pack 'in'`).
 - After: `12 / 12` fixed India eval cases passing (`14 passed in 0.20s`) verifying DPDP Act 2023, CERT-In 70B Directions, and RBI storage rules against official `meity.gov.in`, `cert-in.org.in`, and `rbi.org.in` sources.
 
+Measured with `pytest -v tests/test_country_pack_nl.py`:
+- Before (`packs/nl/rules.json` absent): `0 / 12` Netherlands eval cases passing (`13 failed in 0.17s`, `CountryPackError: Unknown country pack 'nl'`).
+- After: `12 / 12` fixed Netherlands eval cases passing (`13 passed in 0.06s`) verifying AVG/GDPR, Autoriteit Persoonsgegevens breach-register & DPIA rules, and RVO/Tax Administration 7y/10y digital retention rules against official `autoriteitpersoonsgegevens.nl`, `business.gov.nl`, and `eur-lex.europa.eu` sources.
+
 ### Not covered yet
 - NZISM Chapter 6 (event monitoring details) and Chapter 21 (data management controls), plus sector codes such as the Health Information Privacy Code 2020.
 - UK Privacy and Electronic Communications Regulations (PECR) cookie/telemetry consent rules, DPA 2018 Part 3 law-enforcement rules, and FCA/PRA sector retention rules.
 - Germany: GoBD procedural documentation audits (BMF administrative circular), BSI IT-Grundschutz C5/SYS database hardening controls, and sectoral KWG/VAG financial 10-year booking-voucher overrides.
 - Singapore: MAS Notice 626/TRM Guidelines for financial institutions, Healthcare Services Act clinical retention rules, and ASEAN Model Contractual Clauses / DPO contact publication workflows.
 - India: DPDP Rules 2025 operational sub-thresholds/registration forms, CGST Act Section 36 (72-month tax record keeping) & Income-tax Act Section 44AA / Rule 6F retention schedules, and SEBI/IRDAI sectoral localisation directives.
+- Netherlands: Police Data Act (*Wet politiegegevens*, Wpg) and Judicial Data and Criminal Records Act (*Wjsg*) law-enforcement regimes, sectoral UAVG exemptions (medical/financial), DNB/AFM financial ICT resilience rules, and local Tax Office digitization agreements.
 
 Not legal or tax advice - check the official source.
 

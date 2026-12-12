@@ -1,5 +1,5 @@
 {
-  "checked_on": "2026-12-09",
+  "checked_on": "2026-12-12",
   "sources": [
     {
       "id": "nz-ipp5-storage-security-and-breach-notify",
@@ -175,6 +175,48 @@
       "title": "RBI/2017-18/153 & FAQs - Payment system data storage in India & 24h return rule",
       "source_url": "https://www.rbi.org.in/commonman/English/scripts/FAQs.aspx?Id=2995",
       "checked_on": "2026-12-09"
+    },
+    {
+      "id": "nl-avg-art32-security-controls",
+      "country": "nl",
+      "title": "Regulation (EU) 2016/679 (GDPR / AVG) - Article 32: Security of processing",
+      "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679",
+      "checked_on": "2026-12-12"
+    },
+    {
+      "id": "nl-avg-art33-breach-72h-register",
+      "country": "nl",
+      "title": "Autoriteit Persoonsgegevens - Data breach reporting (72h) and mandatory internal breach register",
+      "source_url": "https://www.autoriteitpersoonsgegevens.nl/en/themes/security/data-breaches/data-breach-this-is-what-you-have-to-do",
+      "checked_on": "2026-12-12"
+    },
+    {
+      "id": "nl-avg-art5-storage-limitation",
+      "country": "nl",
+      "title": "Autoriteit Persoonsgegevens - The GDPR in brief (Storage limitation)",
+      "source_url": "https://www.autoriteitpersoonsgegevens.nl/en/themes/basic-gdpr/gdpr-basics/the-gdpr-in-brief",
+      "checked_on": "2026-12-12"
+    },
+    {
+      "id": "nl-avg-ch5-third-country-transfers",
+      "country": "nl",
+      "title": "Regulation (EU) 2016/679 (GDPR / AVG) - Articles 45 & 46: Transfers outside the EEA",
+      "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679",
+      "checked_on": "2026-12-12"
+    },
+    {
+      "id": "nl-avg-art35-dpia-precheck",
+      "country": "nl",
+      "title": "Autoriteit Persoonsgegevens - Data protection impact assessment (DPIA / GEB) & prior consultation",
+      "source_url": "https://www.autoriteitpersoonsgegevens.nl/en/themes/basic-gdpr/gdpr-in-practice/data-protection-impact-assessment-dpia",
+      "checked_on": "2026-12-12"
+    },
+    {
+      "id": "nl-awr-tax-record-keeping",
+      "country": "nl",
+      "title": "Business.gov.nl (RVO) - Keeping business records (7y/10y retention & digital accessibility)",
+      "source_url": "https://business.gov.nl/regulations/keeping-business-records/",
+      "checked_on": "2026-12-12"
     }
   ]
 }

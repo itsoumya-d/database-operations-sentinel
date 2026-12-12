@@ -1,0 +1,85 @@
+{
+  "country": "nl",
+  "country_name": "Netherlands",
+  "checked_on": "2026-12-12",
+  "operational_defaults": {
+    "max_replication_lag_seconds": 2.0,
+    "max_connection_utilization_pct": 80.0,
+    "max_transaction_log_used_pct": 85.0,
+    "min_healthy_replicas": 1,
+    "max_deadlocks_per_minute": 3,
+    "require_strict_quorum": true
+  },
+  "rules": [
+    {
+      "id": "nl-avg-art32-security-controls",
+      "legal_basis": "AVG / EU GDPR Article 32 (confidentiality, integrity, security safeguards)",
+      "what_it_decides": "Whether personal data processing enforces encryption at rest, TLS in transit, and audit logging under AVG/GDPR Art. 32.",
+      "values": {
+        "require_encryption_at_rest": true,
+        "require_tls_in_transit": true,
+        "require_audit_logging": true
+      },
+      "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679",
+      "checked_on": "2026-12-12"
+    },
+    {
+      "id": "nl-avg-art33-breach-72h-register",
+      "legal_basis": "Autoriteit Persoonsgegevens (AP) Data Breach Steps / AVG Article 33",
+      "what_it_decides": "Whether data breach reporting SLA meets the 72-hour AP deadline and every breach (even non-reportable) is logged in the internal data breach register.",
+      "values": {
+        "max_breach_notify_hours": 72,
+        "require_internal_breach_register": true
+      },
+      "source_url": "https://www.autoriteitpersoonsgegevens.nl/en/themes/security/data-breaches/data-breach-this-is-what-you-have-to-do",
+      "checked_on": "2026-12-12"
+    },
+    {
+      "id": "nl-avg-art5-storage-limitation",
+      "legal_basis": "AP Basic GDPR / AVG Article 5(1)(e) Storage limitation",
+      "what_it_decides": "Whether personal data is erased once no longer necessary for its original collection purpose.",
+      "values": {
+        "enforce_retention_expiry": true
+      },
+      "source_url": "https://www.autoriteitpersoonsgegevens.nl/en/themes/basic-gdpr/gdpr-basics/the-gdpr-in-brief",
+      "checked_on": "2026-12-12"
+    },
+    {
+      "id": "nl-avg-ch5-third-country-transfers",
+      "legal_basis": "EU GDPR / AVG Articles 45 and 46 (Third-country transfers outside the EEA)",
+      "what_it_decides": "Whether personal data transfers outside the EEA rely on an adequacy decision, Standard Contractual Clauses, or Binding Corporate Rules.",
+      "values": {
+        "allowed_transfer_mechanisms": [
+          "adequacy_decision",
+          "standard_contractual_clauses",
+          "binding_corporate_rules"
+        ]
+      },
+      "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679",
+      "checked_on": "2026-12-12"
+    },
+    {
+      "id": "nl-avg-art35-dpia-precheck",
+      "legal_basis": "AP DPIA (GEB) Mandate / AVG Articles 35 and 36",
+      "what_it_decides": "Whether high-risk personal data processing completed a DPIA beforehand and consulted the AP when unmitigated high risk remained.",
+      "values": {
+        "require_dpia_for_high_risk": true,
+        "require_prior_consultation_on_residual_risk": true
+      },
+      "source_url": "https://www.autoriteitpersoonsgegevens.nl/en/themes/basic-gdpr/gdpr-in-practice/data-protection-impact-assessment-dpia",
+      "checked_on": "2026-12-12"
+    },
+    {
+      "id": "nl-awr-tax-record-keeping",
+      "legal_basis": "Netherlands Enterprise Agency (RVO) & Tax Administration Keeping business records",
+      "what_it_decides": "Whether business records are retained >= 7 years (>= 10 years for immovable property or EU OSS Union scheme) with accessible digital files and programs.",
+      "values": {
+        "min_tax_retention_years": 7,
+        "min_special_retention_years": 10,
+        "require_digital_files_and_programs_accessible": true
+      },
+      "source_url": "https://business.gov.nl/regulations/keeping-business-records/",
+      "checked_on": "2026-12-12"
+    }
+  ]
+}
