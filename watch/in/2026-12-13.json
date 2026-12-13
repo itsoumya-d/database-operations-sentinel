@@ -1,0 +1,16 @@
+{
+  "country": "in",
+  "date": "2026-12-13",
+  "changes": [
+    {
+      "id": "in-certin-70b-incident-6h-and-logs-180d",
+      "url": "https://www.cert-in.org.in/Directions70B.jsp",
+      "old_hash": "61f471479de7f0e641baf2a551daf1b4ff422b5c9148b9ba087a68143413aec6",
+      "new_hash": "9934d35fc024fab20721d8082cf745fc43d6af6f9f6bcd67d7d0c41b92248d3f",
+      "changed_lines": [
+        "-Last Updated On December 12, 2026",
+        "+Last Updated On December 13, 2026"
+      ]
+    }
+  ]
+}
