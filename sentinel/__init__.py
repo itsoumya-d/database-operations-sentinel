@@ -42,6 +42,13 @@ from .elt_quality_gate import (
     evaluate_elt_suite,
     run_elt_pipeline,
 )
+from .medallion_lakehouse_gate import (
+    LakehouseGovernanceError,
+    MedallionPolicy,
+    MedallionRunReport,
+    evaluate_medallion_suite,
+    run_medallion_gate,
+)
 from .recovery_workflow import (
     DataStoreRecoveryPlan,
     DurableWorkflowSpec,
@@ -185,4 +192,9 @@ __all__ = [
     "EltGateError",
     "evaluate_elt_suite",
     "run_elt_pipeline",
+    "LakehouseGovernanceError",
+    "MedallionPolicy",
+    "MedallionRunReport",
+    "evaluate_medallion_suite",
+    "run_medallion_gate",
 ]
