@@ -441,5 +441,18 @@ Measured with `python3 -m sentinel.elt_quality_gate --eval` on `N = 1,000` synth
 ### Limits
 - Processes supplied event batches in memory and invokes injected `target_sink` callbacks rather than opening direct Snowflake or Airflow database connections inside unit tests.
 
+## Medallion Lakehouse, Catalog Governance & Cost Gate
+
+`run_medallion_gate` (`sentinel/medallion_lakehouse_gate.py`) validates bronze-to-silver-to-gold lakehouse pipelines across pricing, underwriting, claims, and policy domains: integer minor-unit amount enforcement, idempotent `(domain, record_id)` deduplication, salted SHA-256 PII masking, partition small-file compaction and compute cost checks, and per-hop row conservation (`rows_in = rows_out + rows_rejected`).
+
+```bash
+python3 -m sentinel.medallion_lakehouse_gate --eval
+```
+
+Measured with `python3 -m sentinel.medallion_lakehouse_gate --eval` on `N = 1,000` synthetic records (`860` valid, `70` duplicates, `40` invalid/boolean amounts, `30` missing IDs): unguarded baseline passes `1,000` (`140` corrupted/duplicate rows leaked) -> guarded **`rows_in = 1000 = 860 out + 140 rejected`** (`0` leaked rows, `6.041 ms`), `6 / 6` tests in `tests/test_medallion_lakehouse_gate.py`.
+
+### Limits
+- Validates domain batches, catalog role labels, and compaction/cost counters in memory via injected `gold_sink` callbacks rather than connecting directly to remote Databricks, Unity Catalog, or Azure Monitor endpoints.
+
 ## License
 MIT License. Copyright (c) 2026 Soumya Debnath.
