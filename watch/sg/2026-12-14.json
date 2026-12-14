@@ -1,0 +1,16 @@
+{
+  "country": "sg",
+  "date": "2026-12-14",
+  "changes": [
+    {
+      "id": "sg-iras-tax-record-keeping",
+      "url": "https://www.iras.gov.sg/taxes/corporate-income-tax/basics-of-corporate-income-tax/record-keeping-requirements",
+      "old_hash": "de8fcb33e52dce332ff4bc64f7fc9fc85e5da814b1830ceae6fa93afad5b3bf5",
+      "new_hash": "0e00524d9c8f13d940550ef0504897386f77121e98d0f3d9d4711a25647246ee",
+      "changed_lines": [
+        "-Paying Suppliers After Claiming GST",
+        "+Claiming input tax incurred before paying suppliers"
+      ]
+    }
+  ]
+}
