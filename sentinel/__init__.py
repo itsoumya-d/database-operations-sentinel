@@ -109,6 +109,18 @@ from .verify_repair import (
     repair_output,
     verify_output,
 )
+from .efms_control_gate import (
+    ControlAdjustment,
+    ControlLoopPolicy,
+    ControllerProbe,
+    EfmsAlert,
+    EfmsBatchReport,
+    EfmsControlError,
+    EfmsControllerMonitor,
+    EfmsEvalSummary,
+    SensorPointReading,
+    evaluate_efms_suite,
+)
 
 __version__ = "0.1.0"
 __all__ = [
@@ -197,4 +209,14 @@ __all__ = [
     "MedallionRunReport",
     "evaluate_medallion_suite",
     "run_medallion_gate",
+    "ControlAdjustment",
+    "ControlLoopPolicy",
+    "ControllerProbe",
+    "EfmsAlert",
+    "EfmsBatchReport",
+    "EfmsControlError",
+    "EfmsControllerMonitor",
+    "EfmsEvalSummary",
+    "SensorPointReading",
+    "evaluate_efms_suite",
 ]

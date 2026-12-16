@@ -454,5 +454,18 @@ Measured with `python3 -m sentinel.medallion_lakehouse_gate --eval` on `N = 1,00
 ### Limits
 - Validates domain batches, catalog role labels, and compaction/cost counters in memory via injected `gold_sink` callbacks rather than connecting directly to remote Databricks, Unity Catalog, or Azure Monitor endpoints.
 
+## Facility & Liquid-Cooling EFMS Control Telemetry Gate
+
+`EfmsControllerMonitor` (`sentinel/efms_control_gate.py`) evaluates facility power distribution (`power`), liquid cooling loops (`coolant_temp_c`, `flow_lpm`), and intake air (`air_temp_c`) against closed-loop safety policies: flagging silent devices (`DEVICE_SILENT`), stale telemetry (`STALE_TELEMETRY`), NaN/Inf or out-of-range register values (`GARBAGE_READING`), issuing closed-loop remediation actions (`increase_pump_and_valve_flow`, `rebalance_pdu_feed`), and storing recent points in a fixed-size `deque(maxlen=max_history)` ring buffer.
+
+```bash
+python3 -m sentinel.efms_control_gate --eval
+```
+
+Measured with `python3 -m sentinel.efms_control_gate --eval` across 6 silent, late, and garbage telemetry fault cases: unguarded baseline **`0 / 6` failure cases handled** -> **`6 / 6` failure cases handled (`history_bounded: true`)**, `6 / 6` tests in `tests/test_efms_control_gate.py`.
+
+### Limits
+- Evaluates normalized `SensorPointReading` batches and injected `ControllerProbe` callbacks in memory rather than opening live Modbus TCP or CAN bus sockets inside unit tests.
+
 ## License
 MIT License. Copyright (c) 2026 Soumya Debnath.
