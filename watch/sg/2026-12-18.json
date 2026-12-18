@@ -1,0 +1,16 @@
+{
+  "country": "sg",
+  "date": "2026-12-18",
+  "changes": [
+    {
+      "id": "sg-iras-tax-record-keeping",
+      "url": "https://www.iras.gov.sg/taxes/corporate-income-tax/basics-of-corporate-income-tax/record-keeping-requirements",
+      "old_hash": "0e00524d9c8f13d940550ef0504897386f77121e98d0f3d9d4711a25647246ee",
+      "new_hash": "0a67e8ba9afb81e8762ae4700ece93b91932e5e309ccb92f97f44cb408d67f73",
+      "changed_lines": [
+        "-Due Dates and Requests for Extension",
+        "+GST filing due dates and requests for extension"
+      ]
+    }
+  ]
+}
