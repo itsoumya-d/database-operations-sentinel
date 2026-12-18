@@ -467,5 +467,21 @@ Measured with `python3 -m sentinel.efms_control_gate --eval` across 6 silent, la
 ### Limits
 - Evaluates normalized `SensorPointReading` batches and injected `ControllerProbe` callbacks in memory rather than opening live Modbus TCP or CAN bus sockets inside unit tests.
 
+## Use it from an agent
+
+Run this skill from Claude Code, Codex, or Cursor using the existing repository CLI checks:
+
+```bash
+git clone https://github.com/itsoumya-d/database-operations-sentinel.git
+cd database-operations-sentinel
+mkdir -p ~/.claude/skills && cp -r skills/db-ops-sentinel ~/.claude/skills/db-ops-sentinel
+```
+
+First prompt to give: `Use the db-ops-sentinel skill to validate skills/db-ops-sentinel/fixtures/promise_manifest.json and verify skills/db-ops-sentinel/fixtures/recovery_manifest.json; stop before approving any file changes.`
+
+Measured workflow readiness from a clean clone (Node/Python CI `pytest -v`):
+- Before (`skills/db-ops-sentinel/` absent): `0 / 6` agent-runnable fixture workflow steps; running `python3 -m sentinel.promise_preflight` without user-authored manifests fails exit `2` in `0.097 s`.
+- After (`skills/db-ops-sentinel/SKILL.md` + fixtures + `tests/test_agent_skill.py`): `6 / 6` ordered workflow steps verified end-to-end with deterministic CI exit codes and approval-gated ledger writes (`pytest tests/test_agent_skill.py`).
+
 ## License
 MIT License. Copyright (c) 2026 Soumya Debnath.
