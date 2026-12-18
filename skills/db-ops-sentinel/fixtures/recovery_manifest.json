@@ -1,0 +1,22 @@
+{
+  "workflow_id": "wf-orders-failover-001",
+  "proposed_by_agent": "sre-remediation-agent",
+  "human_approved": false,
+  "approver": "",
+  "attempt_count": 1,
+  "max_attempts": 3,
+  "stores": [
+    {
+      "store_id": "orders-pg-primary",
+      "engine": "postgresql",
+      "backup_uri": "s3://backups-prod/orders/2026-12-08.dump.zst",
+      "checksum_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "backup_age_hours": 1.5,
+      "max_rpo_hours": 4.0,
+      "restore_rto_seconds": 180,
+      "max_rto_seconds": 300,
+      "elastic_max_concurrency": 4,
+      "restore_verified": true
+    }
+  ]
+}

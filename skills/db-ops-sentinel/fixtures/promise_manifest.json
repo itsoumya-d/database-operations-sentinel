@@ -1,0 +1,17 @@
+{
+  "promise_id": "orders-pg-prod-de",
+  "engine": "postgresql",
+  "environment": "prod",
+  "country": "de",
+  "region": "eu-central-1",
+  "storage_gb": 100,
+  "ha_replicas": 2,
+  "max_rpo_seconds": 1.5,
+  "tls_enabled": true,
+  "encryption_at_rest": true,
+  "fencing_enabled": true,
+  "labels": {
+    "team": "core-platform",
+    "residency": "eu-central"
+  }
+}
