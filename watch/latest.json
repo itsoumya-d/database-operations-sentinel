@@ -1,5 +1,5 @@
 {
-  "updated_on": "2026-12-18",
+  "updated_on": "2026-12-19",
   "countries": {
     "nz": {
       "newest_change_date": "2026-12-10",
@@ -17,7 +17,7 @@
       ]
     },
     "in": {
-      "newest_change_date": "2026-12-18",
+      "newest_change_date": "2026-12-19",
       "changed_sources": [
         "in-certin-70b-incident-6h-and-logs-180d"
       ]
@@ -32,7 +32,7 @@
       ]
     },
     "nl": {
-      "newest_change_date": "2026-12-18",
+      "newest_change_date": "2026-12-19",
       "changed_sources": [
         "nl-avg-art32-security-controls",
         "nl-avg-art33-breach-72h-register",
@@ -48,7 +48,7 @@
       "country": "nz",
       "source_url": "https://www.privacy.org.nz/privacy-principles/5/",
       "sha256": "72c74dba05472eb527749e169206409421e988df422f36ada767af1fa9395f74",
-      "checked_on": "2026-12-18",
+      "checked_on": "2026-12-19",
       "changed_on": "2026-12-10",
       "text_lines": [
         "Office of the Privacy Commissioner | Principle 5 - Storage and security of information",
@@ -234,7 +234,7 @@
       "country": "nz",
       "source_url": "https://www.privacy.org.nz/privacy-principles/9/",
       "sha256": "c4ea3fc8d12ba25c1452b63329bdf70149b7c38cb97bf2e9d9687f4e56b2f4c5",
-      "checked_on": "2026-12-18",
+      "checked_on": "2026-12-19",
       "changed_on": "2026-12-10",
       "text_lines": [
         "Office of the Privacy Commissioner | Principle 9 - Retention of personal information",
@@ -406,7 +406,7 @@
       "country": "nz",
       "source_url": "https://www.privacy.org.nz/privacy-principles/12/",
       "sha256": "3d08bd2cbe847f0eb3e88ef3a96e3fee9dc4b1dc213a47f680c238d9ba6e0243",
-      "checked_on": "2026-12-18",
+      "checked_on": "2026-12-19",
       "changed_on": "2026-12-10",
       "text_lines": [
         "Office of the Privacy Commissioner | Principle 12 - Disclosure outside New Zealand",
@@ -594,7 +594,7 @@
       "country": "nz",
       "source_url": "https://www.ird.govt.nz/managing-my-tax/record-keeping",
       "sha256": "cf6042bf9bd81845fcd66c8111c71f40d5007855620671b99d9878769feacfa4",
-      "checked_on": "2026-12-18",
+      "checked_on": "2026-12-19",
       "changed_on": "2026-12-09",
       "text_lines": [
         "Record keeping",
@@ -1478,7 +1478,7 @@
       "country": "gb",
       "source_url": "https://www.gov.uk/running-a-limited-company/company-and-accounting-records",
       "sha256": "9307232d0b366d2b21923022472c3f83e471bc6cbb62b1b9161fd5492063d71f",
-      "checked_on": "2026-12-18",
+      "checked_on": "2026-12-19",
       "changed_on": null,
       "text_lines": [
         "Running a limited company: your responsibilities: Company and accounting records - GOV.UK",
@@ -1663,7 +1663,7 @@
       "country": "de",
       "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX%3A32016R0679",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "checked_on": "2026-12-18",
+      "checked_on": "2026-12-19",
       "changed_on": "2026-12-16",
       "text_lines": []
     },
@@ -1671,7 +1671,7 @@
       "country": "de",
       "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX%3A32016R0679",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "checked_on": "2026-12-18",
+      "checked_on": "2026-12-19",
       "changed_on": "2026-12-16",
       "text_lines": []
     },
@@ -1679,7 +1679,7 @@
       "country": "de",
       "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX%3A32016R0679",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "checked_on": "2026-12-18",
+      "checked_on": "2026-12-19",
       "changed_on": "2026-12-16",
       "text_lines": []
     },
@@ -1687,7 +1687,7 @@
       "country": "de",
       "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX%3A32016R0679",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "checked_on": "2026-12-18",
+      "checked_on": "2026-12-19",
       "changed_on": "2026-12-16",
       "text_lines": []
     },
@@ -1695,7 +1695,7 @@
       "country": "sg",
       "source_url": "https://www.pdpc.gov.sg/data-protection-obligations",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "checked_on": "2026-12-18",
+      "checked_on": "2026-12-19",
       "changed_on": null,
       "text_lines": []
     },
@@ -1703,7 +1703,7 @@
       "country": "sg",
       "source_url": "https://www.pdpc.gov.sg/organisations/e-services/report-your-organisations-data-breach",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "checked_on": "2026-12-18",
+      "checked_on": "2026-12-19",
       "changed_on": null,
       "text_lines": []
     },
@@ -1711,7 +1711,7 @@
       "country": "sg",
       "source_url": "https://www.pdpc.gov.sg/data-protection-obligations",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "checked_on": "2026-12-18",
+      "checked_on": "2026-12-19",
       "changed_on": null,
       "text_lines": []
     },
@@ -1719,7 +1719,7 @@
       "country": "sg",
       "source_url": "https://www.pdpc.gov.sg/data-protection-obligations",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "checked_on": "2026-12-18",
+      "checked_on": "2026-12-19",
       "changed_on": null,
       "text_lines": []
     },
@@ -1727,7 +1727,7 @@
       "country": "sg",
       "source_url": "https://www.iras.gov.sg/taxes/corporate-income-tax/basics-of-corporate-income-tax/record-keeping-requirements",
       "sha256": "0a67e8ba9afb81e8762ae4700ece93b91932e5e309ccb92f97f44cb408d67f73",
-      "checked_on": "2026-12-18",
+      "checked_on": "2026-12-19",
       "changed_on": "2026-12-18",
       "text_lines": [
         "IRAS | Record Keeping Requirements",
@@ -2813,9 +2813,9 @@
     "in-certin-70b-incident-6h-and-logs-180d": {
       "country": "in",
       "source_url": "https://www.cert-in.org.in/Directions70B.jsp",
-      "sha256": "78d12a67cd995eefb790c65634b38ade332b427fc331e7095c30853f6c7343de",
-      "checked_on": "2026-12-18",
-      "changed_on": "2026-12-18",
+      "sha256": "d8363a673db69f310d07197bd043037df4d315fbe4fb6d7fd44e6960306d2713",
+      "checked_on": "2026-12-19",
+      "changed_on": "2026-12-19",
       "text_lines": [
         "Cert-In - Directions70B",
         "Accessibility Options |",
@@ -2880,14 +2880,14 @@
         "Website Policies |",
         "Terms of Use |",
         "Help",
-        "Last Updated On December 18, 2026"
+        "Last Updated On December 19, 2026"
       ]
     },
     "in-rbi-payment-data-storage": {
       "country": "in",
       "source_url": "https://www.rbi.org.in/commonman/English/scripts/FAQs.aspx?Id=2995",
       "sha256": "1e5d5f8824f9bc454c5c64f0965e6a3c846deba40c0abfc3dfbd99b8e24844fc",
-      "checked_on": "2026-12-18",
+      "checked_on": "2026-12-19",
       "changed_on": null,
       "text_lines": [
         "Reserve Bank of India",
@@ -3047,65 +3047,65 @@
       "country": "nl",
       "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX%3A32016R0679",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "checked_on": "2026-12-18",
+      "checked_on": "2026-12-19",
       "changed_on": "2026-12-16",
       "text_lines": []
     },
     "nl-avg-art33-breach-72h-register": {
       "country": "nl",
       "source_url": "https://www.autoriteitpersoonsgegevens.nl/en/themes/security/data-breaches/data-breach-this-is-what-you-have-to-do",
-      "sha256": "cd0e8a75b9282cda9a836e4683ccfd1d2d04322659ca8ef9e6f27e4549c67489",
-      "checked_on": "2026-12-18",
-      "changed_on": "2026-12-18",
+      "sha256": "8e82c31a25e0075ceb75a88b62ad79479a8a1fa8d89bc4c2ba45d7c26f4ce12b",
+      "checked_on": "2026-12-19",
+      "changed_on": "2026-12-19",
       "text_lines": [
         "Met deze test controleren we of u een mens bent. Hiermee voorkomen we ongeoorloofd gebruik van deze dienst.",
         "Audio is not supported in your browser.",
         "Welke code ziet u hier?",
         "submit",
-        "Uw support ID is: 14976899261715237865."
+        "Uw support ID is: 14976899261735023225."
       ]
     },
     "nl-avg-art5-storage-limitation": {
       "country": "nl",
       "source_url": "https://www.autoriteitpersoonsgegevens.nl/en/themes/basic-gdpr/gdpr-basics/the-gdpr-in-brief",
-      "sha256": "cc13718956b7a34fbddb6b5d531aa799dff075d0847df26c45963219ef69d947",
-      "checked_on": "2026-12-18",
-      "changed_on": "2026-12-18",
+      "sha256": "8fcc367f4e0c614e942c9bc2b31b80513fa53469b3aeea38a9860d917891b04d",
+      "checked_on": "2026-12-19",
+      "changed_on": "2026-12-19",
       "text_lines": [
         "Met deze test controleren we of u een mens bent. Hiermee voorkomen we ongeoorloofd gebruik van deze dienst.",
         "Audio is not supported in your browser.",
         "Welke code ziet u hier?",
         "submit",
-        "Uw support ID is: 14976899261713536028."
+        "Uw support ID is: 8753794634001807068 ."
       ]
     },
     "nl-avg-ch5-third-country-transfers": {
       "country": "nl",
       "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX%3A32016R0679",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "checked_on": "2026-12-18",
+      "checked_on": "2026-12-19",
       "changed_on": "2026-12-16",
       "text_lines": []
     },
     "nl-avg-art35-dpia-precheck": {
       "country": "nl",
       "source_url": "https://www.autoriteitpersoonsgegevens.nl/en/themes/basic-gdpr/gdpr-in-practice/data-protection-impact-assessment-dpia",
-      "sha256": "80c72659beca87198b0479e1f2660f5615980bbeaff5a823371f66453c096a6a",
-      "checked_on": "2026-12-18",
-      "changed_on": "2026-12-18",
+      "sha256": "8dd867346c4bf91cdbc77ddcf2ec4083a1c770b549378ba249439df6a1b49302",
+      "checked_on": "2026-12-19",
+      "changed_on": "2026-12-19",
       "text_lines": [
         "Met deze test controleren we of u een mens bent. Hiermee voorkomen we ongeoorloofd gebruik van deze dienst.",
         "Audio is not supported in your browser.",
         "Welke code ziet u hier?",
         "submit",
-        "Uw support ID is: 8753794633979300879 ."
+        "Uw support ID is: 8753794633999301935 ."
       ]
     },
     "nl-awr-tax-record-keeping": {
       "country": "nl",
       "source_url": "https://business.gov.nl/regulations/keeping-business-records/",
       "sha256": "4d0cbee645d2ce0807c51d80969ab5f32e864ba3ba0d74fa48ade3fb1a54c6ac",
-      "checked_on": "2026-12-18",
+      "checked_on": "2026-12-19",
       "changed_on": "2026-12-16",
       "text_lines": [
         "Keeping business records | Business.gov.nl",
