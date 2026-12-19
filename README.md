@@ -483,5 +483,15 @@ Measured workflow readiness from a clean clone (Node/Python CI `pytest -v`):
 - Before (`skills/db-ops-sentinel/` absent): `0 / 6` agent-runnable fixture workflow steps; running `python3 -m sentinel.promise_preflight` without user-authored manifests fails exit `2` in `0.097 s`.
 - After (`skills/db-ops-sentinel/SKILL.md` + fixtures + `tests/test_agent_skill.py`): `6 / 6` ordered workflow steps verified end-to-end with deterministic CI exit codes and approval-gated ledger writes (`pytest tests/test_agent_skill.py`).
 
+## Hybrid RAG Retrieval & Security Gate (`sentinel/rag_retrieval_gate.py`)
+
+`evaluate_rag_pipeline(...)` applies tenant/ACL filtering, prompt-injection screening, deterministic reciprocal-rank fusion (RRF) over lexical and tag rankings, and optional `retriever_probe` latency SLA gating with zero external runtime dependencies.
+
+```bash
+python3 -m sentinel.rag_retrieval_gate && pytest tests/test_rag_retrieval_gate.py -v
+```
+
+Measured on the 12-case fixed evaluation suite: naive keyword retrieval scores **4 / 12** -> `evaluate_rag_pipeline` scores **12 / 12** (`7 / 7` tests passing). Limits: lexical/tag scoring and in-memory filtering only; does not call live vector databases or embedding APIs.
+
 ## License
 MIT License. Copyright (c) 2026 Soumya Debnath.
