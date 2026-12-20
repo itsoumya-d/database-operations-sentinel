@@ -121,6 +121,17 @@ from .efms_control_gate import (
     SensorPointReading,
     evaluate_efms_suite,
 )
+from .tenant_scope_gate import (
+    DirectoryProbe,
+    PrincipalIdentity,
+    ResourceRequest,
+    RolePolicy,
+    ScopeDecision,
+    TenantScopeError,
+    TenantScopeEvalSummary,
+    evaluate_tenant_access,
+    evaluate_tenant_scope_suite,
+)
 
 __version__ = "0.1.0"
 __all__ = [
@@ -219,4 +230,13 @@ __all__ = [
     "EfmsEvalSummary",
     "SensorPointReading",
     "evaluate_efms_suite",
+    "DirectoryProbe",
+    "PrincipalIdentity",
+    "ResourceRequest",
+    "RolePolicy",
+    "ScopeDecision",
+    "TenantScopeError",
+    "TenantScopeEvalSummary",
+    "evaluate_tenant_access",
+    "evaluate_tenant_scope_suite",
 ]

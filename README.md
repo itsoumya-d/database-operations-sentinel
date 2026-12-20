@@ -493,5 +493,23 @@ python3 -m sentinel.rag_retrieval_gate && pytest tests/test_rag_retrieval_gate.p
 
 Measured on the 12-case fixed evaluation suite: naive keyword retrieval scores **4 / 12** -> `evaluate_rag_pipeline` scores **12 / 12** (`7 / 7` tests passing). Limits: lexical/tag scoring and in-memory filtering only; does not call live vector databases or embedding APIs.
 
+## External Organization & Scope Isolation Gate
+
+After this, internal ops tools and partner portals can enforce deny-by-default tenant isolation across organizations, verified SSO state, roles, and explicit scopes with `evaluate_tenant_access` (`sentinel/tenant_scope_gate.py`) in one command while redacting secret tokens in audit logs.
+
+```python
+from sentinel import PrincipalIdentity, ResourceRequest, RolePolicy, evaluate_tenant_access
+
+policies = {"vendor_operator": RolePolicy("vendor_operator", ("intake:write", "batch:read"))}
+principal = PrincipalIdentity("usr-1", "org-alpha", "vendor_operator", ("intake:write",), sso_verified=True)
+decision = evaluate_tenant_access(principal, ResourceRequest("org-alpha", "intake_batch", "b-7", "intake:write"), policies)
+print(decision.allowed, decision.reason)
+```
+
+Measured with `python3 -m sentinel.tenant_scope_gate --eval` and `pytest tests/test_tenant_scope_gate.py -v`: naive authenticated-user baseline catches **0 / 6 refusals** -> `evaluate_tenant_access` catches **6 / 6 refusals** (cross-org access, unverified SSO, missing scope, unknown role, wildcard scope, revoked directory membership) while allowing **2 / 2** valid scoped requests (`7 / 7` tests in `0.04s`).
+
+### Limits
+- Validates principal claims, role policy maps, and optional injected `DirectoryProbe` callbacks in memory rather than authenticating live WorkOS/OIDC JWTs or enforcing SQL row-level security directly inside unit tests.
+
 ## License
 MIT License. Copyright (c) 2026 Soumya Debnath.
