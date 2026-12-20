@@ -511,5 +511,10 @@ Measured with `python3 -m sentinel.tenant_scope_gate --eval` and `pytest tests/t
 ### Limits
 - Validates principal claims, role policy maps, and optional injected `DirectoryProbe` callbacks in memory rather than authenticating live WorkOS/OIDC JWTs or enforcing SQL row-level security directly inside unit tests.
 
+## Cross-Repo Runbook Gate (`aeo_geo`)
+
+`integrations/aeo_geo/adapter.py` calls [`aeo_geo`](https://github.com/itsoumya-d/aeo_geo)'s public `POST /api/crawl-site` contract (or reads a matching fixture JSON) and runs the crawled runbooks through `sentinel.rag_retrieval_gate` to block cross-tenant, missing-scope, and prompt-injection pages before ranking.
+Run end to end from a clean clone (`0` automated bridge before -> `1` command after, exit `0` when SLA holds): `python3 integrations/aeo_geo/example.py`.
+
 ## License
 MIT License. Copyright (c) 2026 Soumya Debnath.
