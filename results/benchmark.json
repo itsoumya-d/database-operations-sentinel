@@ -1,0 +1,142 @@
+{
+  "total_cases": 12,
+  "naive_baseline_passed": 6,
+  "sentinel_passed": 12,
+  "controls_checked_pct": 100.0,
+  "p50_latency_ms": 0.0049,
+  "p95_latency_ms": 0.329,
+  "scenarios": [
+    {
+      "scenario_id": "pg-steady-state",
+      "engine": "postgresql",
+      "expected": "NONE_STEADY_STATE",
+      "naive_baseline": "NONE_STEADY_STATE",
+      "naive_match": true,
+      "sentinel_decision": "NONE_STEADY_STATE",
+      "sentinel_target": null,
+      "sentinel_match": true,
+      "latency_ms": 0.329
+    },
+    {
+      "scenario_id": "mssql-promote-lowest-lag",
+      "engine": "sql_server",
+      "expected": "PROMOTE_REPLICA",
+      "naive_baseline": "PROMOTE_REPLICA",
+      "naive_match": true,
+      "sentinel_decision": "PROMOTE_REPLICA",
+      "sentinel_target": "ms-r2",
+      "sentinel_match": true,
+      "latency_ms": 0.0175
+    },
+    {
+      "scenario_id": "pg-split-brain-quorum-block",
+      "engine": "postgresql",
+      "expected": "BLOCKED_INSUFFICIENT_QUORUM",
+      "naive_baseline": "BLOCKED_INSUFFICIENT_QUORUM",
+      "naive_match": true,
+      "sentinel_decision": "BLOCKED_INSUFFICIENT_QUORUM",
+      "sentinel_target": null,
+      "sentinel_match": true,
+      "latency_ms": 0.0063
+    },
+    {
+      "scenario_id": "az-primary-conn-saturation",
+      "engine": "azure_sql",
+      "expected": "DEGRADED_MANUAL_REVIEW_REQUIRED",
+      "naive_baseline": "NONE_STEADY_STATE",
+      "naive_match": false,
+      "sentinel_decision": "DEGRADED_MANUAL_REVIEW_REQUIRED",
+      "sentinel_target": null,
+      "sentinel_match": true,
+      "latency_ms": 0.0068
+    },
+    {
+      "scenario_id": "pg-tx-log-exhaustion",
+      "engine": "postgresql",
+      "expected": "DEGRADED_MANUAL_REVIEW_REQUIRED",
+      "naive_baseline": "NONE_STEADY_STATE",
+      "naive_match": false,
+      "sentinel_decision": "DEGRADED_MANUAL_REVIEW_REQUIRED",
+      "sentinel_target": null,
+      "sentinel_match": true,
+      "latency_ms": 0.0044
+    },
+    {
+      "scenario_id": "mssql-deadlock-storm",
+      "engine": "sql_server",
+      "expected": "DEGRADED_MANUAL_REVIEW_REQUIRED",
+      "naive_baseline": "NONE_STEADY_STATE",
+      "naive_match": false,
+      "sentinel_decision": "DEGRADED_MANUAL_REVIEW_REQUIRED",
+      "sentinel_target": null,
+      "sentinel_match": true,
+      "latency_ms": 0.0034
+    },
+    {
+      "scenario_id": "pg-lag-slo-breach",
+      "engine": "postgresql",
+      "expected": "BLOCKED_REPLICA_LAG_EXCEEDED",
+      "naive_baseline": "PROMOTE_REPLICA",
+      "naive_match": false,
+      "sentinel_decision": "BLOCKED_REPLICA_LAG_EXCEEDED",
+      "sentinel_target": null,
+      "sentinel_match": true,
+      "latency_ms": 0.0052
+    },
+    {
+      "scenario_id": "az-async-rpo-block",
+      "engine": "azure_sql",
+      "expected": "BLOCKED_REPLICA_LAG_EXCEEDED",
+      "naive_baseline": "PROMOTE_REPLICA",
+      "naive_match": false,
+      "sentinel_decision": "BLOCKED_REPLICA_LAG_EXCEEDED",
+      "sentinel_target": null,
+      "sentinel_match": true,
+      "latency_ms": 0.0044
+    },
+    {
+      "scenario_id": "pg-tie-break-cache-hit",
+      "engine": "postgresql",
+      "expected": "PROMOTE_REPLICA",
+      "naive_baseline": "PROMOTE_REPLICA",
+      "naive_match": true,
+      "sentinel_decision": "PROMOTE_REPLICA",
+      "sentinel_target": "pg-r2",
+      "sentinel_match": true,
+      "latency_ms": 0.0049
+    },
+    {
+      "scenario_id": "mssql-strict-quorum-block",
+      "engine": "sql_server",
+      "expected": "BLOCKED_INSUFFICIENT_QUORUM",
+      "naive_baseline": "PROMOTE_REPLICA",
+      "naive_match": false,
+      "sentinel_decision": "BLOCKED_INSUFFICIENT_QUORUM",
+      "sentinel_target": null,
+      "sentinel_match": true,
+      "latency_ms": 0.0031
+    },
+    {
+      "scenario_id": "pg-boundary-exact-lag-ok",
+      "engine": "postgresql",
+      "expected": "PROMOTE_REPLICA",
+      "naive_baseline": "PROMOTE_REPLICA",
+      "naive_match": true,
+      "sentinel_decision": "PROMOTE_REPLICA",
+      "sentinel_target": "pg-r1",
+      "sentinel_match": true,
+      "latency_ms": 0.0037
+    },
+    {
+      "scenario_id": "az-mixed-healthy-steady",
+      "engine": "azure_sql",
+      "expected": "NONE_STEADY_STATE",
+      "naive_baseline": "NONE_STEADY_STATE",
+      "naive_match": true,
+      "sentinel_decision": "NONE_STEADY_STATE",
+      "sentinel_target": null,
+      "sentinel_match": true,
+      "latency_ms": 0.0025
+    }
+  ]
+}

@@ -516,5 +516,15 @@ Measured with `python3 -m sentinel.tenant_scope_gate --eval` and `pytest tests/t
 `integrations/aeo_geo/adapter.py` calls [`aeo_geo`](https://github.com/itsoumya-d/aeo_geo)'s public `POST /api/crawl-site` contract (or reads a matching fixture JSON) and runs the crawled runbooks through `sentinel.rag_retrieval_gate` to block cross-tenant, missing-scope, and prompt-injection pages before ranking.
 Run end to end from a clean clone (`0` automated bridge before -> `1` command after, exit `0` when SLA holds): `python3 integrations/aeo_geo/example.py`.
 
+## Measured Failover Benchmark (`bench/run_benchmark.py`)
+
+`python3 -m bench.run_benchmark --out-dir results` compares a naive primary-up/promote-first-alive baseline against `FailoverEvaluator` across 12 PostgreSQL, SQL Server, and Azure SQL scenarios (writing machine-readable outputs to `results/benchmark.json` and `results/latest.md`).
+
+| Metric | Naive Baseline | FailoverEvaluator |
+| --- | --- | --- |
+| Failover & safety controls passed | 6 / 12 | 12 / 12 (100.0%) |
+| Median decision latency (p50) | - | 0.0049 ms |
+| p95 decision latency | - | 0.3290 ms |
+
 ## License
 MIT License. Copyright (c) 2026 Soumya Debnath.
