@@ -1,0 +1,36 @@
+{
+  "country": "nl",
+  "date": "2026-12-21",
+  "changes": [
+    {
+      "id": "nl-avg-art33-breach-72h-register",
+      "url": "https://www.autoriteitpersoonsgegevens.nl/en/themes/security/data-breaches/data-breach-this-is-what-you-have-to-do",
+      "old_hash": "9aa1e43ede1aae11f3725717ad19d34d52eb2a6bb2759c8542f9b620979f6e9d",
+      "new_hash": "0c79211a9e3dd54bd8b55f8693d2fe537247ec41b395a8d5100af6dd7cfda2c1",
+      "changed_lines": [
+        "-Uw support ID is: 8753794634029254728 .",
+        "+Uw support ID is: 14976899261762542607."
+      ]
+    },
+    {
+      "id": "nl-avg-art5-storage-limitation",
+      "url": "https://www.autoriteitpersoonsgegevens.nl/en/themes/basic-gdpr/gdpr-basics/the-gdpr-in-brief",
+      "old_hash": "c4e110f8ddc4b28fa86372591a3b1ab07618fcba3a7bd15d4278759fa5156990",
+      "new_hash": "8fed263f9085ad1c773af88985652aead5e0899c5416372193c56514b8000cad",
+      "changed_lines": [
+        "-Uw support ID is: 14976899261761201789.",
+        "+Uw support ID is: 14976899261759124474."
+      ]
+    },
+    {
+      "id": "nl-avg-art35-dpia-precheck",
+      "url": "https://www.autoriteitpersoonsgegevens.nl/en/themes/basic-gdpr/gdpr-in-practice/data-protection-impact-assessment-dpia",
+      "old_hash": "cd22a20983cf01dbb7853f6d75d129cf9dc8324c1bd56e4ae80974a8d2e6dfb8",
+      "new_hash": "19fe303a1d86c67ae2bbe16e298e129971d23a68899063f0542add56cdbea354",
+      "changed_lines": [
+        "-Uw support ID is: 8753794634015349086 .",
+        "+Uw support ID is: 8753794634049742105 ."
+      ]
+    }
+  ]
+}

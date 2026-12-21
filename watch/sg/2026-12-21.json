@@ -1,0 +1,16 @@
+{
+  "country": "sg",
+  "date": "2026-12-21",
+  "changes": [
+    {
+      "id": "sg-iras-tax-record-keeping",
+      "url": "https://www.iras.gov.sg/taxes/corporate-income-tax/basics-of-corporate-income-tax/record-keeping-requirements",
+      "old_hash": "0a67e8ba9afb81e8762ae4700ece93b91932e5e309ccb92f97f44cb408d67f73",
+      "new_hash": "88f83fb1500088abf09d2eeb76b2f5d584e39713d0be0ea59bf03fb66950693b",
+      "changed_lines": [
+        "-Overview of GST e-Filing Process",
+        "+Overview of GST Filing Process"
+      ]
+    }
+  ]
+}
