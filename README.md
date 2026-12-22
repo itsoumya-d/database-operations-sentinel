@@ -96,6 +96,11 @@ print(format_health_report_markdown(report))
 - **Diagnostics Reporting**: Structured JSON and Markdown serialization for integration with PagerDuty, Alertmanager, or SRE dashboards.
 - **Fencing Token & Lease Governance**: Monotonic write lease tokens with quorum consensus verification preventing split-brain writes during failover.
 
+## `surface-karya` Integration
+
+`integrations/surface-karya/` consumes public JSON verification verdicts from [`surface-karya`](https://github.com/itsoumya-d/surface-karya) (CLI stdout or fixtures — zero copied code), blocks unverified agent payloads (`BLOCKED_UNVERIFIED_AGENT_PAYLOAD`), and passes verified cluster proposals to `FailoverEvaluator`.
+Run end to end: `python3 integrations/surface-karya/example.py` (tested by `pytest tests/test_surface_karya_integration.py`).
+
 ## Fencing Token Coordinator
 
 To eliminate split-brain write conflicts when a partitioned primary recovers after failover, `FencingLeaseCoordinator` issues strictly increasing monotonic lease tokens:
