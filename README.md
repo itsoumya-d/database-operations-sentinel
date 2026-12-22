@@ -526,5 +526,19 @@ Run end to end from a clean clone (`0` automated bridge before -> `1` command af
 | Median decision latency (p50) | - | 0.0049 ms |
 | p95 decision latency | - | 0.3290 ms |
 
+## CUJ / SLI / SLO Onboarding & Alert-Noise Triage (`sentinel/cuj_slo_monitor.py`)
+
+`onboard_cuj_monitors(...)` and `triage_alert_stream(...)` enforce explicit telemetry units (`pct`, `ms`, `s`), fail-closed `telemetry_fetcher` handling, SLO/latency/time-to-detection (TTD) onboarding gates, and deterministic alert deduplication by `(cuj_id, signal_name)` while rejecting unredacted secret patterns.
+
+```bash
+python3 -m sentinel.cuj_slo_monitor && pytest tests/test_cuj_slo_monitor.py -v
+```
+
+Measured with `python3 -m sentinel.cuj_slo_monitor` and `pytest tests/test_cuj_slo_monitor.py -v`:
+- Wrong or unit-less bad inputs refused before -> after: `0 / 12` (`baseline_refused: 0`) -> `12 / 12` (`guarded_refused: 12`, `6 / 6` pytest tests passing in `0.08s`).
+
+### Limits
+- Validates CUJ onboarding contracts, explicit telemetry units, and injected probe callbacks in memory without querying live Prometheus, Datadog, or PagerDuty APIs.
+
 ## License
 MIT License. Copyright (c) 2026 Soumya Debnath.
