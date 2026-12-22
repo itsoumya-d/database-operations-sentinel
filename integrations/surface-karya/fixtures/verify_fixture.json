@@ -1,0 +1,72 @@
+{
+  "proposals": [
+    {
+      "cluster_id": "pg-eu-west-steady",
+      "engine": "postgresql",
+      "primary": {
+        "node_id": "pg-primary-01",
+        "engine": "postgresql",
+        "role": "primary",
+        "is_alive": true,
+        "sync_state": "synchronized",
+        "connection_utilization_pct": 42.0,
+        "transaction_log_used_pct": 28.0
+      },
+      "replicas": [
+        {
+          "node_id": "pg-standby-01",
+          "engine": "postgresql",
+          "role": "standby",
+          "is_alive": true,
+          "sync_state": "synchronized",
+          "replication_lag_seconds": 0.05
+        }
+      ],
+      "verification": {
+        "passed": true,
+        "score": 100,
+        "violations": []
+      }
+    },
+    {
+      "cluster_id": "pg-eu-west-promote",
+      "engine": "postgresql",
+      "primary": null,
+      "replicas": [
+        {
+          "node_id": "pg-standby-02",
+          "engine": "postgresql",
+          "role": "standby",
+          "is_alive": true,
+          "sync_state": "synchronized",
+          "replication_lag_seconds": 0.03
+        }
+      ],
+      "verification": {
+        "passed": true,
+        "score": 96,
+        "violations": []
+      }
+    },
+    {
+      "cluster_id": "pg-eu-west-unverified",
+      "engine": "postgresql",
+      "primary": null,
+      "replicas": [
+        {
+          "node_id": "pg-standby-03",
+          "engine": "postgresql",
+          "role": "standby",
+          "is_alive": true,
+          "sync_state": "synchronized",
+          "replication_lag_seconds": 0.02
+        }
+      ],
+      "verification": {
+        "passed": false,
+        "score": 20,
+        "violations": ["props_security", "confidence_score"]
+      }
+    }
+  ]
+}
