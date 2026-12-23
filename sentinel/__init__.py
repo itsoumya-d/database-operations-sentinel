@@ -147,6 +147,16 @@ from .cuj_slo_monitor import (
     onboard_cuj_monitors,
     triage_alert_stream,
 )
+from .fleet_reconciler import (
+    ClusterReconcileReport,
+    ClusterTarget,
+    FleetDependencyError,
+    FleetReconcilerError,
+    NodeState,
+    ReconcileAction,
+    evaluate_fleet_reconciler_suite,
+    reconcile_cluster_fleet,
+)
 
 __version__ = "0.1.0"
 __all__ = [
@@ -266,4 +276,12 @@ __all__ = [
     "evaluate_cuj_slo_suite",
     "onboard_cuj_monitors",
     "triage_alert_stream",
+    "ClusterReconcileReport",
+    "ClusterTarget",
+    "FleetDependencyError",
+    "FleetReconcilerError",
+    "NodeState",
+    "ReconcileAction",
+    "evaluate_fleet_reconciler_suite",
+    "reconcile_cluster_fleet",
 ]
