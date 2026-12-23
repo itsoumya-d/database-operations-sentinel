@@ -1,0 +1,23 @@
+{
+  "country": "sg",
+  "date": "2026-12-23",
+  "changes": [
+    {
+      "id": "sg-iras-tax-record-keeping",
+      "url": "https://www.iras.gov.sg/taxes/corporate-income-tax/basics-of-corporate-income-tax/record-keeping-requirements",
+      "old_hash": "88f83fb1500088abf09d2eeb76b2f5d584e39713d0be0ea59bf03fb66950693b",
+      "new_hash": "48d18e2f750ef3231b7250ea7c27d2a379e9c30fb06cd8d78064fd2bc3061ffe",
+      "changed_lines": [
+        "+Buying from a GST-registered business",
+        "+Buying goods from overseas",
+        "+Purchasing Remote Services from Overseas Service Providers",
+        "+Checking if a business is GST-registered",
+        "-Buying from a GST-registered business",
+        "-Consumers Importing Goods into Singapore",
+        "-Purchasing Remote Services from Overseas Service Providers",
+        "-GST on Imported Low-Value Goods",
+        "-Checking if a business is GST-registered"
+      ]
+    }
+  ]
+}
