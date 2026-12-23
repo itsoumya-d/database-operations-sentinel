@@ -545,5 +545,19 @@ Measured with `python3 -m sentinel.cuj_slo_monitor` and `pytest tests/test_cuj_s
 ### Limits
 - Validates CUJ onboarding contracts, explicit telemetry units, and injected probe callbacks in memory without querying live Prometheus, Datadog, or PagerDuty APIs.
 
+## Hybrid Fleet Reconciliation & Bounded Rollout Gate (`sentinel/fleet_reconciler.py`)
+
+After this, platform engineers can validate, reconcile, and safely roll out desired state across AWS and on-prem edge server fleets with `python3 -m sentinel.fleet_reconciler --eval`.
+
+```bash
+python3 -m sentinel.fleet_reconciler --eval && pytest tests/test_fleet_reconciler.py -v
+```
+
+Measured with `python3 -m sentinel.fleet_reconciler --eval` and `pytest tests/test_fleet_reconciler.py -v`:
+- Silent, clock-skewed, malformed, and burst-queue failure cases handled before -> after: `0 / 8` (`baseline_handled: 0`) -> `8 / 8` (`reconciler_handled: 8`, `unverified_rollouts_passed: 0`).
+
+### Limits
+- Evaluates cluster inventory snapshots and injected `inventory_probe` callbacks in memory; does not connect to live AWS APIs, Kubernetes controllers, or remote host agents.
+
 ## License
 MIT License. Copyright (c) 2026 Soumya Debnath.
