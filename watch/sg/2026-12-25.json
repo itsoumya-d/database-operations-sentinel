@@ -1,0 +1,22 @@
+{
+  "country": "sg",
+  "date": "2026-12-25",
+  "changes": [
+    {
+      "id": "sg-iras-tax-record-keeping",
+      "url": "https://www.iras.gov.sg/taxes/corporate-income-tax/basics-of-corporate-income-tax/record-keeping-requirements",
+      "old_hash": "c620c23acc8935f28b31866a1df303968979c2df6e2c22454d762df0a4d98ed8",
+      "new_hash": "58456168ca2a3c4b5ae41be092d654e813fbc44ab95e129f758a54f3f0f8d9d9",
+      "changed_lines": [
+        "+Manage Tax Agent Authorisation",
+        "-Manage Tax Agent Authorisation",
+        "-Apply for EIS Cash Payout",
+        "+Apply/ View EIS Cash Payout",
+        "-Submit EIS Enhanced Deduction/ Allowance Records",
+        "-View EIS Cash Payout Application Status",
+        "-View EIS Notices/ Letters",
+        "+View EIS Notices"
+      ]
+    }
+  ]
+}
