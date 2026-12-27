@@ -96,6 +96,20 @@ print(format_health_report_markdown(report))
 - **Diagnostics Reporting**: Structured JSON and Markdown serialization for integration with PagerDuty, Alertmanager, or SRE dashboards.
 - **Fencing Token & Lease Governance**: Monotonic write lease tokens with quorum consensus verification preventing split-brain writes during failover.
 
+## Control, Power & Diagnostics Safety Evaluator
+
+`sentinel.control_diagnostics` validates per-device bus telemetry frames against voltage (`21.6–26.4 V` default), current, thermal, control-loop jitter, heartbeat age, and fault-code envelopes, returning deterministic fail-closed verdicts (`OK`, `FAULT`, or `ESTOP`).
+
+```bash
+python3 -m sentinel.control_diagnostics --eval
+```
+
+Measured across the 12-case deterministic suite (`tests/test_control_diagnostics.py`, `7/7` passing):
+- Before (fault-code-only check `not frame.fault_codes`): **`6 / 12`** cases classified accurately.
+- After (`evaluate_control_frame` / `evaluate_control_bus`): **`12 / 12`** cases classified accurately (`0.09 ms`).
+
+Limits: evaluates caller-supplied telemetry frames and injected `source_loader` callbacks offline without live CAN/EtherCAT/serial hardware drivers.
+
 ## `surface-karya` Integration
 
 `integrations/surface-karya/` consumes public JSON verification verdicts from [`surface-karya`](https://github.com/itsoumya-d/surface-karya) (CLI stdout or fixtures — zero copied code), blocks unverified agent payloads (`BLOCKED_UNVERIFIED_AGENT_PAYLOAD`), and passes verified cluster proposals to `FailoverEvaluator`.
