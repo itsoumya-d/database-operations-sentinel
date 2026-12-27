@@ -1,0 +1,386 @@
+{
+  "unit": "evaluate_verified_proposals",
+  "source": "integrations/surface-karya/adapter.py:evaluate_verified_proposals",
+  "cases": [
+    {
+      "name": "steady_state_healthy_primary",
+      "args": [
+        [
+          {
+            "cluster_id": "pg-prod-1",
+            "verification": {
+              "passed": true,
+              "score": 96
+            },
+            "primary": {
+              "node_id": "p1",
+              "role": "primary",
+              "connection_utilization_pct": 42.0
+            },
+            "replicas": [
+              {
+                "node_id": "r1",
+                "role": "standby",
+                "replication_lag_seconds": 0.1
+              }
+            ]
+          }
+        ]
+      ],
+      "expected": [
+        {
+          "cluster_id": "pg-prod-1",
+          "verified": true,
+          "score": 96.0,
+          "recommendation": "NONE_STEADY_STATE",
+          "recommended_target_node_id": null,
+          "violations": []
+        }
+      ]
+    },
+    {
+      "name": "blocked_unverified_payload",
+      "args": [
+        [
+          {
+            "cluster_id": "pg-prod-2",
+            "verification": {
+              "passed": false,
+              "score": 45,
+              "violations": [
+                "missing_header"
+              ]
+            },
+            "primary": {
+              "node_id": "p1",
+              "role": "primary"
+            }
+          }
+        ]
+      ],
+      "expected": [
+        {
+          "cluster_id": "pg-prod-2",
+          "verified": false,
+          "score": 45.0,
+          "recommendation": "BLOCKED_UNVERIFIED_AGENT_PAYLOAD",
+          "recommended_target_node_id": null,
+          "violations": [
+            "missing_header"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "promote_lowest_lag_replica",
+      "args": [
+        [
+          {
+            "cluster_id": "pg-failover",
+            "verification": {
+              "passed": true,
+              "score": 92.5
+            },
+            "primary": null,
+            "replicas": [
+              {
+                "node_id": "r-slow",
+                "role": "replica",
+                "replication_lag_seconds": 2.4
+              },
+              {
+                "node_id": "r-fast",
+                "role": "standby",
+                "replication_lag_seconds": 0.2
+              }
+            ]
+          }
+        ]
+      ],
+      "expected": [
+        {
+          "cluster_id": "pg-failover",
+          "verified": true,
+          "score": 92.5,
+          "recommendation": "PROMOTE_REPLICA",
+          "recommended_target_node_id": "r-fast",
+          "violations": []
+        }
+      ]
+    },
+    {
+      "name": "degraded_manual_review_on_primary_saturation",
+      "args": [
+        [
+          {
+            "cluster_id": "mssql-sat",
+            "engine": "sql_server",
+            "verification": {
+              "passed": true,
+              "score": 88
+            },
+            "primary": {
+              "node_id": "p1",
+              "role": "primary",
+              "engine": "sql_server",
+              "connection_utilization_pct": 91.0
+            },
+            "replicas": [
+              {
+                "node_id": "r1",
+                "role": "standby",
+                "engine": "sql_server"
+              }
+            ]
+          }
+        ]
+      ],
+      "expected": [
+        {
+          "cluster_id": "mssql-sat",
+          "verified": true,
+          "score": 88.0,
+          "recommendation": "DEGRADED_MANUAL_REVIEW_REQUIRED",
+          "recommended_target_node_id": null,
+          "violations": []
+        }
+      ]
+    },
+    {
+      "name": "blocked_insufficient_quorum",
+      "args": [
+        [
+          {
+            "cluster_id": "pg-no-quorum",
+            "verification": {
+              "passed": true,
+              "score": 80
+            },
+            "primary": {
+              "node_id": "p1",
+              "role": "primary",
+              "is_alive": false
+            },
+            "replicas": [
+              {
+                "node_id": "r1",
+                "role": "standby",
+                "is_alive": false
+              }
+            ]
+          }
+        ]
+      ],
+      "expected": [
+        {
+          "cluster_id": "pg-no-quorum",
+          "verified": true,
+          "score": 80.0,
+          "recommendation": "BLOCKED_INSUFFICIENT_QUORUM",
+          "recommended_target_node_id": null,
+          "violations": []
+        }
+      ]
+    },
+    {
+      "name": "blocked_replica_lag_exceeded",
+      "args": [
+        [
+          {
+            "cluster_id": "az-laggy",
+            "engine": "azure_sql",
+            "verification": {
+              "passed": true,
+              "score": 85
+            },
+            "primary": null,
+            "replicas": [
+              {
+                "node_id": "r1",
+                "role": "replica",
+                "engine": "azure_sql",
+                "replication_lag_seconds": 12.0
+              }
+            ]
+          }
+        ]
+      ],
+      "expected": [
+        {
+          "cluster_id": "az-laggy",
+          "verified": true,
+          "score": 85.0,
+          "recommendation": "BLOCKED_REPLICA_LAG_EXCEEDED",
+          "recommended_target_node_id": null,
+          "violations": []
+        }
+      ]
+    },
+    {
+      "name": "empty_records_list",
+      "args": [
+        []
+      ],
+      "error": "SurfaceKaryaAdapterError"
+    },
+    {
+      "name": "zero_score_boundary_unverified",
+      "args": [
+        [
+          {
+            "cluster_id": "zero-score",
+            "verification": {
+              "passed": false,
+              "score": 0,
+              "violations": [
+                "schema_fail"
+              ]
+            }
+          }
+        ]
+      ],
+      "expected": [
+        {
+          "cluster_id": "zero-score",
+          "verified": false,
+          "score": 0.0,
+          "recommendation": "BLOCKED_UNVERIFIED_AGENT_PAYLOAD",
+          "recommended_target_node_id": null,
+          "violations": [
+            "schema_fail"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "limit_exact_lag_and_saturation_boundaries",
+      "args": [
+        [
+          {
+            "cluster_id": "lag-exact-5",
+            "verification": {
+              "passed": true,
+              "score": 100
+            },
+            "primary": null,
+            "replicas": [
+              {
+                "node_id": "r-edge",
+                "role": "standby",
+                "replication_lag_seconds": 5.0
+              }
+            ]
+          },
+          {
+            "cluster_id": "conn-exact-85",
+            "verification": {
+              "passed": true,
+              "score": 100
+            },
+            "primary": {
+              "node_id": "p-edge",
+              "role": "primary",
+              "connection_utilization_pct": 85.0
+            },
+            "replicas": []
+          }
+        ]
+      ],
+      "expected": [
+        {
+          "cluster_id": "lag-exact-5",
+          "verified": true,
+          "score": 100.0,
+          "recommendation": "PROMOTE_REPLICA",
+          "recommended_target_node_id": "r-edge",
+          "violations": []
+        },
+        {
+          "cluster_id": "conn-exact-85",
+          "verified": true,
+          "score": 100.0,
+          "recommendation": "DEGRADED_MANUAL_REVIEW_REQUIRED",
+          "recommended_target_node_id": null,
+          "violations": []
+        }
+      ]
+    },
+    {
+      "name": "negative_async_replica_disqualified",
+      "args": [
+        [
+          {
+            "cluster_id": "async-only",
+            "verification": {
+              "passed": true,
+              "score": 90
+            },
+            "primary": null,
+            "replicas": [
+              {
+                "node_id": "r-async",
+                "role": "replica",
+                "sync_state": "asynchronous",
+                "replication_lag_seconds": 0.05
+              }
+            ]
+          }
+        ]
+      ],
+      "expected": [
+        {
+          "cluster_id": "async-only",
+          "verified": true,
+          "score": 90.0,
+          "recommendation": "BLOCKED_REPLICA_LAG_EXCEEDED",
+          "recommended_target_node_id": null,
+          "violations": []
+        }
+      ]
+    },
+    {
+      "name": "unicode_cluster_and_violation_text",
+      "args": [
+        [
+          {
+            "cluster_id": "clüster-東京",
+            "verification": {
+              "passed": false,
+              "score": 50,
+              "violations": [
+                "café-違反"
+              ]
+            }
+          }
+        ]
+      ],
+      "expected": [
+        {
+          "cluster_id": "clüster-東京",
+          "verified": false,
+          "score": 50.0,
+          "recommendation": "BLOCKED_UNVERIFIED_AGENT_PAYLOAD",
+          "recommended_target_node_id": null,
+          "violations": [
+            "café-違反"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "invalid_score_over_100",
+      "args": [
+        [
+          {
+            "cluster_id": "bad-score",
+            "verification": {
+              "passed": true,
+              "score": 105
+            }
+          }
+        ]
+      ],
+      "error": "SurfaceKaryaAdapterError"
+    }
+  ]
+}
