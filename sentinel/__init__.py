@@ -157,6 +157,15 @@ from .fleet_reconciler import (
     evaluate_fleet_reconciler_suite,
     reconcile_cluster_fleet,
 )
+from .control_diagnostics import (
+    ControlDiagnosticsError,
+    ControlFrame,
+    DeviceDiagnosticResult,
+    DiagnosticLimits,
+    evaluate_control_bus,
+    evaluate_control_diagnostics_suite,
+    evaluate_control_frame,
+)
 
 __version__ = "0.1.0"
 __all__ = [
@@ -284,4 +293,11 @@ __all__ = [
     "ReconcileAction",
     "evaluate_fleet_reconciler_suite",
     "reconcile_cluster_fleet",
+    "ControlDiagnosticsError",
+    "ControlFrame",
+    "DeviceDiagnosticResult",
+    "DiagnosticLimits",
+    "evaluate_control_bus",
+    "evaluate_control_diagnostics_suite",
+    "evaluate_control_frame",
 ]
