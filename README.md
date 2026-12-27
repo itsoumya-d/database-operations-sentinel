@@ -575,3 +575,13 @@ Measured with `python3 -m sentinel.fleet_reconciler --eval` and `pytest tests/te
 
 ## License
 MIT License. Copyright (c) 2026 Soumya Debnath.
+
+## Native core (Rust)
+
+`rust/evaluate_verified_proposals` is the Rust version of `evaluate_verified_proposals` in `integrations/surface-karya/adapter.py`. It blocks unverified agent payloads and evaluates verified failover proposals against quorum, sync-state, saturation, and lag thresholds in safe standard-library Rust.
+
+Why native: It runs without a Python runtime, forbids `unsafe` code, and surfaces contract errors via typed `Result` variants with zero panics.
+
+Run its tests: `cd rust && cargo test --all`
+
+Parity: the Rust code and the original give the same answer on all 12 cases of `fixtures/evaluate_verified_proposals.json`, which `scripts/native_fixtures.py` writes by running the original.
