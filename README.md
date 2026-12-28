@@ -576,6 +576,12 @@ Measured with `python3 -m sentinel.fleet_reconciler --eval` and `pytest tests/te
 ## License
 MIT License. Copyright (c) 2026 Soumya Debnath.
 
+## Compliance Evidence Integration (`certiflow-ai`)
+
+Together, `database-operations-sentinel` and `certiflow-ai` turn SQL Server / Azure SQL failover evaluations into `EvidenceManifestBase` records and verify the returned `LedgerManifest` contract (`integrations/certiflow-ai/adapter.py`) without copying `certiflow-ai` hashing code.
+Run: `python3 integrations/certiflow-ai/example.py` (`pytest tests/test_certiflow_ai_integration.py -v`).
+Measured on the 6-cluster fixture: `0/6` exported before -> `5/6` valid evidence records emitted, `1/6` malformed cluster rejected, `7/7` integration tests passing.
+
 ## Native core (Rust)
 
 `rust/evaluate_verified_proposals` is the Rust version of `evaluate_verified_proposals` in `integrations/surface-karya/adapter.py`. It blocks unverified agent payloads and evaluates verified failover proposals against quorum, sync-state, saturation, and lag thresholds in safe standard-library Rust.
