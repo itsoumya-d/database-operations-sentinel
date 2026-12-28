@@ -1,0 +1,21 @@
+{
+  "country": "sg",
+  "date": "2026-12-28",
+  "changes": [
+    {
+      "id": "sg-iras-tax-record-keeping",
+      "url": "https://www.iras.gov.sg/taxes/corporate-income-tax/basics-of-corporate-income-tax/record-keeping-requirements",
+      "old_hash": "58456168ca2a3c4b5ae41be092d654e813fbc44ab95e129f758a54f3f0f8d9d9",
+      "new_hash": "01dec221ab33b533e9b444b8da2b818e62090c8664a082b37063a2c839f7cf74",
+      "changed_lines": [
+        "-Apply/Manage GIRO Plan",
+        "+Apply/ Reactivate GIRO",
+        "-View GIRO Plan",
+        "+View/ Manage GIRO Plan",
+        "-Progressive Wage Credit Scheme \u2013 Eligibility Search and Breakdown Request",
+        "-Senior Employment Credit, Enabling Employment Credit and CPF Transition Offset \u2013 Eligibility Search and Breakdown Request",
+        "-Uplifting Employment Credit (UEC) - Eligibility Search and Breakdown Request"
+      ]
+    }
+  ]
+}
