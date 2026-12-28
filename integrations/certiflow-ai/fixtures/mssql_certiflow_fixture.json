@@ -1,0 +1,136 @@
+{
+  "framework": "SOC 2",
+  "collected_by": "database-operations-sentinel",
+  "policy": {
+    "max_replication_lag_seconds": 2.0,
+    "max_connection_utilization_pct": 85.0,
+    "max_transaction_log_used_pct": 85.0,
+    "min_healthy_replicas": 1
+  },
+  "clusters": [
+    {
+      "cluster_id": "sql-payroll-steady",
+      "engine": "sql_server",
+      "control_id": "A1.2",
+      "collected_at": "2026-12-28T01:00:00Z",
+      "primary": {
+        "node_id": "sql-p01",
+        "is_alive": true,
+        "user_connections": 400,
+        "max_user_connections": 2000,
+        "log_space_used_pct": 22.0
+      },
+      "replicas": [
+        {
+          "node_id": "sql-s01",
+          "synchronization_state_desc": "SYNCHRONIZED",
+          "connected_state_desc": "CONNECTED",
+          "secondary_lag_seconds": 0.1
+        }
+      ]
+    },
+    {
+      "cluster_id": "sql-payroll-promote",
+      "engine": "sql_server",
+      "control_id": "A1.3",
+      "collected_at": "2026-12-28T01:05:00Z",
+      "primary": null,
+      "replicas": [
+        {
+          "node_id": "sql-s02",
+          "synchronization_state_desc": "SYNCHRONIZED",
+          "connected_state_desc": "CONNECTED",
+          "secondary_lag_seconds": 0.2
+        }
+      ]
+    },
+    {
+      "cluster_id": "azure-sql-lag-blocked",
+      "engine": "azure_sql",
+      "control_id": "A1.3",
+      "collected_at": "2026-12-28T01:10:00Z",
+      "primary": null,
+      "replicas": [
+        {
+          "node_id": "azsql-s01",
+          "synchronization_state_desc": "ASYNCHRONOUS",
+          "connected_state_desc": "CONNECTED",
+          "secondary_lag_seconds": 14.5
+        }
+      ]
+    },
+    {
+      "cluster_id": "sql-no-quorum",
+      "engine": "sql_server",
+      "control_id": "CC7.4",
+      "collected_at": "2026-12-28T01:15:00Z",
+      "primary": null,
+      "replicas": [
+        {
+          "node_id": "sql-s03",
+          "synchronization_state_desc": "NOT SYNCHRONIZING",
+          "connected_state_desc": "DISCONNECTED",
+          "secondary_lag_seconds": 99.0
+        }
+      ]
+    },
+    {
+      "cluster_id": "sql-primary-saturated",
+      "engine": "sql_server",
+      "control_id": "CC7.2",
+      "collected_at": "2026-12-28T01:20:00Z",
+      "primary": {
+        "node_id": "sql-p02",
+        "is_alive": true,
+        "user_connections": 950,
+        "max_user_connections": 1000,
+        "log_space_used_pct": 91.0
+      },
+      "replicas": [
+        {
+          "node_id": "sql-s04",
+          "synchronization_state_desc": "SYNCHRONIZED",
+          "connected_state_desc": "CONNECTED",
+          "secondary_lag_seconds": 0.3
+        }
+      ]
+    },
+    {
+      "cluster_id": "",
+      "engine": "sql_server",
+      "control_id": "CC7.2",
+      "collected_at": "2026-12-28T01:25:00Z",
+      "primary": null,
+      "replicas": []
+    }
+  ],
+  "sample_manifest": {
+    "version": 1,
+    "algorithm": "SHA-256",
+    "root": "1111111111111111111111111111111111111111111111111111111111111111",
+    "size": 5,
+    "generatedAt": "2026-12-28T01:30:00Z",
+    "records": [
+      {
+        "id": "sql-payroll-steady:2026-12-28T01:00:00Z",
+        "recordHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      {
+        "id": "sql-payroll-promote:2026-12-28T01:05:00Z",
+        "recordHash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+      },
+      {
+        "id": "azure-sql-lag-blocked:2026-12-28T01:10:00Z",
+        "recordHash": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+      },
+      {
+        "id": "sql-no-quorum:2026-12-28T01:15:00Z",
+        "recordHash": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+      },
+      {
+        "id": "sql-primary-saturated:2026-12-28T01:20:00Z",
+        "recordHash": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+      }
+    ]
+  }
+}
