@@ -1,0 +1,25 @@
+{
+  "country": "in",
+  "date": "2026-12-30",
+  "changes": [
+    {
+      "id": "in-certin-70b-incident-6h-and-logs-180d",
+      "url": "https://www.cert-in.org.in/Directions70B.jsp",
+      "old_hash": "c47322cc9c1cc909ee6edc8d144f6864d254c5454c01280d420d546251b2923d",
+      "new_hash": "8c4ff69ea755ade32ccfb443d0721e5b50e89d4d804d812bb683ee6515a477a4",
+      "changed_lines": [
+        "-Last Updated On December 29, 2026",
+        "+Last Updated On December 30, 2026"
+      ]
+    },
+    {
+      "id": "in-rbi-payment-data-storage",
+      "url": "https://www.rbi.org.in/commonman/English/scripts/FAQs.aspx?Id=2995",
+      "old_hash": "1e5d5f8824f9bc454c5c64f0965e6a3c846deba40c0abfc3dfbd99b8e24844fc",
+      "new_hash": "cc1601bffb60074ac0dfb7f26e2fb5133f6116dda2fecc3f4095a7dd8aee222a",
+      "changed_lines": [
+        "+NEPALI"
+      ]
+    }
+  ]
+}

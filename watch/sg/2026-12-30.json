@@ -1,0 +1,32 @@
+{
+  "country": "sg",
+  "date": "2026-12-30",
+  "changes": [
+    {
+      "id": "sg-iras-tax-record-keeping",
+      "url": "https://www.iras.gov.sg/taxes/corporate-income-tax/basics-of-corporate-income-tax/record-keeping-requirements",
+      "old_hash": "affd51ff52576cdded14befe5ba1bc50b675288cd9474f9d19332c73fc9b5350",
+      "new_hash": "3f92fb68adc2687de9ac1592a339d46a1c6aaec1f6c1e918c69bca113a139ef8",
+      "changed_lines": [
+        "+Exchange of information in the GloBE Information Return",
+        "-Apply for CRS Registration",
+        "-Check CRS Registration Status",
+        "-View/ Update FI AEOI Profile",
+        "-View/ Update My Profile",
+        "-View AEOI Contact Details",
+        "-View/ Edit Trustee-Documented Trusts",
+        "-View AEOI e-Service Transaction History",
+        "-Submit CRS or FATCA Return",
+        "-View Submitted Financial Account Report",
+        "+Register for AEOI",
+        "+Check AEOI Registration",
+        "+Manage AEOI Entity and User Information",
+        "+Manage Trustee-Documented Trusts",
+        "+View AEOI Return Status",
+        "+Submit AEOI Return",
+        "-Apply to deregister for AEOI",
+        "+Deregister for AEOI"
+      ]
+    }
+  ]
+}
