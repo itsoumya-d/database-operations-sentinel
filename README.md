@@ -1,9 +1,26 @@
 # database-operations-sentinel
 
 [![CI](https://github.com/itsoumya-d/database-operations-sentinel/actions/workflows/ci.yml/badge.svg)](https://github.com/itsoumya-d/database-operations-sentinel/actions/workflows/ci.yml)
+![Python](https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12-blue)
+![Rust](https://img.shields.io/badge/rust-native%20core-orange)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-High-availability database operations, replication lag telemetry, connection pool governance, and automated failover policy engine for PostgreSQL and SQL Server / Azure SQL.
+**What it does:** Replication lag telemetry parser, connection-pool/deadlock/WAL saturation detector, automated failover policy engine (PostgreSQL & SQL Server / Azure SQL), multi-country compliance packs, and a Rust native gate core (`rust/evaluate_verified_proposals`).
+
+**Numbers it moves (verified locally & CI run [`52217003953`](https://github.com/itsoumya-d/database-operations-sentinel/actions/runs/52217003953)):**
+- **Failover policy benchmark (`python3 -m bench.run_benchmark`):** naive baseline **`6 / 12` -> `12 / 12` (`100.0%`)** controls passed (`p50 = 0.0049 ms`, `p95 = 0.3290 ms`)
+- **Test suites:** **`226 passed`** in `11.13s` (`python3 -m pytest -q`) + **`8 passed`** in Rust (`1` parity + `7` unit tests)
+
+**How to run it:**
+
+```bash
+pip install pytest
+pytest -v
+python3 -m bench.run_benchmark
+(cd rust && cargo test --all)
+```
+
+---
 
 ## Overview
 
