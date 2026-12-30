@@ -608,3 +608,13 @@ Why native: It runs without a Python runtime, forbids `unsafe` code, and surface
 Run its tests: `cd rust && cargo test --all`
 
 Parity: the Rust code and the original give the same answer on all 12 cases of `fixtures/evaluate_verified_proposals.json`, which `scripts/native_fixtures.py` writes by running the original.
+
+## Custody Signing Cluster Audit (`sentinel.key_custody_cluster_audit`)
+
+After this, platform engineers can audit isolated hot/warm/cold signing clusters for dedicated node groups, HSM/KMS backing, private network isolation, zero Terraform drift, least-privilege IAM, audit logging, replica floors, quorum thresholds, and key rotation limits with one command:
+
+```bash
+python3 -m sentinel.key_custody_cluster_audit --eval && pytest -v tests/test_key_custody_cluster_audit.py
+```
+
+Measured on the 6-case fixed suite: replicas-only baseline **`2 / 6`** -> full audit **`6 / 6`** (`7 / 7` tests passing, zero external dependencies). Limits: audits declarative JSON manifests and injected `inventory_loader` callbacks offline without connecting to live Kubernetes APIs, AWS KMS/CloudHSM, or Terraform state backends.
