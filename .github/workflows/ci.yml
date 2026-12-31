@@ -25,3 +25,6 @@ jobs:
       - name: Run test suite
         run: |
           pytest -v
+      - name: Run runnable example
+        run: |
+          python examples/failover_and_compliance_demo.py
