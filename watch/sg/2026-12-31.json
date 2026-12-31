@@ -1,0 +1,23 @@
+{
+  "country": "sg",
+  "date": "2026-12-31",
+  "changes": [
+    {
+      "id": "sg-iras-tax-record-keeping",
+      "url": "https://www.iras.gov.sg/taxes/corporate-income-tax/basics-of-corporate-income-tax/record-keeping-requirements",
+      "old_hash": "3f92fb68adc2687de9ac1592a339d46a1c6aaec1f6c1e918c69bca113a139ef8",
+      "new_hash": "ab545bf1c1004516800ad78fcf85be2408332569e85eb12a1418f3e167743faa",
+      "changed_lines": [
+        "-Social Site",
+        "-Social Site",
+        "-Social Site",
+        "-Digital Gallery",
+        "-Life at IRAS",
+        "-Partnering for Progress (Resources)",
+        "+Careers",
+        "+Careers",
+        "+Careers"
+      ]
+    }
+  ]
+}
