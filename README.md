@@ -618,3 +618,13 @@ python3 -m sentinel.key_custody_cluster_audit --eval && pytest -v tests/test_key
 ```
 
 Measured on the 6-case fixed suite: replicas-only baseline **`2 / 6`** -> full audit **`6 / 6`** (`7 / 7` tests passing, zero external dependencies). Limits: audits declarative JSON manifests and injected `inventory_loader` callbacks offline without connecting to live Kubernetes APIs, AWS KMS/CloudHSM, or Terraform state backends.
+
+## Runnable Example (`examples/failover_and_compliance_demo.py`)
+
+Runs `FailoverEvaluator` (using `FailoverPolicy.from_country("de")`), evaluates all `de` compliance pack rules on compliant vs non-compliant state, and runs `repair_output` on a broken `ClusterHealthReport` payload:
+
+```bash
+python3 examples/failover_and_compliance_demo.py
+```
+
+Verified in CI on Python 3.10, 3.11, and 3.12 (`tests/test_example_demo.py`): `PROMOTE_REPLICA -> pg-standby-01`, compliant vs non-compliant control check delta, and report repair `35 -> 100`.
