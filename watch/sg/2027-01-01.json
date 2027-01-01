@@ -1,0 +1,31 @@
+{
+  "country": "sg",
+  "date": "2027-01-01",
+  "changes": [
+    {
+      "id": "sg-iras-tax-record-keeping",
+      "url": "https://www.iras.gov.sg/taxes/corporate-income-tax/basics-of-corporate-income-tax/record-keeping-requirements",
+      "old_hash": "ab545bf1c1004516800ad78fcf85be2408332569e85eb12a1418f3e167743faa",
+      "new_hash": "feba6cbae3bb42a7fe68abf83b38cd1e18662832db6bdd13cfb24ded00a96bc0",
+      "changed_lines": [
+        "+View more",
+        "+Casino Tax",
+        "+Digital Services for Casino Tax",
+        "+Digital Services for Casino Tax",
+        "+View Account Summary",
+        "+View more",
+        "+Gambling Duties",
+        "+Digital Services for Gambling Duties",
+        "+Digital Services for Gambling Duties",
+        "+File Gambling Duties Return",
+        "+View Account Summary",
+        "+View Notices/ Letters",
+        "+Update Notice Preferences (UNP)",
+        "+Pay Taxes",
+        "+myTax Mail",
+        "-\u00a9 2026, Government of Singapore",
+        "+\u00a9 2027, Government of Singapore"
+      ]
+    }
+  ]
+}
