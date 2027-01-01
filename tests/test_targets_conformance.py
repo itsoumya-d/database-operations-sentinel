@@ -14,11 +14,12 @@ from sentinel.targets import (
     DataStoreTarget,
     MongoDBTarget,
     PostgresTarget,
+    SnowflakeTarget,
     get_target,
     run_target_batch,
 )
 
-TARGETS = [PostgresTarget(), MongoDBTarget()]
+TARGETS = [PostgresTarget(), MongoDBTarget(), SnowflakeTarget()]
 
 PRIMARY_FIXTURES = {
     DatabaseEngineType.POSTGRESQL: (
@@ -39,6 +40,17 @@ PRIMARY_FIXTURES = {
                     "pages read into cache": 5,
                 }
             },
+        },
+        None,
+    ),
+    DatabaseEngineType.SNOWFLAKE: (
+        "sf-wh-primary-01",
+        {
+            "state": "STARTED",
+            "running_queries": 5,
+            "queued_queries": 0,
+            "max_concurrency_level": 20,
+            "bytes_scanned_cache_hit_pct": 99.5,
         },
         None,
     ),
@@ -63,6 +75,16 @@ REPLICA_FIXTURES = {
             "health": 1,
             "optimeDate": "2026-12-11T06:00:00Z",
             "primaryOptimeDate": "2026-12-11T06:00:00Z",
+            "connection_utilization_pct": 12.0,
+            "cache_hit_ratio_pct": 99.5,
+        },
+    ),
+    DatabaseEngineType.SNOWFLAKE: (
+        "sf-sec-01",
+        {
+            "phase_name": "COMPLETED",
+            "last_refresh_at": "2027-01-01T06:00:00Z",
+            "source_updated_at": "2027-01-01T06:00:00Z",
             "connection_utilization_pct": 12.0,
             "cache_hit_ratio_pct": 99.5,
         },
@@ -127,6 +149,16 @@ def test_conformance_capability_table_declares_gaps(target: DataStoreTarget):
         )
         assert mongo_primary.transaction_log_used_pct == 0.0
         assert mongo_primary.deadlocks_last_interval == 0
+    elif target.engine == DatabaseEngineType.SNOWFLAKE:
+        assert caps.supports_wal_log_space is False
+        assert caps.supports_deadlock_counter is False
+        assert caps.supports_sync_commit_flag is False
+        sf_primary = target.parse_primary_telemetry(
+            "sf-p",
+            {"state": "STARTED", "running_queries": 2, "max_concurrency_level": 8},
+        )
+        assert sf_primary.transaction_log_used_pct == 0.0
+        assert sf_primary.deadlocks_last_interval == 0
     else:
         assert caps.supports_wal_log_space is True
         assert caps.supports_deadlock_counter is True
@@ -197,3 +229,37 @@ def test_target_batch_invariant_rows_in_equals_out_plus_rejected():
     assert summary["rows_rejected"] == 1
     assert summary["rows_in"] == summary["rows_out"] + summary["rows_rejected"]
     assert summary["elapsed_ms"] >= 0.0
+
+
+def test_snowflake_replica_lag_failed_refresh_and_batch_conservation():
+    sf = get_target(DatabaseEngineType.SNOWFLAKE)
+    lagging = sf.parse_replica_telemetry(
+        "sf-lag",
+        {
+            "phase_name": "COMPLETED",
+            "last_refresh_at": "2027-01-01T06:00:00Z",
+            "source_updated_at": "2027-01-01T06:00:12Z",
+        },
+    )
+    assert lagging.replication_lag_seconds == 12.0
+    assert lagging.sync_state == SyncState.ASYNCHRONOUS
+
+    failed = sf.parse_replica_telemetry("sf-fail", {"phase_name": "FAILED"})
+    assert failed.is_alive is False
+    assert failed.sync_state == SyncState.NOT_SYNCHRONIZING
+
+    with pytest.raises(ValueError, match="non-negative"):
+        sf.parse_primary_telemetry("sf-neg", {"running_queries": -1, "max_concurrency_level": 8})
+
+    sf_batch = run_target_batch(
+        DatabaseEngineType.SNOWFLAKE,
+        [
+            {"kind": "primary", "node_id": "sf-p1", "payload": {"state": "STARTED", "running_queries": 4, "max_concurrency_level": 8}},
+            {"kind": "replica", "node_id": "sf-r1", "payload": {"phase_name": "COMPLETED", "lag_seconds": 0.0}},
+            {"kind": "primary", "node_id": "sf-bad", "payload": None},
+        ],
+    )
+    assert sf_batch["rows_in"] == 3
+    assert sf_batch["rows_out"] == 2
+    assert sf_batch["rows_rejected"] == 1
+    assert sf_batch["rows_in"] == sf_batch["rows_out"] + sf_batch["rows_rejected"]

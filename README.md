@@ -628,3 +628,29 @@ python3 examples/failover_and_compliance_demo.py
 ```
 
 Verified in CI on Python 3.10, 3.11, and 3.12 (`tests/test_example_demo.py`): `PROMOTE_REPLICA -> pg-standby-01`, compliant vs non-compliant control check delta, and report repair `35 -> 100`.
+
+## Multi-Engine Target Adapters (`sentinel/targets/`)
+
+Every database backend implements `DataStoreTarget` (`sentinel/targets/base.py`) and declares missing signals explicitly in `TARGET_CAPABILITIES`:
+
+| Target | WAL/Log % | Deadlocks | Sync Commit Flag | Replica Lag (s) | Connection/Concurrency % | Cache Hit % |
+| --- | :---: | :---: | :---: | :---: | :---: | :---: |
+| `postgresql` (`PostgresTarget`) | Yes | Yes | Yes | Yes | Yes | Yes |
+| `mongodb` (`MongoDBTarget`) | No | No | No | Yes | Yes | Yes |
+| `snowflake` (`SnowflakeTarget`) | No | No | No | Yes | Yes | Yes |
+
+```python
+from sentinel.engine import DatabaseEngineType
+from sentinel.targets import run_target_batch
+
+summary = run_target_batch(
+    DatabaseEngineType.SNOWFLAKE,
+    [
+        {"kind": "primary", "node_id": "sf-wh-01", "payload": {"state": "STARTED", "running_queries": 5, "max_concurrency_level": 20}},
+        {"kind": "replica", "node_id": "sf-fg-01", "payload": {"phase_name": "COMPLETED", "lag_seconds": 0.0}},
+    ],
+)
+print(summary["rows_in"], summary["rows_out"], summary["rows_rejected"])  # 2 2 0
+```
+
+Conformance suite (`pytest -v tests/test_targets_conformance.py`): `2 / 2` targets before -> **`3 / 3`** targets passing (`postgresql`, `mongodb`, `snowflake`), with strict `rows_in == rows_out + rows_rejected` conservation.
