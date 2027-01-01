@@ -10,6 +10,7 @@ class DatabaseEngineType(str, Enum):
     SQL_SERVER = "sql_server"
     AZURE_SQL = "azure_sql"
     MONGODB = "mongodb"
+    SNOWFLAKE = "snowflake"
 
 
 class NodeRole(str, Enum):

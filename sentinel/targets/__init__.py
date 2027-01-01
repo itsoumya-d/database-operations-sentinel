@@ -7,15 +7,18 @@ from sentinel.engine import DatabaseEngineType, NodeTelemetry
 from sentinel.targets.base import DataStoreTarget, TargetCapabilities
 from sentinel.targets.mongodb import MONGODB_CAPABILITIES, MongoDBTarget
 from sentinel.targets.postgres import POSTGRES_CAPABILITIES, PostgresTarget
+from sentinel.targets.snowflake import SNOWFLAKE_CAPABILITIES, SnowflakeTarget
 
 TARGET_CAPABILITIES: Dict[DatabaseEngineType, TargetCapabilities] = {
     DatabaseEngineType.POSTGRESQL: POSTGRES_CAPABILITIES,
     DatabaseEngineType.MONGODB: MONGODB_CAPABILITIES,
+    DatabaseEngineType.SNOWFLAKE: SNOWFLAKE_CAPABILITIES,
 }
 
 _REGISTRY: Dict[DatabaseEngineType, DataStoreTarget] = {
     DatabaseEngineType.POSTGRESQL: PostgresTarget(),
     DatabaseEngineType.MONGODB: MongoDBTarget(),
+    DatabaseEngineType.SNOWFLAKE: SnowflakeTarget(),
 }
 
 
@@ -72,6 +75,7 @@ __all__ = [
     "DataStoreTarget",
     "MongoDBTarget",
     "PostgresTarget",
+    "SnowflakeTarget",
     "TARGET_CAPABILITIES",
     "TargetCapabilities",
     "get_target",
